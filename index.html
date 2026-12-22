@@ -223,6 +223,34 @@ section.block > h3.bar { margin: 28px 0 12px; }
 .goods dd { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .goods dd span { background: rgba(255,255,255,.12); border-radius: 999px; padding: 4px 14px; font-weight: 700; }
 
+/* brand logo tiles */
+ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; background: none; }
+.logos img, .glogo img { display: block; width: 100%; height: auto; max-height: none; aspect-ratio: 2 / 1; object-fit: cover; }
+.goods dd .glogo { padding: 0; width: 96px; border-radius: 8px; overflow: hidden; background: none; }
+.goods dd { align-items: center; }
+/* stringer certificate */
+.cert { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; background: #fff; border: 2px solid var(--jy-blue); border-radius: 20px; padding: 16px; margin: 0 0 16px; }
+.cert img { width: 100%; height: auto; border-radius: 14px; display: block; }
+.cert-badge { display: inline-block; background: var(--jy-accent); color: var(--jy-ink); font-weight: 700; font-size: 13px; padding: 2px 12px; border-radius: 999px; }
+.cert h3 { font-size: 22px; margin: 8px 0 6px; color: var(--jy-main); }
+.cert p { margin: 0 0 12px; }
+.cert-years { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cert-years li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; background: var(--jy-bg); border-radius: 12px; padding: 8px 12px; }
+.cert-years b { font-size: 22px; color: var(--jy-main); }
+.cert-years span { font-size: 14px; line-height: 1.45; }
+/* venue photos */
+.v-photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.v-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.venue:hover .v-photo img { transform: scale(1.05); }
+.v-photo .v-top { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, var(--v) 30%, transparent); padding-top: 40px; }
+/* lessons: promo video beside the course cards */
+.lesson-grid { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 24px; align-items: start; }
+.promo { margin: 0; }
+.promo video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; display: block; box-shadow: 0 12px 30px rgba(15,33,71,.18); }
+.promo figcaption { font-size: 13px; color: var(--jy-muted); text-align: center; margin-top: 8px; }
+.sessions.stack { grid-template-columns: 1fr; }
+.lesson-side .cta-row { margin-top: 4px; }
+
 /* placeholders for info still to come */
 .todo { display: inline-block; border: 2px dashed #D64545; color: #B03030; background: #FFF4F4; border-radius: 8px; padding: 0 8px; font-size: 14px; font-weight: 700; }
 
@@ -250,7 +278,8 @@ section.block > h3.bar { margin: 28px 0 12px; }
   .steps.three { grid-template-columns: 1fr; }
   .two, .shop .wrap, .perks, .signup { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr; }
-  .venues, .bsteps { grid-template-columns: 1fr; }
+  .venues, .bsteps, .cert, .lesson-grid { grid-template-columns: 1fr; }
+  .promo { max-width: 340px; margin: 0 auto; width: 100%; }
   .logos li { font-size: 14px; letter-spacing: .02em; padding: 8px 4px; }
   .panel { padding: 20px 16px; }
   .line-box { grid-template-columns: 1fr; }
@@ -343,11 +372,20 @@ section.block > h3.bar { margin: 28px 0 12px; }
       <li><b>LINE 通知</b><span>穿好了，官方帳號會傳訊息給你</span></li>
       <li><b>來店取拍</b><span>營業時間內隨時來拿</span></li>
     </ol>
+    <div class="cert">
+      <img src="img/stringer-cert.webp" alt="ERSA 歐洲球拍穿線師協會的認證證書" width="1200" height="675" loading="lazy">
+      <div class="cert-text">
+        <span class="cert-badge">ERSA 認證穿線師</span>
+        <h3>國際認證的羽球穿線師</h3>
+        <p>我是 ERSA（European Racquet Stringers Association，歐洲球拍穿線師協會）的認證會員，你的球拍交給有認證的人穿。</p>
+        <ul class="cert-years"><li><b>2023</b><span>Professional Stringer<br>羽球專業穿線師</span></li><li><b>2024</b><span>Master Professional Stringer<br>羽球大師級專業穿線師</span></li></ul>
+      </div>
+    </div>
     <div class="two">
       <div class="panel">
         <h3 class="bar">線種選擇</h3>
         <p class="p-sub">這些品牌的球線，店裡都有</p>
-        <ul class="logos"><li>YONEX</li><li>VICTOR</li><li>KIZUNA</li><li>GOSEN</li><li>TOALSON</li><li>MIZUNO</li></ul>
+        <ul class="logos"><li><img src="img/logos/yonex.webp" alt="YONEX" width="320" height="160" loading="lazy"></li><li><img src="img/logos/victor.webp" alt="VICTOR" width="320" height="160" loading="lazy"></li><li><img src="img/logos/kizuna.webp" alt="KIZUNA" width="320" height="160" loading="lazy"></li><li><img src="img/logos/gosen.webp" alt="GOSEN" width="320" height="160" loading="lazy"></li><li><img src="img/logos/toalson.webp" alt="TOALSON" width="320" height="160" loading="lazy"></li><li><img src="img/logos/mizuno.webp" alt="MIZUNO" width="320" height="160" loading="lazy"></li></ul>
         <p class="note">不知道選哪條？告訴我你的打法和習慣，現場幫你挑。價格依線種不同，歡迎現場或私訊問。</p>
       </div>
       <div class="panel">
@@ -371,17 +409,17 @@ section.block > h3.bar { margin: 28px 0 12px; }
     <p class="lead">固定時間、固定場地，下班直接來打就好。新手友善，一個人來也 OK！</p>
     <div class="venues">
       <div class="venue" style="--v:#4A6FB5;--va:#C8203A">
-        <div class="v-top"><span class="day">週二</span><span class="place">國民場</span></div>
+        <div class="v-photo"><img src="img/venue-guomin.webp" alt="週二國民場打球的樣子" width="1200" height="675" loading="lazy"><div class="v-top"><span class="day">週二</span><span class="place">國民場</span></div></div>
         <div class="v-body"><span class="level">初階・中階</span>
           <dl><dt>時間</dt><dd>20:00–22:00</dd><dt>地點</dt><dd>國民運動中心</dd><dt>費用</dt><dd class="fee">180 元</dd></dl></div>
       </div>
       <div class="venue" style="--v:#A8458F;--va:#E8702A">
-        <div class="v-top"><span class="day">週四</span><span class="place">湖美場</span></div>
+        <div class="v-photo"><img src="img/venue-humei.webp" alt="週四湖美場打球的樣子" width="1200" height="675" loading="lazy"><div class="v-top"><span class="day">週四</span><span class="place">湖美場</span></div></div>
         <div class="v-body"><span class="level">中階</span>
           <dl><dt>時間</dt><dd>20:00–22:00</dd><dt>地點</dt><dd>湖美羽球館</dd><dt>費用</dt><dd class="fee">180 元</dd></dl></div>
       </div>
       <div class="venue" style="--v:#2E7A5C;--va:#B8413A">
-        <div class="v-top"><span class="day">週日</span><span class="place">林森場</span></div>
+        <div class="v-photo"><img src="img/venue-linsen.webp" alt="週日林森場打球的樣子" width="1200" height="675" loading="lazy"><div class="v-top"><span class="day">週日</span><span class="place">林森場</span></div></div>
         <div class="v-body"><span class="level">初階</span>
           <dl><dt>時間</dt><dd>19:00–21:00</dd><dt>地點</dt><dd>嘉大林森樂育堂</dd><dt>費用</dt><dd class="fee">160 元</dd></dl></div>
       </div>
@@ -428,7 +466,15 @@ section.block > h3.bar { margin: 28px 0 12px; }
       <div><h2>羽技非凡教學</h2><p class="sub">團課・營隊・個別指導</p></div>
     </header>
     <p class="lead">想從頭學好基本動作，或是卡在某個技術想突破，都可以找我。</p>
-    <div class="sessions trio">
+    <div class="lesson-grid">
+    <figure class="promo">
+      <video controls playsinline preload="none" poster="media/lessons-promo-poster.jpg" width="720" height="1280">
+        <source src="media/lessons-promo.mp4" type="video/mp4">
+      </video>
+      <figcaption>假日常態團體班招生影片・約 1 分鐘・有配音</figcaption>
+    </figure>
+    <div class="lesson-side">
+    <div class="sessions trio stack">
       <a class="session link" href="lessons/"><span class="day">團課</span><span class="when">每週末</span><span>成人組、兒童組，跟一群球友一起練</span><span class="more">看上課須知 →</span></a>
       <div class="session"><span class="day">營隊</span><span class="when">寒暑假</span><span>國小到國中的學生，假期集中練習</span></div>
       <div class="session"><span class="day">個別指導</span><span class="when">幫你媒合教練</span><span>想一對一上課，我幫你找適合的教練</span></div>
@@ -436,6 +482,8 @@ section.block > h3.bar { margin: 28px 0 12px; }
     <div class="cta-row">
       <a class="btn btn-main" href="lessons/">團體班上課須知</a>
       <a class="btn btn-line" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener">LINE 私訊詢問</a>
+    </div>
+    </div>
     </div>
   </section>
 
@@ -494,8 +542,8 @@ section.block > h3.bar { margin: 28px 0 12px; }
       <h3 style="color:#fff">店裡買得到</h3>
       <p style="margin:0 0 12px">球拍、球鞋、握把布等羽球用品，也可以順便送拍穿線。</p>
       <dl class="goods">
-        <dt>球拍主打</dt><dd><span>美津濃</span><span>BONNY</span><span>塔瑞尼斯</span><span>初應</span></dd>
-        <dt>球鞋主打</dt><dd><span>美津濃</span></dd>
+        <dt>球拍主打</dt><dd><span class="glogo"><img src="img/logos/mizuno.webp" alt="美津濃 MIZUNO" width="320" height="160" loading="lazy"></span><span class="glogo"><img src="img/logos/bonny.webp" alt="BONNY" width="320" height="160" loading="lazy"></span><span>塔瑞尼斯</span><span>初應</span></dd>
+        <dt>球鞋主打</dt><dd><span class="glogo"><img src="img/logos/mizuno.webp" alt="美津濃 MIZUNO" width="320" height="160" loading="lazy"></span></dd>
       </dl>
     </div>
   </div>
