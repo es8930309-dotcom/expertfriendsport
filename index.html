@@ -226,9 +226,17 @@ section.block > h3.bar { margin: 28px 0 12px; }
 /* brand logo tiles */
 ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; background: none; }
 .logos img, .glogo img { display: block; width: 100%; height: auto; max-height: none; aspect-ratio: 2 / 1; object-fit: cover; }
-.goods dd .glogo { padding: 0; width: 96px; border-radius: 8px; overflow: hidden; background: none; }
+.goods dd .glogo { padding: 0; width: 80px; border-radius: 8px; overflow: hidden; background: none; }
 .goods dd { align-items: center; }
-/* stringer certificate */
+/* stringer résumé: plain and small */
+.resume { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; background: var(--jy-bg); border-radius: 16px; padding: 14px 16px; margin: 0 0 16px; }
+.resume img { display: block; width: 120px; height: 68px; object-fit: cover; border-radius: 8px; }
+.resume h3 { font-size: 16px; margin: 0 0 4px; }
+.resume ul { list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--jy-muted); }
+.resume li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; }
+.resume li span { font-weight: 700; color: var(--jy-main); }
+@media (max-width: 480px) { .resume { grid-template-columns: 1fr; } .resume img { width: 100%; height: auto; aspect-ratio: 16 / 9; } }
+/* (old certificate card styles, unused) */
 .cert { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; background: #fff; border: 2px solid var(--jy-blue); border-radius: 20px; padding: 16px; margin: 0 0 16px; }
 .cert img { width: 100%; height: auto; border-radius: 14px; display: block; }
 .cert-badge { display: inline-block; background: var(--jy-accent); color: var(--jy-ink); font-weight: 700; font-size: 13px; padding: 2px 12px; border-radius: 999px; }
@@ -372,13 +380,14 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
       <li><b>LINE 通知</b><span>穿好了，官方帳號會傳訊息給你</span></li>
       <li><b>來店取拍</b><span>營業時間內隨時來拿</span></li>
     </ol>
-    <div class="cert">
-      <img src="img/stringer-cert.webp" alt="ERSA 歐洲球拍穿線師協會的認證證書" width="1200" height="675" loading="lazy">
-      <div class="cert-text">
-        <span class="cert-badge">ERSA 認證穿線師</span>
-        <h3>國際認證的羽球穿線師</h3>
-        <p>我是 ERSA（European Racquet Stringers Association，歐洲球拍穿線師協會）的認證會員，你的球拍交給有認證的人穿。</p>
-        <ul class="cert-years"><li><b>2023</b><span>Professional Stringer<br>羽球專業穿線師</span></li><li><b>2024</b><span>Master Professional Stringer<br>羽球大師級專業穿線師</span></li></ul>
+    <div class="resume">
+      <a href="img/stringer-cert.webp" target="_blank" rel="noopener"><img src="img/stringer-cert.webp" alt="ERSA 證書" width="1200" height="675" loading="lazy"></a>
+      <div>
+        <h3>穿線師資歷</h3>
+        <ul>
+          <li><span>2024</span>ERSA 歐洲球拍穿線師協會 Master Professional Stringer（羽球）</li>
+          <li><span>2023</span>ERSA 歐洲球拍穿線師協會 Professional Stringer（羽球）</li>
+        </ul>
       </div>
     </div>
     <div class="two">
@@ -542,7 +551,7 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
       <h3 style="color:#fff">店裡買得到</h3>
       <p style="margin:0 0 12px">球拍、球鞋、握把布等羽球用品，也可以順便送拍穿線。</p>
       <dl class="goods">
-        <dt>球拍主打</dt><dd><span class="glogo"><img src="img/logos/mizuno.webp" alt="美津濃 MIZUNO" width="320" height="160" loading="lazy"></span><span class="glogo"><img src="img/logos/bonny.webp" alt="BONNY" width="320" height="160" loading="lazy"></span><span>塔瑞尼斯</span><span>初應</span></dd>
+        <dt>球拍主打</dt><dd><span class="glogo"><img src="img/logos/mizuno.webp" alt="美津濃 MIZUNO" width="320" height="160" loading="lazy"></span><span class="glogo"><img src="img/logos/bonny.webp" alt="BONNY" width="320" height="160" loading="lazy"></span><span class="glogo"><img src="img/logos/taranis.webp" alt="塔瑞尼斯 TARANIS" width="320" height="160" loading="lazy"></span><span class="glogo"><img src="img/logos/trueiin.webp" alt="初應 TRUEIIN" width="320" height="160" loading="lazy"></span></dd>
         <dt>球鞋主打</dt><dd><span class="glogo"><img src="img/logos/mizuno.webp" alt="美津濃 MIZUNO" width="320" height="160" loading="lazy"></span></dd>
       </dl>
     </div>
@@ -556,7 +565,7 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // sections rise in as they scroll into view
-  const sel = ".sec-head, section.block .lead, section.block > h3.bar, .card, .steps li, .session, .venue, .panel, .features li, .bsteps li, .biz .chips, .line-box, .shop .wrap > *";
+  const sel = ".resume, .sec-head, section.block .lead, section.block > h3.bar, .card, .steps li, .session, .venue, .panel, .features li, .bsteps li, .biz .chips, .line-box, .shop .wrap > *";
   const els = [...document.querySelectorAll(sel)];
   if (!reduce && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
