@@ -177,12 +177,12 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
 /* this page */
 .facts { margin-top: -28px; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .fact { background: #fff; border: 2px solid var(--jy-blue); border-radius: 16px; padding: 14px 8px; text-align: center; box-shadow: 0 6px 20px rgba(15,33,71,.10); }
-.fact b { display: block; font-weight: 700; font-size: clamp(20px, 5.4vw, 28px); line-height: 1.3; color: var(--jy-main); }
+.fact b { display: block; font-weight: 700; white-space: nowrap; font-size: clamp(17px, 4.8vw, 28px); line-height: 1.3; color: var(--jy-main); }
 .fact span { font-size: 14px; color: var(--jy-muted); }
 .lbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .lbs div { background: var(--jy-bg); border-radius: 16px; padding: 16px 8px; text-align: center; }
 .lbs small { display: block; font-size: 14px; font-weight: 700; color: var(--jy-muted); }
-.lbs b { font-size: clamp(20px, 5.6vw, 30px); line-height: 1.4; color: var(--jy-main); white-space: nowrap; }
+.lbs b { font-size: clamp(16px, 4.8vw, 30px); line-height: 1.4; color: var(--jy-main); white-space: nowrap; }
 .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .checks li { padding-left: 30px; position: relative; }
 .checks li::before { content: ""; position: absolute; left: 0; top: .3em; width: 20px; height: 20px; border-radius: 50%; background: var(--jy-main); }
@@ -207,7 +207,7 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
       嘉友體育
     </a>
     <nav class="nav-links" aria-label="本頁目錄">
-      <a href="#send">送拍</a>
+      <a href="#send">流程</a>
       <a href="#tension">磅數</a>
       <a href="#strings">線種</a>
       <a href="#pickup">取件</a>
@@ -228,14 +228,14 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
       <div>
         <span class="tag anim">穿線服務</span>
         <h1 class="anim">送拍須知</h1>
-        <p class="anim" style="margin-bottom:0"><span class="ph">球拍交給我，</span><span class="ph">大約 2 天就能取件</span></p>
+        <p class="anim" style="margin-bottom:0"><span class="ph">球拍交給我，</span><span class="ph">當天～2 天就能取件</span></p>
       </div>
     </div>
   </section>
 
   <div class="wrap">
     <div class="facts">
-      <div class="fact"><b>2 天</b><span>大約取件時間</span></div>
+      <div class="fact"><b>當天～2 天</b><span>取件時間</span></div>
       <div class="fact"><b>自己選</b><span>線種和顏色</span></div>
       <div class="fact"><b>LINE</b><span>穿好通知你</span></div>
     </div>
@@ -245,7 +245,7 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
   <section class="block wrap" id="send">
     <header class="sec-head">
       <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8.5" rx="6" ry="6.5"/><path d="M12 15v7M8 5h8M7 8.5h10M8 12h8M10 3v11M14 3v11"/></svg></span>
-      <div><h2>怎麼送拍</h2><p class="sub">球拍直接交給我就可以</p></div>
+      <div><h2>送拍流程</h2><p class="sub">球拍直接交給我就可以</p></div>
     </header>
     <ol class="steps">
       <li><b>交給我</b><span><span class="ph">球拍直接交給我</span><span class="ph">就可以</span></span></li>
@@ -268,7 +268,7 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
     <div class="lbs">
       <div><small>女生</small><b>22–24</b></div>
       <div><small>男生</small><b>24–26</b></div>
-      <div><small>校隊・業餘愛好</small><b>再加 1–2</b></div>
+      <div><small>校隊・業餘愛好</small><b>再加 1～2 磅</b></div>
     </div>
     <p class="note"><span class="ph">還是不確定的話，</span><span class="ph">送拍時問我就好。</span></p>
   </section>
@@ -283,7 +283,7 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
       <h3 class="bar">線種選擇</h3>
       <p class="p-sub"><span class="ph">這些品牌的球線，</span><span class="ph">店裡都有</span></p>
       <ul class="logos"><li><img src="img/logos/yonex.webp" alt="YONEX" width="320" height="160" loading="lazy"></li><li><img src="img/logos/victor.webp" alt="VICTOR" width="320" height="160" loading="lazy"></li><li><img src="img/logos/kizuna.webp" alt="KIZUNA" width="320" height="160" loading="lazy"></li><li><img src="img/logos/gosen.webp" alt="GOSEN" width="320" height="160" loading="lazy"></li><li><img src="img/logos/toalson.webp" alt="TOALSON" width="320" height="160" loading="lazy"></li><li><img src="img/logos/mizuno.webp" alt="MIZUNO" width="320" height="160" loading="lazy"></li></ul>
-      <p class="note"><span class="ph">不知道選哪條？</span><br><span class="ph">告訴我你的打法和習慣，</span><span class="ph">現場幫你挑。</span></p>
+      <p class="note"><span class="ph">不知道選哪條？</span><br><span class="ph">告訴我你的打法和習慣，</span><span class="ph">現場幫你介紹。</span></p>
     </div>
   </section>
 
@@ -297,7 +297,7 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
       <div class="panel">
         <h3 class="bar">取件</h3>
         <ul class="checks">
-          <li>大約 <b>2 天</b>可以取件</li>
+          <li><b>當天～2 天</b>可以取件</li>
           <li><span class="ph">急件另外酌收費用，</span><span class="ph">送拍時先跟我說</span></li>
         </ul>
       </div>
@@ -309,7 +309,7 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
     <div class="panel tip">
       <h3>小提醒</h3>
       <ul class="checks">
-        <li><span class="ph">只要斷線，</span><span class="ph">記得把其他線也剪掉，</span><span class="ph">避免受力不均而斷框。</span></li>
+        <li><span class="ph">只要斷線，</span><span class="ph">記得把其他線也剪掉，</span><span class="ph">避免受力不均而斷框。</span><br><span class="ph">剪線後，</span><span class="ph">殘線可以留在拍上。</span></li>
         <li><span class="ph">每次的磅數、線種我都會記錄下來。</span><br><span class="ph">下次想穿一樣的，</span><span class="ph">直接說「跟上次一樣」就好。</span></li>
       </ul>
     </div>
