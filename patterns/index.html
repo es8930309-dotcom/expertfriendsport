@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="嘉友體育整理的羽球拍穿線步驟圖解：YY法、張人基本法、SZ法等穿法，一條線一條線跟著穿。">
+<meta name="theme-color" content="#1F4E9E">
+<title>嘉友體育｜穿線步驟圖解</title>
+<style>
+/* VOICE 親切的穿線師傅一步一步帶 / IDEA 穿線檯上的工作卡 / PICTURE 嘉友自繪拍面＋逐步線路
+   COLOUR 球場藍主色、黃色重點、灰色拍框 / TYPE LINE Seed TW / LAYOUT 左分類樹、右拍面與步驟卡 */
+:root{color-scheme:light;--main:#1F4E9E;--accent:#F5B700;--soft:#FFE08A;--ink:#0F1F3D;--bg:#EEF3FB;--line:#C8D5EA;--muted:#5B6B85;
+  font-family:'LINE Seed TW','LINESeedTW','Noto Sans TC','Inter','PingFang TC','Microsoft JhengHei',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:#fff;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--main);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:20px;font-weight:800}
+.brand{background:var(--accent);color:var(--ink);font-weight:800;font-size:13px;padding:4px 10px;border-radius:6px}
+header p{color:var(--soft);font-size:14px}
+.wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:20px;padding:20px 24px 32px;max-width:1360px;margin:0 auto;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px}
+/* tree */
+.tree-card{padding:18px;overflow-x:auto}
+.card h2{font-size:16px;font-weight:800;color:var(--main)}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 12px}
+.tree,.tree ul{list-style:none}
+.tree ul{margin-left:12px;padding-left:14px;border-left:2px solid var(--line)}
+.tree li{position:relative;padding:4px 0}
+.tree ul>li::before{content:"";position:absolute;left:-14px;top:18px;width:12px;border-top:2px solid var(--line)}
+.tree ul>li:last-child::after{content:"";position:absolute;left:-16px;top:20px;bottom:0;border-left:4px solid #fff}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.node{font-size:14px}
+.node.root{background:var(--ink);color:#fff;font-weight:800;padding:5px 12px;border-radius:8px}
+.node.branch{background:var(--main);color:#fff;font-weight:700;padding:4px 10px;border-radius:8px}
+.leaf{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;border:2px solid var(--main);background:var(--bg);color:var(--ink);min-height:34px}
+.leaf.on{background:var(--accent);border-color:var(--accent)}
+.leaf.none{border:2px dashed #B8C4C6;background:#fff;color:#8A9B9D;cursor:default;font-weight:500}
+.leaf small{font-size:11px;font-weight:500}
+.usual{font-size:11px;font-weight:800;background:var(--accent);color:var(--ink);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.leaf.on .usual{background:#fff}
+.extra{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* player */
+.player{position:sticky;top:12px}
+.p-head{padding:14px 18px 12px;border-bottom:1px solid var(--line)}
+.p-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.copy{border:1.5px solid var(--line);background:#fff;color:var(--main);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;min-height:32px;cursor:pointer}
+.copy.ok{background:var(--main);color:#fff;border-color:var(--main)}
+.mdesc{font-size:14px;line-height:1.6;color:var(--ink);margin-top:6px;max-width:60em}
+.stringme{display:block;padding:10px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink);text-decoration:none;background:#FFF8DC}
+.stringme b{color:var(--main)}
+.p-title h3{font-size:26px;font-weight:800;color:var(--main);line-height:1.1}
+.pill{font-size:12px;font-weight:700;background:var(--main);color:#fff;border-radius:999px;padding:2px 10px}
+.crumb{font-size:12px;color:var(--muted);margin-top:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tab{border:1.5px solid var(--main);background:#fff;color:var(--main);border-radius:8px;padding:5px 12px;font-size:14px;font-weight:700;min-height:36px}
+.tab.on{background:var(--main);color:#fff}
+.tab:disabled{border-style:dashed;color:#A9B5B6;border-color:#C9D2D3;cursor:not-allowed}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 250px}
+.stage{background:#fff;position:relative;border-right:1px solid var(--line)}
+.stage svg{display:block;width:100%;height:auto}
+.side{display:flex;flex-direction:column;max-height:760px}
+.now{padding:14px 16px;background:var(--ink);color:#fff}
+.now .cnt{color:#C8D5EA}
+.now .cnt b{color:var(--accent)}
+.now .desc .who{background:var(--accent);color:var(--ink)}
+.now .desc .io{color:#fff}
+.now .desc .io em{color:#9DC1FF}
+.now .desc .io em.out{color:var(--accent)}
+.now .tally{color:#fff}
+.cnt{font-size:13px;color:var(--muted)}
+.cnt b{font-size:30px;color:var(--main);font-weight:800;font-variant-numeric:tabular-nums}
+.desc{margin-top:6px;font-size:15px;font-weight:700;line-height:1.5}
+.desc .who{display:inline-block;font-size:12px;background:var(--ink);color:#fff;border-radius:6px;padding:1px 8px;margin-bottom:4px}
+.desc .io{display:block;font-weight:500;font-size:14px;color:var(--ink)}
+.desc .io em{font-style:normal;font-weight:800;color:var(--main)}
+.desc .io em.out{color:#B07D00}
+.desc .tip{display:block;margin-top:6px;padding:6px 10px;border-radius:8px;background:rgba(255,224,138,.16);color:var(--soft);font-size:14px;font-weight:500}
+.tally{display:flex;gap:12px;margin-top:8px;font-size:13px}
+.tally span{display:flex;align-items:center;gap:5px}
+.tally i{width:18px;height:5px;border-radius:2px;display:inline-block}
+.list{position:relative;overflow:auto;flex:1;padding:6px 0;font-size:13px;min-height:120px}
+.list button{display:flex;width:100%;text-align:left;border:none;background:none;padding:6px 16px;gap:8px;color:var(--ink);align-items:baseline}
+.list button:hover{background:var(--bg)}
+.list button.cur{background:var(--accent)}
+.list button.done{color:var(--muted)}
+.list .no{font-variant-numeric:tabular-nums;font-weight:800;width:24px;flex:none;text-align:right}
+.list .k{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+.ctrl{padding:12px 16px;border-top:1px solid var(--line);display:grid;gap:10px}
+.steps{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sb{white-space:nowrap}
+@media (max-width:480px){.sb.play{flex:1 1 100%}}
+.sb{min-height:44px;min-width:44px;border:none;border-radius:10px;background:var(--bg);color:var(--main);font-weight:800;font-size:15px;padding:0 12px}
+.sb.big{background:var(--accent);color:var(--ink);flex:1}
+.sb.play{background:var(--main);color:#fff;min-width:96px}
+input[type=range]{width:100%;accent-color:var(--main);height:28px}
+.opts{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;align-items:center}
+.opts label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.opts input{width:18px;height:18px;accent-color:var(--main)}
+.spd{display:flex;gap:4px;align-items:center;color:var(--muted);font-size:13px}
+.spd button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:3px 8px;font-weight:700;min-height:32px;color:var(--ink)}
+.spd button.on{background:var(--main);border-color:var(--main);color:#fff}
+.notes{padding:10px 16px 12px;border-top:1px solid var(--line)}
+.notes summary{font-size:14px;font-weight:800;color:var(--main)}
+.notes summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--main);margin-bottom:4px}
+.notes ul{padding-left:20px;font-size:14px;line-height:1.7}
+.notes p{font-size:12px;color:var(--muted);margin-top:8px}
+footer{background:var(--ink);color:#fff;display:flex;justify-content:space-between;padding:14px 24px;font-weight:700;font-size:14px}
+footer i{font-style:normal;color:var(--accent)}
+@media (max-width:1100px){.body{grid-template-columns:1fr}.stage{border-right:none}.side{max-height:none}.list{max-height:240px}}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;padding:12px}.player{position:static;order:-1}}
+/* 電腦螢幕：整頁固定在一個畫面裡，拍面和操作鈕永遠看得到 */
+@media (min-width:1101px){
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;overflow:hidden}
+  header{padding:10px 20px}
+  footer{display:none}
+  .wrap{flex:1;min-height:0;max-width:none;width:100%;grid-template-columns:340px minmax(0,1fr);gap:14px;padding:14px 18px;align-items:stretch}
+  .tree-card{overflow:auto;min-height:0}
+  .tree .node,.tree .leaf{font-size:13px}
+  .player{position:static;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .p-head{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px 16px}
+  .p-head .crumb{flex-basis:100%;order:3;margin-top:0}
+  .p-head .tabs{margin-top:0}
+  .p-head .mdesc{flex-basis:100%;order:4;margin-top:0}
+  .body{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 380px}
+  .stage{min-height:0;display:flex;align-items:center;justify-content:center;padding:8px}
+  .stage svg{width:100%;height:100%}
+  .side{max-height:none;min-height:0;overflow:hidden}
+  .side .ctrl{border-top:none;border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:44px 1fr 1.5fr 44px;gap:6px}
+  .sb.play{grid-column:1/-1;min-height:40px}
+  .sb.big{flex:none}
+  .list{flex:1;min-height:0}
+  .notes ul{font-size:13px;line-height:1.6}
+  .notes[open]{max-height:34%;overflow:auto;flex:none}
+}
+@media (prefers-reduced-motion:reduce){.list{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../" style="text-decoration:none">嘉友體育</a><h1>羽球拍穿線步驟圖解</h1><p>選一種穿法，一條線一條線跟著穿</p></header>
+<div class="wrap">
+  <section class="card tree-card">
+    <h2>穿線方式分類</h2>
+    <div class="hint">實線外框＝有步驟圖解；虛線＝還沒做；黃色標籤＝我平常最常用的穿法</div>
+    <ul class="tree" id="tree"></ul>
+    <div class="extra" id="extra"><span>圖表以外：</span></div>
+  </section>
+
+  <section class="card player">
+    <div class="p-head">
+      <div class="p-title"><h3 id="mTitle">—</h3><span class="pill" id="mType"></span><span class="usual" id="mUsual" hidden>嘉友常用</span><button class="copy" id="copyBtn" type="button">複製這個穿法的連結</button></div>
+      <p class="mdesc" id="mDesc" hidden></p>
+      <div class="crumb" id="mPath"></div>
+      <div class="tabs" id="subTabs"></div>
+      <div class="tabs" id="holeTabs"></div>
+    </div>
+    <div class="body">
+      <div class="stage"><svg id="svg" viewBox="-760 -990 1520 2120" aria-label="穿線步驟圖"></svg></div>
+      <div class="side">
+        <div class="now">
+          <div class="cnt">第 <b id="stepNo">0</b> 步 ／ 共 <span id="stepAll">0</span> 步</div>
+          <div class="desc" id="desc"></div>
+          <div class="tally"><span><i style="background:#4F7FD0"></i>豎線 <b id="tM">0</b>/<span id="nM"></span></span><span><i style="background:#F0A020"></i>橫線 <b id="tC">0</b>/<span id="nR"></span></span></div>
+        </div>
+        <div class="ctrl">
+          <div class="steps">
+            <button class="sb" id="bFirst" aria-label="回到開頭">⏮</button>
+            <button class="sb" id="bPrev">◀ 上一步</button>
+            <button class="sb big" id="bNext">下一步 ▶</button>
+            <button class="sb" id="bLast" aria-label="全部穿完">⏭</button>
+            <button class="sb play" id="bPlay">自動</button>
+          </div>
+          <input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="拖拉看穿線進度">
+          <div class="opts">
+            <label><input type="checkbox" id="oM" checked>豎線</label>
+            <label><input type="checkbox" id="oC" checked>橫線</label>
+            <label><input type="checkbox" id="oHop" checked>外側走線</label>
+            <label><input type="checkbox" id="oNum">全部孔號</label>
+            <span class="spd" id="spd">自動速度 <button data-s=".5">慢</button><button data-s="1" class="on">中</button><button data-s="2.5">快</button></span>
+          </div>
+        </div>
+        <div class="list" id="list" aria-label="全部步驟"></div>
+        <details class="notes" id="notesBox">
+          <summary>這個穿法的重點</summary><ul id="notes"></ul>
+          <p>孔號算法：從拍頭正上方（上）或拍喉正下方（下）的中間往左右兩邊數，例如「上左5」＝拍頭上方往左數第 5 孔。<br>穿線順序參考 gguosong.gitlab.io/string 整理的穿線資料，Pico 法參考 picobeth 公開的線譜，圖解由嘉友體育重新繪製。</p>
+        </details>
+        <a class="stringme" href="https://lin.ee/w2LCbu8" target="_blank" rel="noopener">拍子想交給我穿？<b>加嘉友體育官方 LINE</b>，私訊我就好 →</a>
+      </div>
+    </div>
+  </section>
+</div>
+<footer><span>嘉友體育</span><span><i>●</i> 嘉義羽球</span></footer>
+
+<script>
+{
+const TREE={n:'穿線方式',t:'root',c:[
+ {n:'側邊拉線',t:'branch',c:[{leaf:'工廠法'},{leaf:'假四結法'}]},
+ {n:'中間拉線',t:'branch',c:[
+  {n:'兩線四結',c:[
+   {n:'起始橫線從底部',c:[{n:'外側豎線為直線編織',leaf:'YY法',key:'YY',ok:1},{n:'外側豎線為橫線編織',leaf:'中圳法',key:'ZZ'}]},
+   {n:'起始橫線從中間',leaf:'BN法'}]},
+  {n:'一線兩結',c:[
+   {n:'第九洞後有跳孔',c:[
+    {n:'短邊豎線穿完就打結',leaf:'勝利法',key:'VT'},
+    {n:'短邊先穿底部三條橫線',leaf:'Pico 法',key:'PC'}]},
+   {n:'第九洞後無跳孔',c:[
+    {n:'甜區橫線由上至下',c:[
+     {n:'第11條豎線為長短邊編織',c:[{n:'豎線第8洞後接直線',leaf:'張人專業改良法'},{n:'豎線第8洞後轉橫線',leaf:'FA法'}]},
+     {n:'第11條豎線皆為長邊編織',c:[{n:'豎線22',leaf:'張人專業法*',key:'HBP'},{n:'豎線20或24',leaf:'環遊世界法*'}]}]},
+    {n:'甜區橫線由下至上',c:[
+     {n:'短邊12洞出、14洞進',leaf:'張人基本法',key:'HBB',ok:1},
+     {n:'短邊12洞出、13洞進',leaf:'張人基本改良法'},
+     {n:'短邊12洞出、10洞進',leaf:'SZ法',key:'SZ'}]}]}]}]}]};
+const EXTRA=[{leaf:'LN法（李寧）',key:'LN'}];
+const HOLES=[['72','72 孔'],['76V1','76 孔 A'],['76V2','76 孔 B'],['80','80 孔']];
+const SUBS=[['V1','版本 1'],['V2','版本 2']];
+const fileName=(key,hole,sub)=>{
+  const pre=key==='HBP'?`HBP法-${sub}-`:`${key}法-`;
+  if(key==='ZZ'&&hole==='80') return 'ZZ中圳法-80孔拍';
+  if(hole==='72') return pre+'72孔拍'; if(hole==='80') return pre+'80孔拍';
+  return pre+'76孔拍-'+hole.slice(2);
+};
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const PAGE_URL='https://es8930309-dotcom.github.io/expertfriendsport/patterns/';
+const HOLE_TAG={'72':'72','76V1':'76a','76V2':'76b','80':'80'};
+const DESC={ // 每種穿法的白話說明（依小猴的分類圖）
+  YY:'豎線、橫線各用一條線，兩線四結。橫線從拍喉那頭往上穿，最外側的豎線一樣用豎線那條穿。',
+  ZZ:'一樣是兩線四結，差在最外側幾條豎線改由橫線那條一起穿。',
+  VT:'一條線穿到底，兩個結。短邊豎線穿完就打結，第九洞之後有跳孔。',
+  PC:'一線兩結，跟勝利法一樣第九洞後有跳孔。差在短邊會先穿底部三條橫線，再打結。',
+  HBP:'一線兩結，甜區的橫線從上往下穿。',
+  HBB:'一線兩結，甜區的橫線從下往上穿。短邊從第 12 洞出、第 14 洞進。',
+  SZ:'跟張人基本法很像，差在短邊從第 12 洞出、第 10 洞進。'
+};
+function hashName(){ return st.key.toLowerCase()+'-'+HOLE_TAG[st.hole]+(st.key==='HBP'?'-'+st.sub.toLowerCase():''); }
+function fromHash(){
+  const m=/^#([a-z]+)-(72|76a|76b|80)(?:-(v1|v2))?$/.exec(location.hash); if(!m) return false;
+  const key=m[1].toUpperCase(); if(!METHOD[key]) return false;
+  st.hole=Object.keys(HOLE_TAG).find(k=>HOLE_TAG[k]===m[2]); if(m[3]) st.sub=m[3].toUpperCase();
+  select(key); return true;
+}
+const METHOD={}; let D=null, V=null;
+const st={key:null,hole:'76V1',sub:'V2',t:0,playing:false,speed:1,last:0};
+
+/* ---- tree ---- */
+function leafEl(o,crumbs){
+  const b=document.createElement(o.key?'button':'span');
+  b.className='leaf '+(o.key?'has':'none');
+  b.innerHTML=o.leaf+(o.ok?' <span class="usual">嘉友常用</span>':'')+(o.key?'':' <small>還沒做</small>');
+  if(o.key){ METHOD[o.key]={name:o.leaf,path:crumbs.join(' › '),ok:!!o.ok}; b.dataset.key=o.key;
+    b.onclick=()=>{ select(o.key); if(innerWidth<860) document.querySelector('.player').scrollIntoView({behavior:'smooth'}); }; }
+  return b;
+}
+function build(o,ul,crumbs){
+  const li=document.createElement('li'), cr=o.n?crumbs.concat(o.n):crumbs;
+  if(o.n){ const r=document.createElement('div'); r.className='row';
+    const s=document.createElement('span'); s.className='node '+(o.t||''); s.textContent=o.n; r.appendChild(s);
+    if(o.leaf) r.appendChild(leafEl(o,cr.slice(1))); li.appendChild(r);
+  } else li.appendChild(leafEl(o,cr.slice(1)));
+  if(o.c){ const u=document.createElement('ul'); o.c.forEach(k=>build(k,u,cr)); li.appendChild(u); }
+  ul.appendChild(li);
+}
+build(TREE,$('tree'),[]);
+EXTRA.forEach(o=>$('extra').appendChild(leafEl(o,['圖表以外'])));
+
+/* ---- drawing ---- */
+const svg=$('svg');
+const COL={M:'#4F7FD0',C:'#F0A020'}, COLCUR={M:'#173E85',C:'#C26A00'}, CUR='#1F4E9E', FR='#8C95A3';
+let els=[];
+function el(tag,attrs,parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); (parent||svg).appendChild(e); return e; }
+/* 把 data 的折線外側段改成圓滑的線圈 */
+function parsePts(d){ return d.slice(1).split('L').map(s=>s.trim().split(/\s+/).map(Number)); }
+function nrm(p){ const r=Math.hypot(p[0],p[1])||1; return [p[0]/r,p[1]/r]; }
+function loop(p0,p1){
+  const dist=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]), k=55+dist*.42, n0=nrm(p0), n1=nrm(p1);
+  return `M${p0[0]} ${p0[1]}C${p0[0]+n0[0]*k} ${p0[1]+n0[1]*k} ${p1[0]+n1[0]*k} ${p1[1]+n1[1]*k} ${p1[0]} ${p1[1]}`;
+}
+function smoothStep(d,st,noHop){
+  const p=parsePts(d), body=p.slice(-4), line='L'+body.slice(1).map(q=>q.join(' ')).join('L');
+  if(p.length===4||noHop) return `M${body[0][0]} ${body[0][1]}`+line;
+  const o=p[0], a=p[1];
+  if(st){ // 拍頭正中間起穿：只畫線圈的一半（從中間頂點到第一孔）
+    const dist=Math.hypot(a[0]-o[0],a[1]-o[1]), k=55+dist*.42, n0=nrm(o), n1=nrm(a);
+    const P0=o, P1=[o[0]+n0[0]*k,o[1]+n0[1]*k], P2=[a[0]+n1[0]*k,a[1]+n1[1]*k], P3=a;
+    const m=(u,v)=>[(u[0]+v[0])/2,(u[1]+v[1])/2];
+    const q1=m(P0,P1), q2=m(P1,P2), q3=m(P2,P3), r1=m(q1,q2), r2=m(q2,q3), s=m(r1,r2);
+    return `M${s[0]} ${s[1]}C${r2[0]} ${r2[1]} ${q3[0]} ${q3[1]} ${a[0]} ${a[1]}`+line;
+  }
+  return loop(o,a)+line;
+}
+function smoothTail(d){ const p=parsePts(d); return loop(p[0],p[p.length-1]); }
+function draw(){
+  svg.innerHTML=''; st.km={};
+  const fr='M'+(V.frame||D.frame).map(p=>p.join(' ')).join('L')+'Z';
+  // 拍喉與中管（灰色單色，往下淡出）
+  const defs=el('defs',{});
+  const lg=el('linearGradient',{id:'shaftFade',x1:0,y1:0,x2:0,y2:1},defs);
+  el('stop',{offset:0,'stop-color':FR,'stop-opacity':1},lg); el('stop',{offset:.6,'stop-color':FR,'stop-opacity':1},lg); el('stop',{offset:1,'stop-color':FR,'stop-opacity':0},lg);
+  const gT=el('g',{transform:`translate(0 ${(V.bottom||680)-680})`});
+  el('rect',{x:-16,y:720,width:32,height:420,rx:6,fill:'url(#shaftFade)'},gT);
+  el('path',{d:'M-92 676 Q-44 696 -28 760 L-16 812 L16 812 L28 760 Q44 696 92 676 Z',fill:FR},gT);
+  el('path',{d:'M-70 690 Q-34 706 -22 760 L-12 800 L12 800 L22 760 Q34 706 70 690 Z',fill:'#D4D9E0'},gT);
+  const gFrame=el('g',{}), gStr=el('g',{}), gHop=el('g',{}), gHole=el('g',{}), gNum=el('g',{}), gTop=el('g',{});
+  // 拍框：灰色描邊＋淺灰框身
+  el('path',{d:fr,fill:'none',stroke:FR,'stroke-width':44,'stroke-linejoin':'round'},gFrame);
+  el('path',{d:fr,fill:'none',stroke:'#D4D9E0','stroke-width':34,'stroke-linejoin':'round'},gFrame);
+  // holes
+  V.holes.forEach((h,i)=>{
+    if(h[3]) el('circle',{cx:h[0],cy:h[1],r:15,fill:'#fff',stroke:'#F0A020','stroke-width':6},gHole);
+    el('circle',{cx:h[0],cy:h[1],r:5.5,fill:'#5D6673'},gHole);
+    const r=Math.hypot(h[0],h[1]), k=(r+120)/r;
+    const t=el('text',{x:h[0]*k,y:h[1]*k+9,'text-anchor':'middle','font-size':26,'font-weight':700,fill:'#8C95A3'},gNum);
+    t.textContent=h[2].slice(2);
+  });
+  els=V.steps.map((s,i)=>{
+    const p=el('path',{d:smoothStep(s.d,s.st),fill:'none',stroke:COL[s.k],'stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'},gStr);
+    p.dataset.k=s.k; const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L;
+    return {p,L};
+  });
+  V.pieces.forEach(pc=>{
+    pc.tailEl=pc.tail?el('path',{d:smoothTail(pc.tail),fill:'none',stroke:'#6B7586','stroke-width':5,'stroke-dasharray':'12 10'},gHop):null;
+    pc.knotEl=knotMark(pc.knot,gTop,'結');
+    pc.clampEl=pc.clamp!=null?knotMark(pc.clamp,gTop,'夾'):null;
+    pc.startEl=pc.startHole!=null?knotMark(pc.startHole,gTop,'起'):null;
+  });
+  st.ringA=el('circle',{r:17,fill:'#fff',stroke:CUR,'stroke-width':7,visibility:'hidden'},gTop);
+  st.ringB=el('circle',{r:17,fill:'#fff',stroke:CUR,'stroke-width':7,visibility:'hidden'},gTop);
+  st.tip=el('circle',{r:16,fill:CUR,stroke:'#fff','stroke-width':6},gTop);
+  st.inM=badge(gTop,CUR,'#fff'); st.outM=badge(gTop,'#0F1F3D','#F5B700');
+  st.gNum=gNum; st.gStr=gStr;
+}
+function knotMark(hi,g,txt){
+  // 直接標在孔上；同一孔已有標記時往拍框外移一點
+  st.km=st.km||{}; const n=(st.km[hi]=(st.km[hi]||0)+1)-1;
+  const h=V.holes[hi], r=Math.hypot(h[0],h[1]), k=(r+n*48)/r;
+  const gg=el('g',{transform:`translate(${h[0]*k} ${h[1]*k})`,visibility:'hidden'},g);
+  el('circle',{r:22,fill:'#0F1F3D',stroke:'#fff','stroke-width':4},gg); const t=el('text',{y:8,'text-anchor':'middle','font-size':23,'font-weight':800,fill:'#F5B700'},gg); t.textContent=txt;
+  return gg;
+}
+function badge(g,color,fg){
+  const gg=el('g',{visibility:'hidden'},g);
+  el('rect',{x:-92,y:-36,width:184,height:72,rx:36,fill:color},gg);
+  const t=el('text',{y:14,'text-anchor':'middle','font-size':40,'font-weight':800,fill:fg},gg);
+  return {g:gg,t};
+}
+function place(b,hi,label){
+  const h=V.holes[hi], r=Math.hypot(h[0],h[1]), k=(r+150)/r;
+  const bx=Math.max(-660,Math.min(660,h[0]*k)); b.g.setAttribute('transform',`translate(${bx} ${h[1]*k})`); b.t.textContent=label+' '+V.holes[hi][2]; b.g.setAttribute('visibility','visible');
+}
+
+/* ---- state render ---- */
+function render(){
+  const N=V.steps.length, t=st.t, cur=Math.min(N-1,Math.max(0,Math.ceil(t-1e-9)-1));
+  let m=0,c=0;
+  els.forEach((e,i)=>{
+    const f=Math.max(0,Math.min(1,t-i));
+    e.p.style.strokeDashoffset=e.L*(1-f);
+    const isCur=i===cur&&t<N; e.p.setAttribute('stroke-width', isCur?10:5); e.p.setAttribute('stroke', isCur?COLCUR[V.steps[i].k]:COL[V.steps[i].k]); if(isCur) e.p.parentNode.appendChild(e.p);
+    
+    if(f>=1){ if(V.steps[i].k==='M') m++; else c++; }
+  });
+  // tip
+  if(t>0 && t<N){ const e=els[cur], f=t-cur, pt=e.p.getPointAtLength(e.L*f); st.tip.setAttribute('cx',pt.x); st.tip.setAttribute('cy',pt.y); st.tip.style.display=''; }
+  else st.tip.style.display='none';
+  // knots appear when piece finished / started
+  V.pieces.forEach((pc,pi)=>{
+    const idx=V.steps.map((s,i)=>s.p===pi?i:-1).filter(i=>i>=0), last=idx[idx.length-1], first=idx[0];
+    const done=t>=(pc.knotAt||last+1);
+    if(pc.clampEl) pc.clampEl.setAttribute('visibility',t>=last+1&&!done?'visible':'hidden');
+    pc.knotEl.setAttribute('visibility',done?'visible':'hidden');
+    if(pc.tailEl) pc.tailEl.style.display=done?'':'none';
+    if(pc.startEl) pc.startEl.setAttribute('visibility',t>first?'visible':'hidden');
+  });
+  // badges
+  if(t>0 && t<N){ const s=V.steps[cur]; place(st.inM,s.a,'入'); place(st.outM,s.b,'出');
+    [[st.ringA,s.a],[st.ringB,s.b]].forEach(([r,h])=>{ r.setAttribute('cx',V.holes[h][0]); r.setAttribute('cy',V.holes[h][1]); r.setAttribute('visibility','visible'); }); }
+  else { [st.inM.g,st.outM.g,st.ringA,st.ringB].forEach(x=>x.setAttribute('visibility','hidden')); }
+  // text
+  const shown = t<=0?0:Math.min(N,Math.ceil(t-1e-9));
+  $('stepNo').textContent=shown; $('tM').textContent=m; $('tC').textContent=c;
+  if(t<=0) $('desc').innerHTML='按「下一步」開始。<span class="io">線會從拍頭正中間起穿，每按一下就穿好一條。</span>';
+  else if(t>=N) $('desc').innerHTML='全部穿好了！<span class="io">深藍圓點「結」是打結的孔，「起」是起頭打結的孔。</span>';
+  else { const s=V.steps[cur], pc=V.pieces[s.p];
+    $('desc').innerHTML=`<span class="who">${pc.label}</span><br>${s.k==='M'?'豎線':'橫線'} ${s.nm}`+
+      `<span class="io">從 <em>${V.holes[s.a][2]}</em> 穿入 → 從 <em class="out">${V.holes[s.b][2]}</em> 穿出</span>`+
+      (s.pct!=null?`<span class="io">加磅參考 <em>+${s.pct}%</em></span>`:'')+(s.tip?`<span class="tip">${s.tip}</span>`:''); }
+  $('scrub').value=Math.round(t/N*1000);
+  [...$('list').children].forEach((b,i)=>{ b.classList.toggle('cur',i===cur&&t>0&&t<N); b.classList.toggle('done',i<cur||t>=N); });
+  const cb=$('list').children[cur]; if(cb && t>0 && t<N){ const L=$('list'); if(cb.offsetTop<L.scrollTop||cb.offsetTop>L.scrollTop+L.clientHeight-30) L.scrollTop=cb.offsetTop-L.clientHeight/2; }
+}
+/* smooth step animation */
+let anim=null;
+function goTo(target,smooth=true){
+  const N=V.steps.length; target=Math.max(0,Math.min(N,target)); stop(); st.target=target;
+  if(!smooth||Math.abs(target-st.t)>1.5){ st.t=target; render(); return; }
+  const from=st.t, t0=performance.now(), dur=550;
+  const f=now=>{ const k=Math.min(1,(now-t0)/dur); st.t=from+(target-from)*(1-(1-k)**2); render(); if(k<1) anim=requestAnimationFrame(f); else anim=null; };
+  anim=requestAnimationFrame(f);
+}
+function stop(){ if(anim){cancelAnimationFrame(anim);anim=null;} st.playing=false; $('bPlay').textContent='自動'; }
+function playLoop(now){
+  if(!st.playing) return;
+  const dt=Math.min(.1,(now-st.last)/1000); st.last=now;
+  const N=V.steps.length, i=Math.min(N-1,Math.floor(st.t));
+  st.t+=dt*st.speed*1400/Math.max(300,els[i].L);
+  if(st.t>=N){ st.t=N; render(); stop(); return; }
+  render(); requestAnimationFrame(playLoop);
+}
+$('bPlay').onclick=()=>{ if(st.playing){stop();return;} stop(); if(st.t>=V.steps.length) st.t=0; st.playing=true; st.last=performance.now(); $('bPlay').textContent='暫停'; requestAnimationFrame(playLoop); };
+const base=()=>anim?st.target:st.t;
+$('bNext').onclick=()=>goTo(Math.floor(base()+1e-6)+1);
+$('bPrev').onclick=()=>goTo(Math.ceil(base()-1e-6)-1);
+$('bFirst').onclick=()=>goTo(0,false);
+$('bLast').onclick=()=>goTo(V.steps.length,false);
+$('scrub').oninput=e=>{ stop(); st.t=e.target.value/1000*V.steps.length; render(); };
+$('spd').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; st.speed=+b.dataset.s; $('spd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); };
+function opts(){
+  els.forEach(e=>{ const k=e.p.dataset.k; e.p.style.display=$(k==='M'?'oM':'oC').checked?'':'none'; });
+  st.gNum.style.display=$('oNum').checked?'':'none';
+  svg.classList.toggle('nohop',!$('oHop').checked);
+}
+['oM','oC','oNum','oHop'].forEach(id=>$(id).onchange=opts);
+document.addEventListener('keydown',e=>{ if(['INPUT'].includes(e.target.tagName)&&e.target.type==='range') return;
+  if(e.key==='ArrowRight'){e.preventDefault();$('bNext').click();} if(e.key==='ArrowLeft'){e.preventDefault();$('bPrev').click();} });
+
+/* hop toggle: rebuild step paths without the outside part */
+function setHop(){
+  const on=$('oHop').checked;
+  els.forEach((e,i)=>{ const s=V.steps[i]; const d=smoothStep(s.d,s.st,!on);
+    e.p.setAttribute('d',d); e.L=e.p.getTotalLength(); e.p.style.strokeDasharray=e.L+' '+e.L; });
+  V.pieces.forEach(pc=>{ if(pc.tailEl) pc.tailEl.style.visibility=on?'':'hidden'; });
+  render();
+}
+$('oHop').onchange=setHop;
+
+function list(){
+  $('list').innerHTML=V.steps.map((s,i)=>`<button data-i="${i}"><span class="no">${i+1}</span><span class="k" style="background:${COL[s.k]}"></span><span>${s.k==='M'?'豎':'橫'} ${s.nm}｜${V.holes[s.a][2]}→${V.holes[s.b][2]}</span></button>`).join('');
+  [...$('list').children].forEach(b=>b.onclick=()=>goTo(+b.dataset.i+1,false));
+}
+function load(){
+  stop(); V=D.v[fileName(st.key,st.hole,st.sub)];
+  $('mType').textContent=V.lt===2?'兩線四結':'一線兩結';
+  $('stepAll').textContent=V.steps.length; $('nM').textContent=V.nC; $('nR').textContent=V.nR;
+  $('notes').innerHTML=V.notes.map(n=>`<li>${n}</li>`).join('');
+  draw(); list(); st.t=0; opts(); if(!$('oHop').checked) setHop(); render();
+  try{ history.replaceState(null,'','#'+hashName()); }catch(e){}
+}
+function tabs(){
+  $('holeTabs').innerHTML=''; $('subTabs').innerHTML='';
+  HOLES.forEach(([h,l])=>{ const b=document.createElement('button'); b.className='tab'+(h===st.hole?' on':''); b.textContent=l;
+    b.disabled=!D.v[fileName(st.key,h,st.sub)]; b.onclick=()=>{st.hole=h;tabs();load();}; $('holeTabs').appendChild(b); });
+  if(st.key==='HBP') SUBS.forEach(([v,l])=>{ const b=document.createElement('button'); b.className='tab'+(v===st.sub?' on':''); b.textContent=l;
+    b.onclick=()=>{st.sub=v;tabs();load();}; $('subTabs').appendChild(b); });
+}
+function select(key){
+  st.key=key; if(!D.v[fileName(key,st.hole,st.sub)]) st.hole=(HOLES.find(([h])=>h!=='72'&&D.v[fileName(key,h,st.sub)])||HOLES[0])[0];
+  document.querySelectorAll('.leaf.has').forEach(b=>b.classList.toggle('on',b.dataset.key===key));
+  $('mTitle').textContent=METHOD[key].name; $('mPath').textContent=METHOD[key].path;
+  $('mUsual').hidden=!METHOD[key].ok; const ds=DESC[key]; $('mDesc').hidden=!ds; $('mDesc').textContent=ds||'';
+  tabs(); load();
+}
+if(innerWidth<1101) $('notesBox').open=true;
+$('copyBtn').onclick=async()=>{ const url=PAGE_URL+'#'+hashName();
+  try{ await navigator.clipboard.writeText(url); $('copyBtn').textContent='已複製！'; }catch(e){ $('copyBtn').textContent=url; }
+  $('copyBtn').classList.add('ok'); setTimeout(()=>{ $('copyBtn').textContent='複製這個穿法的連結'; $('copyBtn').classList.remove('ok'); },2000); };
+addEventListener('hashchange',()=>{ if('#'+hashName()!==location.hash) fromHash(); });
+fetch('data.json').then(r=>r.json()).then(d=>{D=d; if(!fromHash()) select('YY');}).catch(()=>{$('desc').textContent='資料載入失敗，請重新整理';});
+}
+</script>
+</body>
+</html>
