@@ -490,7 +490,7 @@ $('copyBtn').onclick=async()=>{ const url=PAGE_URL+'#'+hashName();
   try{ await navigator.clipboard.writeText(url); $('copyBtn').textContent='已複製！'; }catch(e){ $('copyBtn').textContent=url; }
   $('copyBtn').classList.add('ok'); setTimeout(()=>{ $('copyBtn').textContent='複製這個穿法的連結'; $('copyBtn').classList.remove('ok'); },2000); };
 addEventListener('hashchange',()=>{ if('#'+hashName()!==location.hash) fromHash(); });
-fetch('data.json').then(r=>r.json()).then(d=>{D=d; if(!fromHash()) select('YY');}).catch(()=>{$('desc').textContent='資料載入失敗，請重新整理';});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d; if(!fromHash()) select('YY');}).catch(()=>{$('desc').textContent='資料載入失敗，請重新整理';});
 }
 </script>
 </body>
