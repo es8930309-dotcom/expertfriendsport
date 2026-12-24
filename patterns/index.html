@@ -108,7 +108,15 @@ input[type=range]{width:100%;accent-color:var(--main);height:28px}
 .notes p{font-size:12px;color:var(--muted);margin-top:8px}
 footer{background:var(--ink);color:#fff;display:flex;justify-content:space-between;padding:14px 24px;font-weight:700;font-size:14px}
 footer i{font-style:normal;color:var(--accent)}
-@media (max-width:1100px){.body{grid-template-columns:1fr}.stage{border-right:none}.side{max-height:none}.list{max-height:240px}}
+@media (max-width:1100px){.body{grid-template-columns:1fr}.stage{border-right:none}.side{max-height:none}.list{max-height:240px}
+  /* 手機／平板：拍面固定在畫面上方，往下操作時一直看得到 */
+  .player{position:static}
+  .stage{position:sticky;top:0;z-index:5;height:min(46vh,560px);background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);box-shadow:0 6px 12px -10px rgba(15,31,61,.35)}
+  .stage svg{width:100%;height:100%}
+  .now{padding:10px 14px}.now .desc{font-size:14px}
+  .side .ctrl{order:-1;position:sticky;top:min(46vh,560px);z-index:4;background:#fff;border-top:none;border-bottom:1px solid var(--line);padding:8px 12px;gap:6px}
+  .ctrl .opts{font-size:13px;gap:2px 10px}.ctrl .opts label{min-height:28px}
+  .sb{min-height:40px}}
 @media (max-width:860px){.wrap{grid-template-columns:1fr;padding:12px}.player{position:static;order:-1}}
 /* 電腦螢幕：整頁固定在一個畫面裡，拍面和操作鈕永遠看得到 */
 @media (min-width:1101px){
@@ -143,8 +151,8 @@ footer i{font-style:normal;color:var(--accent)}
 <header><a class="brand" href="../" style="text-decoration:none">嘉友體育</a><h1>羽球拍穿線步驟圖解</h1><p>選一種穿法，一條線一條線跟著穿</p></header>
 <div class="wrap">
   <section class="card tree-card">
-    <h2>穿線方式分類</h2>
-    <div class="hint">實線外框＝有步驟圖解；虛線＝還沒做；黃色標籤＝我平常最常用的穿法</div>
+    <h2>穿線檢索</h2>
+    <div class="hint">這份檢索是我自己歸納整理的，轉傳請註明出處「嘉友體育」。<br>實線外框＝有步驟圖解；虛線＝還沒做；黃色標籤＝我平常最常用的穿法</div>
     <ul class="tree" id="tree"></ul>
     <div class="extra" id="extra"><span>圖表以外：</span></div>
   </section>
