@@ -194,7 +194,7 @@ footer i{font-style:normal;color:var(--accent)}
         <div class="list" id="list" aria-label="全部步驟"></div>
         <details class="notes" id="notesBox">
           <summary>這個穿法的重點</summary><ul id="notes"></ul>
-          <p>孔號算法：從拍頭正上方（上）或拍喉正下方（下）的中間往左右兩邊數，例如「上左5」＝拍頭上方往左數第 5 孔。<br>穿線順序參考 gguosong.gitlab.io/string 整理的穿線資料，Pico 法參考 picobeth 公開的線譜，FA 法參考 YouTube「羽球人」的教學影片，圖解由嘉友體育重新繪製。</p>
+          <p>孔號算法：從拍頭正上方（上）或拍喉正下方（下）的中間往左右兩邊數，例如「上左5」＝拍頭上方往左數第 5 孔。<br>穿線順序參考 gguosong.gitlab.io/string 整理的穿線資料，Pico 法參考 picobeth 公開的線譜，FA 法和花園 4K法參考 YouTube「羽球人」的教學影片，圖解由嘉友體育重新繪製。</p>
         </details>
         <a class="stringme" href="https://lin.ee/w2LCbu8" target="_blank" rel="noopener">拍子想交給我穿？<b>加嘉友體育官方 LINE</b>，私訊我就好 →</a>
       </div>
@@ -212,7 +212,7 @@ const TREE={n:'穿線法',t:'root',c:[
    {n:'起始橫線從底部',c:[
     {n:'外側豎線為直線編織',leaf:'YY法',key:'YY',ok:1},
     {n:'外側豎線為橫線編織',c:[
-     {n:'橫線先圍出保護框',c:[{n:'甜區橫線由上至下',leaf:'FA 4K法'},{n:'甜區橫線由下至上',leaf:'花園 4K法'}]},
+     {n:'橫線先圍出保護框',c:[{n:'甜區橫線由上至下',leaf:'FA 4K法'},{n:'甜區橫線由下至上',leaf:'花園 4K法',key:'HY'}]},
      {n:'橫線不圍出保護框',leaf:'中圳法',key:'ZZ'}]}]},
    {n:'起始橫線從中間',leaf:'BN法'}]},
   {n:'一線兩結',c:[
@@ -242,6 +242,7 @@ const HOLE_TAG={'72':'72','76V1':'76a','76V2':'76b','80':'80'};
 const DESC={ // 每種穿法的白話說明（依小猴的穿線檢索）
   YY:'兩線四結，豎線、橫線各用一條線。橫線從底部起穿，最外側的豎線一樣用豎線那條直線穿。',
   ZZ:'兩線四結，橫線從底部起穿。最外側的豎線改由橫線那條一起穿，橫線不先圍出保護框。',
+  HY:'兩線四結，外側豎線由橫線那條穿，左右輪流上磅。甜區橫線從下往上，先穿 6～8 條，再回頭收底部。',
   VT:'一線兩結，第九洞後有跳孔，橫線最後做迴線。',
   LN:'一線兩結，跟勝利法一樣第九洞後有跳孔，差在橫線最後不做迴線。',
   PC:'一線兩結，第九洞後有跳孔。短邊會先穿底部三條橫線，再打結。',
