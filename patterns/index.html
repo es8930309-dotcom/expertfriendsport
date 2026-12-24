@@ -194,7 +194,7 @@ footer i{font-style:normal;color:var(--accent)}
         <div class="list" id="list" aria-label="全部步驟"></div>
         <details class="notes" id="notesBox">
           <summary>這個穿法的重點</summary><ul id="notes"></ul>
-          <p>孔號算法：從拍頭正上方（上）或拍喉正下方（下）的中間往左右兩邊數，例如「上左5」＝拍頭上方往左數第 5 孔。<br>穿線順序參考 gguosong.gitlab.io/string 整理的穿線資料，Pico 法參考 picobeth 公開的線譜，FA 法、FA 4K法、花園 4K法、羽球人兩線四結參考 YouTube「羽球人」的教學影片，環遊法參考 YouTube「MST PowerNews」的教學影片（72 孔）和現場穿線示範（76 孔 B），五六法參考 Bilibili「穿线猪」的教學影片，跳格手法（影片稱「戴資穎穿線法」）參考 Bilibili「遥遥-大魔王」（YY法）和「羽动iPaddd」（SZ法）的教學影片，工廠法由嘉友體育整理，圖解由嘉友體育重新繪製。</p>
+          <p>孔號算法：從拍頭正上方（上）或拍喉正下方（下）的中間往左右兩邊數，例如「上左5」＝拍頭上方往左數第 5 孔。<br>穿線順序參考 gguosong.gitlab.io/string 整理的穿線資料，Pico 法參考 picobeth 公開的線譜，FA 法、FA 4K法、花園 4K法、羽球人兩線四結參考 YouTube「羽球人」的教學影片，環遊法參考 YouTube「MST PowerNews」的教學影片（72 孔）和現場穿線示範（76 孔 B），五六法參考 Bilibili「穿线猪」的教學影片，跳格手法（影片稱「戴資穎穿線法」）參考 Bilibili「遥遥-大魔王」（YY法）和「羽动iPaddd」（SZ法）的教學影片，工廠法、假四結法由嘉友體育整理，圖解由嘉友體育重新繪製。</p>
         </details>
         <a class="stringme" href="https://lin.ee/w2LCbu8" target="_blank" rel="noopener">拍子想交給我穿？<b>加嘉友體育官方 LINE</b>，私訊我就好 →</a>
       </div>
@@ -206,7 +206,7 @@ footer i{font-style:normal;color:var(--accent)}
 <script>
 {
 const TREE={n:'穿線法',t:'root',c:[
- {n:'側邊拉線',t:'branch',c:[{leaf:'工廠法',key:'GC'},{leaf:'假四結法'}]},
+ {n:'側邊拉線',t:'branch',c:[{leaf:'工廠法',key:'GC'},{leaf:'假四結法',key:'JS'}]},
  {n:'中間拉線',t:'branch',c:[
   {n:'兩線四結',c:[
    {n:'豎線不穿底部橫線',c:[
@@ -258,7 +258,8 @@ const DESC={ // 每種穿法的白話說明（依小猴的穿線檢索）
   PC:'一線兩結，第九洞後有跳孔。短邊會先穿底部三條橫線，再打結。',
   HBP:'一線兩結，第九洞後無跳孔，甜區橫線從上往下穿。第 11 條豎線都由長邊穿，豎線 22 條。',
   HBB:'一線兩結，甜區橫線從下往上穿。短邊從第 12 洞出，往上從第 14 洞進。',
-  GC:'從側邊起穿，整支拍一條線穿到底。先打結當錨點，豎線從最外側一路穿到另一側，再轉橫線由下往上穿。',
+  GC:'預先編線常用的穿法。從側邊起穿，整支拍一條線穿到底。先打結當錨點，豎線從最外側一路穿到另一側，再轉橫線由下往上穿。',
+  JS:'預先編線常用的穿法。豎線跟工廠法一樣從側邊起穿，差在穿到另一側就先打結，把同一條線剪開，再另外打結起頭穿橫線，由下往上，一共四個結。',
   AW:'一線兩結，甜區橫線由下往上穿，適合 20 或 24 條豎線的拍子。短邊負責收底部橫線，長邊在拍頭穿一條橫線繞到另一邊，補完最後一條豎線再穿其他橫線。',
   FA:'一線兩結，類似環遊法。短邊先穿底部第 10、12 孔的橫線，長邊再從上往下穿中間，最後兩頭各自把下面和上面穿完。',
   SZ:'跟張人基本法同一類，甜區橫線從下往上穿，差在短邊從第 12 洞出，往下從第 10 洞進。'
@@ -299,7 +300,7 @@ const svg=$('svg');
 const COL={A:'#4F7FD0',B:'#F0A020'}, COLCUR={A:'#173E85',B:'#C26A00'}, CUR='#1F4E9E', FR='#8C95A3';
 // 顏色分的是「哪一條線」：兩線四結＝豎線那條／橫線那條；一線兩結＝短邊／長邊
 const grp=s=>{ if(V.pieces.length===1) return s.k==='M'?'A':'B'; const l=V.pieces[s.p].label; return (l.startsWith('豎線那條')||l==='短邊')?'A':'B'; };
-const grpName=g=>V.pieces.length===1?(g==='A'?'豎線':'橫線'):V.lt===2?(g==='A'?'第一條線（豎線那條）':'第二條線（橫線那條）'):(g==='A'?'短邊':'長邊');
+const grpName=g=>(V.pieces.length===1||st.key==='JS')?(g==='A'?'豎線':'橫線'):V.lt===2?(g==='A'?'第一條線（豎線那條）':'第二條線（橫線那條）'):(g==='A'?'短邊':'長邊');
 let els=[];
 function el(tag,attrs,parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); (parent||svg).appendChild(e); return e; }
 /* 把 data 的折線外側段改成圓滑的線圈 */
@@ -412,7 +413,7 @@ function render(){
   // text
   const shown = t<=0?0:Math.min(N,Math.ceil(t-1e-9));
   $('stepNo').textContent=shown; $('tM').textContent=m; $('tC').textContent=c;
-  if(t<=0) $('desc').innerHTML='按「下一步」開始。<span class="io">線會從'+(V.pieces.length===1?'側邊':'拍頭正中間')+'起穿，每按一下就穿好一條。</span>';
+  if(t<=0) $('desc').innerHTML='按「下一步」開始。<span class="io">線會從'+(V.pieces[0].startHole!=null?'側邊':'拍頭正中間')+'起穿，每按一下就穿好一條。</span>';
   else if(t>=N) $('desc').innerHTML='全部穿好了！<span class="io">深藍圓點「結」是打結的孔，「起」是起頭打結的孔。</span>';
   else { const s=V.steps[cur], pc=V.pieces[s.p];
     $('desc').innerHTML=`<span class="who">${pc.label}</span><br>${s.k==='M'?'豎線':'橫線'} ${s.nm}`+
@@ -473,7 +474,7 @@ function list(){
 }
 function load(){
   stop(); V=D.v[fileName(st.key,st.hole,st.sub)];
-  $('mType').textContent=V.lt===2?'兩線四結':'一線兩結';
+  $('mType').textContent=st.key==='JS'?'一條線剪開，四個結':V.lt===2?'兩線四結':'一線兩結';
   $('lgA').textContent=$('oMt').textContent=grpName('A'); $('lgB').textContent=$('oCt').textContent=grpName('B');
   $('stepAll').textContent=V.steps.length; $('nM').textContent=V.nC; $('nR').textContent=V.nR;
   $('notes').innerHTML=V.notes.map(n=>`<li>${n}</li>`).join('');
