@@ -34,7 +34,7 @@ header p{color:var(--soft);font-size:14px}
 .node{font-size:14px}
 .node.root{background:var(--ink);color:#fff;font-weight:800;padding:5px 12px;border-radius:8px}
 .node.branch{background:var(--main);color:#fff;font-weight:700;padding:4px 10px;border-radius:8px}
-.leaf{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;border:2px solid var(--main);background:var(--bg);color:var(--ink);min-height:34px}
+.leaf{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;border:2px solid var(--main);background:var(--bg);color:var(--ink);min-height:34px}
 .leaf.on{background:var(--accent);border-color:var(--accent)}
 .leaf.none{border:2px dashed #B8C4C6;background:#fff;color:#8A9B9D;cursor:default;font-weight:500}
 .leaf small{font-size:11px;font-weight:500}
@@ -152,9 +152,9 @@ footer i{font-style:normal;color:var(--accent)}
 <div class="wrap">
   <section class="card tree-card">
     <h2>穿線檢索</h2>
-    <div class="hint">這份檢索是我自己歸納整理的，轉傳請註明出處「嘉友體育」。<br>實線外框＝有步驟圖解；虛線＝還沒做；黃色標籤＝我平常最常用的穿法</div>
+    <div class="hint">這份檢索是我（張宏旗）在 2024.09.23 歸納整理的，轉傳請註明出處「嘉友體育」。<br>實線外框＝有步驟圖解；虛線＝還沒做；黃色標籤＝我平常最常用的穿法</div>
     <ul class="tree" id="tree"></ul>
-    <div class="extra" id="extra"><span>圖表以外：</span></div>
+    <div class="extra" id="extra"><span>檢索表以外：</span></div>
   </section>
 
   <section class="card player">
@@ -193,7 +193,7 @@ footer i{font-style:normal;color:var(--accent)}
         <div class="list" id="list" aria-label="全部步驟"></div>
         <details class="notes" id="notesBox">
           <summary>這個穿法的重點</summary><ul id="notes"></ul>
-          <p>孔號算法：從拍頭正上方（上）或拍喉正下方（下）的中間往左右兩邊數，例如「上左5」＝拍頭上方往左數第 5 孔。<br>穿線順序參考 gguosong.gitlab.io/string 整理的穿線資料，Pico 法參考 picobeth 公開的線譜，圖解由嘉友體育重新繪製。</p>
+          <p>孔號算法：從拍頭正上方（上）或拍喉正下方（下）的中間往左右兩邊數，例如「上左5」＝拍頭上方往左數第 5 孔。<br>穿線順序參考 gguosong.gitlab.io/string 整理的穿線資料，Pico 法參考 picobeth 公開的線譜，FA 法參考 YouTube「羽球人」的教學影片，圖解由嘉友體育重新繪製。</p>
         </details>
         <a class="stringme" href="https://lin.ee/w2LCbu8" target="_blank" rel="noopener">拍子想交給我穿？<b>加嘉友體育官方 LINE</b>，私訊我就好 →</a>
       </div>
@@ -204,25 +204,28 @@ footer i{font-style:normal;color:var(--accent)}
 
 <script>
 {
-const TREE={n:'穿線方式',t:'root',c:[
+const TREE={n:'穿線法',t:'root',c:[
  {n:'側邊拉線',t:'branch',c:[{leaf:'工廠法'},{leaf:'假四結法'}]},
  {n:'中間拉線',t:'branch',c:[
   {n:'兩線四結',c:[
-   {n:'起始橫線從底部',c:[{n:'外側豎線為直線編織',leaf:'YY法',key:'YY',ok:1},{n:'外側豎線為橫線編織',leaf:'中圳法',key:'ZZ'}]},
+   {n:'起始橫線從底部',c:[
+    {n:'外側豎線為直線編織',leaf:'YY法',key:'YY',ok:1},
+    {n:'外側豎線為橫線編織',c:[
+     {n:'橫線先圍出保護框',c:[{n:'甜區橫線由上至下',leaf:'FA 4K法'},{n:'甜區橫線由下至上',leaf:'花園 4K法'}]},
+     {n:'橫線不圍出保護框',leaf:'中圳法',key:'ZZ'}]}]},
    {n:'起始橫線從中間',leaf:'BN法'}]},
   {n:'一線兩結',c:[
    {n:'第九洞後有跳孔',c:[
-    {n:'短邊豎線穿完就打結',leaf:'勝利法',key:'VT'},
-    {n:'短邊先穿底部三條橫線',leaf:'Pico 法',key:'PC'}]},
+    {n:'橫線最後做迴線',leaf:'勝利法',key:'VT'},
+    {n:'橫線最後無迴線',leaf:'李寧法',key:'LN'}]},
    {n:'第九洞後無跳孔',c:[
     {n:'甜區橫線由上至下',c:[
-     {n:'第11條豎線為長短邊編織',c:[{n:'豎線第8洞後接直線',leaf:'張人專業改良法'},{n:'豎線第8洞後轉橫線',leaf:'FA法'}]},
-     {n:'第11條豎線皆為長邊編織',c:[{n:'豎線22',leaf:'張人專業法*',key:'HBP'},{n:'豎線20或24',leaf:'環遊世界法*'}]}]},
+     {n:'第11條豎線為長短邊編織',c:[{n:'豎線第8洞後接直線',leaf:'張人專業改良法'},{n:'豎線第8洞後轉橫線',leaf:'FA法',key:'FA'}]},
+     {n:'第11條豎線皆為長邊編織',c:[{n:'豎線22條',leaf:'張人專業法',key:'HBP'},{n:'豎線20或24條',leaf:'環遊法'}]}]},
     {n:'甜區橫線由下至上',c:[
-     {n:'短邊12洞出、14洞進',leaf:'張人基本法',key:'HBB',ok:1},
-     {n:'短邊12洞出、13洞進',leaf:'張人基本改良法'},
-     {n:'短邊12洞出、10洞進',leaf:'SZ法',key:'SZ'}]}]}]}]}]};
-const EXTRA=[{leaf:'LN法（李寧）',key:'LN'}];
+     {n:'短邊高於12洞',c:[{n:'短邊進14洞',leaf:'張人基本法',key:'HBB',ok:1},{n:'短邊進13洞',leaf:'張人基本改良法'}]},
+     {n:'短邊低於12洞',leaf:'SZ法',key:'SZ'}]}]}]}]}]};
+const EXTRA=[{leaf:'Pico 法',key:'PC'}];
 const HOLES=[['72','72 孔'],['76V1','76 孔 A'],['76V2','76 孔 B'],['80','80 孔']];
 const SUBS=[['V1','版本 1'],['V2','版本 2']];
 const fileName=(key,hole,sub)=>{
@@ -234,14 +237,16 @@ const fileName=(key,hole,sub)=>{
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const PAGE_URL='https://es8930309-dotcom.github.io/expertfriendsport/patterns/';
 const HOLE_TAG={'72':'72','76V1':'76a','76V2':'76b','80':'80'};
-const DESC={ // 每種穿法的白話說明（依小猴的分類圖）
-  YY:'豎線、橫線各用一條線，兩線四結。橫線從拍喉那頭往上穿，最外側的豎線一樣用豎線那條穿。',
-  ZZ:'一樣是兩線四結，差在最外側幾條豎線改由橫線那條一起穿。',
-  VT:'一條線穿到底，兩個結。短邊豎線穿完就打結，第九洞之後有跳孔。',
-  PC:'一線兩結，跟勝利法一樣第九洞後有跳孔。差在短邊會先穿底部三條橫線，再打結。',
-  HBP:'一線兩結，甜區的橫線從上往下穿。',
-  HBB:'一線兩結，甜區的橫線從下往上穿。短邊從第 12 洞出、第 14 洞進。',
-  SZ:'跟張人基本法很像，差在短邊從第 12 洞出、第 10 洞進。'
+const DESC={ // 每種穿法的白話說明（依小猴的穿線檢索）
+  YY:'兩線四結，豎線、橫線各用一條線。橫線從底部起穿，最外側的豎線一樣用豎線那條直線穿。',
+  ZZ:'兩線四結，橫線從底部起穿。最外側的豎線改由橫線那條一起穿，橫線不先圍出保護框。',
+  VT:'一線兩結，第九洞後有跳孔，橫線最後做迴線。',
+  LN:'一線兩結，跟勝利法一樣第九洞後有跳孔，差在橫線最後不做迴線。',
+  PC:'一線兩結，第九洞後有跳孔。短邊會先穿底部三條橫線，再打結。',
+  HBP:'一線兩結，第九洞後無跳孔，甜區橫線從上往下穿。第 11 條豎線都由長邊穿，豎線 22 條。',
+  HBB:'一線兩結，甜區橫線從下往上穿。短邊高於第 12 洞，從第 14 洞進。',
+  FA:'一線兩結，類似環遊法。短邊先穿底部第 10、12 孔的橫線，長邊再從上往下穿中間，最後兩頭各自把下面和上面穿完。',
+  SZ:'跟張人基本法同一類，甜區橫線從下往上穿，差在短邊低於第 12 洞。'
 };
 function hashName(){ return st.key.toLowerCase()+'-'+HOLE_TAG[st.hole]+(st.key==='HBP'?'-'+st.sub.toLowerCase():''); }
 function fromHash(){
@@ -272,7 +277,7 @@ function build(o,ul,crumbs){
   ul.appendChild(li);
 }
 build(TREE,$('tree'),[]);
-EXTRA.forEach(o=>$('extra').appendChild(leafEl(o,['圖表以外'])));
+EXTRA.forEach(o=>$('extra').appendChild(leafEl(o,['檢索表以外'])));
 
 /* ---- drawing ---- */
 const svg=$('svg');
