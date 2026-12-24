@@ -26,7 +26,7 @@ header p{color:var(--soft);font-size:14px}
 .card h2{font-size:16px;font-weight:800;color:var(--main)}
 .hint{font-size:13px;color:var(--muted);margin:4px 0 12px}
 .tree,.tree ul{list-style:none}
-.tree ul{margin-left:12px;padding-left:14px;border-left:2px solid var(--line)}
+.tree ul{margin-left:7px;padding-left:14px;border-left:2px solid var(--line)}
 .tree li{position:relative;padding:4px 0}
 .tree ul>li::before{content:"";position:absolute;left:-14px;top:18px;width:12px;border-top:2px solid var(--line)}
 .tree ul>li:last-child::after{content:"";position:absolute;left:-16px;top:20px;bottom:0;border-left:4px solid #fff}
@@ -209,28 +209,29 @@ const TREE={n:'穿線法',t:'root',c:[
  {n:'側邊拉線',t:'branch',c:[{leaf:'工廠法'},{leaf:'假四結法'}]},
  {n:'中間拉線',t:'branch',c:[
   {n:'兩線四結',c:[
-   {n:'起始橫線從底部',c:[
-    {n:'外側豎線為直線編織',leaf:'YY法',key:'YY',ok:1},
-    {n:'外側豎線為橫線編織',c:[
-     {n:'橫線先圍出保護框',c:[{n:'甜區橫線由上至下',leaf:'FA 4K法',key:'FK'},{n:'甜區橫線由下至上',leaf:'花園 4K法',key:'HY'}]},
-     {n:'橫線不圍出保護框',leaf:'中圳法',key:'ZZ'}]}]},
-   {n:'起始橫線從中間',leaf:'BN法'},
-   {n:'底部橫線由豎線那條先穿',c:[
-    {n:'甜區橫線由下至上',leaf:'五六法',key:'WL'},
-    {n:'甜區橫線由上至下',leaf:'羽球人兩線四結',key:'BK'}]}]},
+   {n:'豎線那條只穿豎線',c:[
+    {n:'起始橫線從底部',c:[
+     {n:'外側豎線為直線編織',leaf:'YY法',key:'YY',ok:1},
+     {n:'外側豎線為橫線編織',c:[
+      {n:'橫線先圍出保護框',c:[{n:'甜區橫線由上至下',leaf:'FA 4K法',key:'FK'},{n:'甜區橫線由下至上',leaf:'花園 4K法',key:'HY'}]},
+      {n:'橫線不圍出保護框',leaf:'中圳法',key:'ZZ'}]}]},
+    {n:'起始橫線從中間',leaf:'BN法'}]},
+   {n:'豎線那條先穿底部橫線',c:[
+    {n:'甜區橫線由上至下',leaf:'羽球人兩線四結',key:'BK'},
+    {n:'甜區橫線由下至上',leaf:'五六法',key:'WL'}]}]},
   {n:'一線兩結',c:[
    {n:'第九洞後有跳孔',c:[
-    {n:'橫線最後做迴線',leaf:'勝利法',key:'VT'},
-    {n:'橫線最後無迴線',leaf:'李寧法',key:'LN'},
+    {n:'短邊不穿橫線',c:[{n:'橫線最後做迴線',leaf:'勝利法',key:'VT'},{n:'橫線最後無迴線',leaf:'李寧法',key:'LN'}]},
     {n:'短邊先穿底部三條橫線',leaf:'Pico 法',key:'PC'}]},
    {n:'第九洞後無跳孔',c:[
     {n:'甜區橫線由上至下',c:[
      {n:'第11條豎線為長短邊編織',c:[{n:'豎線第8洞後接直線',leaf:'張人專業改良法'},{n:'豎線第8洞後轉橫線',leaf:'FA法',key:'FA'}]},
      {n:'第11條豎線皆為長邊編織',c:[{n:'豎線22條',leaf:'張人專業法',key:'HBP'}]}]},
     {n:'甜區橫線由下至上',c:[
-     {n:'短邊12洞出，往上進（高於12洞）',c:[{n:'進14洞',leaf:'張人基本法',key:'HBB',ok:1},{n:'進13洞',leaf:'張人基本改良法'}]},
-     {n:'短邊12洞出，往下進（低於12洞）',c:[{n:'進10洞',leaf:'SZ法',key:'SZ'}]},
-     {n:'豎線20或24條，長邊繞到另一邊補豎線',leaf:'環遊法',key:'AW'}]}]}]}]}]};
+     {n:'長短邊各穿自己那邊的豎線',c:[
+      {n:'短邊12洞出，往上進（高於12洞）',c:[{n:'進14洞',leaf:'張人基本法',key:'HBB',ok:1},{n:'進13洞',leaf:'張人基本改良法'}]},
+      {n:'短邊12洞出，往下進（低於12洞）',c:[{n:'進10洞',leaf:'SZ法',key:'SZ'}]}]},
+     {n:'長邊繞到另一邊補豎線',c:[{n:'豎線20或24條',leaf:'環遊法',key:'AW'}]}]}]}]}]}]};
 const EXTRA=[];
 const HOLES=[['72','72 孔'],['76V1','76 孔 A'],['76V2','76 孔 B'],['80','80 孔']];
 const SUBS=[['V1','版本 1'],['V2','版本 2']];
