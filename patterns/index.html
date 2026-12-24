@@ -154,7 +154,7 @@ footer i{font-style:normal;color:var(--accent)}
     <h2>穿線檢索</h2>
     <div class="hint">這份檢索是我（張宏旗）在 2024.09.23 歸納整理的，轉傳請註明出處「嘉友體育」。<br>實線外框＝有步驟圖解；虛線＝還沒做；黃色標籤＝我平常最常用的穿法</div>
     <ul class="tree" id="tree"></ul>
-    <div class="extra" id="extra"><span>檢索表以外：</span></div>
+    <div class="extra" id="extra" hidden><span>檢索表以外：</span></div>
   </section>
 
   <section class="card player">
@@ -171,7 +171,8 @@ footer i{font-style:normal;color:var(--accent)}
         <div class="now">
           <div class="cnt">第 <b id="stepNo">0</b> 步 ／ 共 <span id="stepAll">0</span> 步</div>
           <div class="desc" id="desc"></div>
-          <div class="tally"><span><i style="background:#4F7FD0"></i>豎線 <b id="tM">0</b>/<span id="nM"></span></span><span><i style="background:#F0A020"></i>橫線 <b id="tC">0</b>/<span id="nR"></span></span></div>
+          <div class="tally"><span><i style="background:#4F7FD0"></i><span id="lgA">短邊</span></span><span><i style="background:#F0A020"></i><span id="lgB">長邊</span></span></div>
+          <div class="tally cnt2">豎線 <b id="tM">0</b>/<span id="nM"></span>　橫線 <b id="tC">0</b>/<span id="nR"></span></div>
         </div>
         <div class="ctrl">
           <div class="steps">
@@ -183,8 +184,8 @@ footer i{font-style:normal;color:var(--accent)}
           </div>
           <input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="拖拉看穿線進度">
           <div class="opts">
-            <label><input type="checkbox" id="oM" checked>豎線</label>
-            <label><input type="checkbox" id="oC" checked>橫線</label>
+            <label><input type="checkbox" id="oM" checked><span id="oMt">短邊</span></label>
+            <label><input type="checkbox" id="oC" checked><span id="oCt">長邊</span></label>
             <label><input type="checkbox" id="oHop" checked>外側走線</label>
             <label><input type="checkbox" id="oNum">全部孔號</label>
             <span class="spd" id="spd">自動速度 <button data-s=".5">慢</button><button data-s="1" class="on">中</button><button data-s="2.5">快</button></span>
@@ -217,7 +218,8 @@ const TREE={n:'穿線法',t:'root',c:[
   {n:'一線兩結',c:[
    {n:'第九洞後有跳孔',c:[
     {n:'橫線最後做迴線',leaf:'勝利法',key:'VT'},
-    {n:'橫線最後無迴線',leaf:'李寧法',key:'LN'}]},
+    {n:'橫線最後無迴線',leaf:'李寧法',key:'LN'},
+    {n:'短邊先穿底部三條橫線',leaf:'Pico 法',key:'PC'}]},
    {n:'第九洞後無跳孔',c:[
     {n:'甜區橫線由上至下',c:[
      {n:'第11條豎線為長短邊編織',c:[{n:'豎線第8洞後接直線',leaf:'張人專業改良法'},{n:'豎線第8洞後轉橫線',leaf:'FA法',key:'FA'}]},
@@ -225,7 +227,7 @@ const TREE={n:'穿線法',t:'root',c:[
     {n:'甜區橫線由下至上',c:[
      {n:'短邊高於12洞',c:[{n:'短邊進14洞',leaf:'張人基本法',key:'HBB',ok:1},{n:'短邊進13洞',leaf:'張人基本改良法'}]},
      {n:'短邊低於12洞',leaf:'SZ法',key:'SZ'}]}]}]}]}]};
-const EXTRA=[{leaf:'Pico 法',key:'PC'}];
+const EXTRA=[];
 const HOLES=[['72','72 孔'],['76V1','76 孔 A'],['76V2','76 孔 B'],['80','80 孔']];
 const SUBS=[['V1','版本 1'],['V2','版本 2']];
 const fileName=(key,hole,sub)=>{
@@ -281,7 +283,10 @@ EXTRA.forEach(o=>$('extra').appendChild(leafEl(o,['檢索表以外'])));
 
 /* ---- drawing ---- */
 const svg=$('svg');
-const COL={M:'#4F7FD0',C:'#F0A020'}, COLCUR={M:'#173E85',C:'#C26A00'}, CUR='#1F4E9E', FR='#8C95A3';
+const COL={A:'#4F7FD0',B:'#F0A020'}, COLCUR={A:'#173E85',B:'#C26A00'}, CUR='#1F4E9E', FR='#8C95A3';
+// 顏色分的是「哪一條線」：兩線四結＝豎線那條／橫線那條；一線兩結＝短邊／長邊
+const grp=s=>{ const l=V.pieces[s.p].label; return (l.startsWith('豎線那條')||l==='短邊')?'A':'B'; };
+const grpName=g=>V.lt===2?(g==='A'?'第一條線（豎線那條）':'第二條線（橫線那條）'):(g==='A'?'短邊':'長邊');
 let els=[];
 function el(tag,attrs,parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); (parent||svg).appendChild(e); return e; }
 /* 把 data 的折線外側段改成圓滑的線圈 */
@@ -329,12 +334,12 @@ function draw(){
     t.textContent=h[2].slice(2);
   });
   els=V.steps.map((s,i)=>{
-    const p=el('path',{d:smoothStep(s.d,s.st),fill:'none',stroke:COL[s.k],'stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'},gStr);
-    p.dataset.k=s.k; const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L;
+    const p=el('path',{d:smoothStep(s.d,s.st),fill:'none',stroke:COL[grp(s)],'stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'},gStr);
+    p.dataset.k=grp(s); const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L;
     return {p,L};
   });
   V.pieces.forEach(pc=>{
-    pc.tailEl=pc.tail?el('path',{d:smoothTail(pc.tail),fill:'none',stroke:'#6B7586','stroke-width':5,'stroke-dasharray':'12 10'},gHop):null;
+    pc.tailEl=pc.tail?el('path',{d:smoothTail(pc.tail),fill:'none',stroke:COL[(pc.label.startsWith('豎線那條')||pc.label==='短邊')?'A':'B'],'stroke-width':5,'stroke-dasharray':'12 10'},gHop):null;
     pc.knotEl=knotMark(pc.knot,gTop,'結');
     pc.clampEl=pc.clamp!=null?knotMark(pc.clamp,gTop,'夾'):null;
     pc.startEl=pc.startHole!=null?knotMark(pc.startHole,gTop,'起'):null;
@@ -371,7 +376,7 @@ function render(){
   els.forEach((e,i)=>{
     const f=Math.max(0,Math.min(1,t-i));
     e.p.style.strokeDashoffset=e.L*(1-f);
-    const isCur=i===cur&&t<N; e.p.setAttribute('stroke-width', isCur?10:5); e.p.setAttribute('stroke', isCur?COLCUR[V.steps[i].k]:COL[V.steps[i].k]); if(isCur) e.p.parentNode.appendChild(e.p);
+    const isCur=i===cur&&t<N; e.p.setAttribute('stroke-width', isCur?10:5); e.p.setAttribute('stroke', isCur?COLCUR[grp(V.steps[i])]:COL[grp(V.steps[i])]); if(isCur) e.p.parentNode.appendChild(e.p);
     
     if(f>=1){ if(V.steps[i].k==='M') m++; else c++; }
   });
@@ -431,7 +436,7 @@ $('bLast').onclick=()=>goTo(V.steps.length,false);
 $('scrub').oninput=e=>{ stop(); st.t=e.target.value/1000*V.steps.length; render(); };
 $('spd').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; st.speed=+b.dataset.s; $('spd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); };
 function opts(){
-  els.forEach(e=>{ const k=e.p.dataset.k; e.p.style.display=$(k==='M'?'oM':'oC').checked?'':'none'; });
+  els.forEach(e=>{ const k=e.p.dataset.k; e.p.style.display=$(k==='A'?'oM':'oC').checked?'':'none'; });
   st.gNum.style.display=$('oNum').checked?'':'none';
   svg.classList.toggle('nohop',!$('oHop').checked);
 }
@@ -450,12 +455,13 @@ function setHop(){
 $('oHop').onchange=setHop;
 
 function list(){
-  $('list').innerHTML=V.steps.map((s,i)=>`<button data-i="${i}"><span class="no">${i+1}</span><span class="k" style="background:${COL[s.k]}"></span><span>${s.k==='M'?'豎':'橫'} ${s.nm}｜${V.holes[s.a][2]}→${V.holes[s.b][2]}</span></button>`).join('');
+  $('list').innerHTML=V.steps.map((s,i)=>`<button data-i="${i}"><span class="no">${i+1}</span><span class="k" style="background:${COL[grp(s)]}"></span><span>${s.k==='M'?'豎':'橫'} ${s.nm}｜${V.holes[s.a][2]}→${V.holes[s.b][2]}</span></button>`).join('');
   [...$('list').children].forEach(b=>b.onclick=()=>goTo(+b.dataset.i+1,false));
 }
 function load(){
   stop(); V=D.v[fileName(st.key,st.hole,st.sub)];
   $('mType').textContent=V.lt===2?'兩線四結':'一線兩結';
+  $('lgA').textContent=$('oMt').textContent=grpName('A'); $('lgB').textContent=$('oCt').textContent=grpName('B');
   $('stepAll').textContent=V.steps.length; $('nM').textContent=V.nC; $('nR').textContent=V.nR;
   $('notes').innerHTML=V.notes.map(n=>`<li>${n}</li>`).join('');
   draw(); list(); st.t=0; opts(); if(!$('oHop').checked) setHop(); render();
