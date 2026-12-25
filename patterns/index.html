@@ -332,13 +332,19 @@ function draw(){
   const defs=el('defs',{});
   const lg=el('linearGradient',{id:'shaftFade',gradientUnits:'userSpaceOnUse',x1:0,y1:820+bt,x2:0,y2:1130+bt},defs);
   el('stop',{offset:0,'stop-color':INK,'stop-opacity':1},lg); el('stop',{offset:1,'stop-color':INK,'stop-opacity':0},lg);
-  const gT=el('g',{transform:`translate(0 ${bt})`});
-  el('path',{d:'M-150 650 C-80 682 -30 716 -22 800 L-22 830 M22 830 L22 800 C30 716 80 682 150 650',fill:'none',stroke:INK,'stroke-width':4,'stroke-linecap':'round'},gT);
-  el('path',{d:'M-22 828 L-22 1140 M22 828 L22 1140',fill:'none',stroke:'url(#shaftFade)','stroke-width':4},gT);
   const gFrame=el('g',{}), gStr=el('g',{}), gHop=el('g',{}), gHole=el('g',{}), gNum=el('g',{}), gTop=el('g',{});
   // 拍框：外緣、內緣兩條細黑線，中間留白
   el('path',{d:fr,fill:'none',stroke:INK,'stroke-width':42,'stroke-linejoin':'round'},gFrame);
   el('path',{d:fr,fill:'none',stroke:'#fff','stroke-width':34,'stroke-linejoin':'round'},gFrame);
+  // 拍喉：從拍框外緣直接長出來，跟拍框一體（中間不畫接縫）
+  const FP=(V.frame||D.frame).filter(q=>q[1]>0).sort((u,v)=>u[0]-v[0]);
+  const yc=x=>{ for(let i=0;i<FP.length-1;i++){ const u=FP[i],v=FP[i+1]; if(u[0]<=x&&x<=v[0]) return u[1]+(v[1]-u[1])*(x-u[0])/((v[0]-u[0])||1); } return FP[0][1]; };
+  const X0=135, yL=yc(-X0)+21, yR=yc(X0)+21, yS=Math.max(yL,yR)+150, yEnd=1140+bt;
+  const top=FP.filter(q=>Math.abs(q[0])<X0).map(q=>`${q[0]} ${q[1]+14}`).reverse().join('L');
+  el('path',{d:`M${-X0} ${yc(-X0)+14}L${-X0} ${yL}C${-X0*.5} ${yL+22} -26 ${yL+70} -22 ${yS}L22 ${yS}C26 ${yR+70} ${X0*.5} ${yR+22} ${X0} ${yR}L${X0} ${yc(X0)+14}L${top}Z`,fill:'#fff'},gFrame);
+  el('path',{d:`M${-X0} ${yL}C${-X0*.5} ${yL+22} -26 ${yL+70} -22 ${yS}M22 ${yS}C26 ${yR+70} ${X0*.5} ${yR+22} ${X0} ${yR}`,fill:'none',stroke:INK,'stroke-width':4,'stroke-linecap':'round'},gFrame);
+  lg.setAttribute('y1',yS); lg.setAttribute('y2',yEnd);
+  el('path',{d:`M-22 ${yS-1}L-22 ${yEnd}M22 ${yS-1}L22 ${yEnd}`,fill:'none',stroke:'url(#shaftFade)','stroke-width':4},gFrame);
   // holes
   V.holes.forEach((h,i)=>{
     if(h[3]) el('circle',{cx:h[0],cy:h[1],r:15,fill:'#fff',stroke:'#F0A020','stroke-width':6},gHole);
