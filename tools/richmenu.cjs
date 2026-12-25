@@ -8,7 +8,7 @@ const C={main:'#1F4E9E',accent:'#F5B700',ink:'#0F2747',bg:'#EAF1FB',sub:'#40557A
 const TABS=[['pickup','臨打團'],['shop','球拍穿線'],['class','羽技非凡']];
 const SITE='https://es8930309-dotcom.github.io/expertfriendsport/',LIFF='https://liff.line.me/2012739737-pAAqKAQy';
 const FOOTER=[['FB 粉專','FB_URL','https://www.facebook.com/expertfriend.studio/'],['Instagram','IG_URL','https://www.instagram.com/expertfriendsport/'],['官方網站','SITE_URL',SITE]];
-// 按鈕：[列, 位置(full/left/right/board), 標題, 說明, 代號, 預設連結, 是否主按鈕]
+// 按鈕：[列, 位置(full/left/right 在右欄，bl/br 在左欄), 標題, 說明, 代號, 預設連結, 是否主按鈕]
 const BTN={
  pickup:[[0,'full','我要報名','新手友善，一個人來也 OK','PICKUP_SIGNUP_URL',LIFF,1],
   [1,'full','點數查詢','出席次數，集點換獎品','PICKUP_POINTS_URL',LIFF+'/#me'],
@@ -17,8 +17,9 @@ const BTN={
  shop:[[0,'full','送拍須知','怎麼送拍、取件和付款','DROP_GUIDE_URL',SITE+'stringing.html',1],
   [1,'left','磅數建議','男生、女生','TENSION_URL',SITE+'stringing.html#tension'],
   [1,'right','線種選擇','有哪些線','STRINGS_URL',SITE+'stringing.html#strings'],
-  [2,'full','穿線紀錄','準備中，想查先問我','STRING_RECORD_URL',''],
-  [2,'board','地圖導航','用 Google 地圖帶路','SHOP_MAP_URL','https://share.google/rhfQOkPwWE4VSvul5']],
+  [2,'full','球線配色模擬','穿線前，先看顏色搭不搭','STRING_COLOR_URL',SITE+'string-color/'],
+  [2,'bl','地圖導航','帶路到店','SHOP_MAP_URL','https://share.google/rhfQOkPwWE4VSvul5'],
+  [2,'br','穿線紀錄','準備中','STRING_RECORD_URL','']],
  class:[[0,'full','上課須知','怎麼預約、常見問題','FAQ_URL',SITE+'lessons/',1],
   [1,'left','成人班','加入群組','ADULT_GROUP_URL',''],[1,'right','兒童班','加入群組','KIDS_GROUP_URL',''],
   [2,'full','堂數查詢','剩幾堂、有幾點','CLASS_QUERY_URL','https://reurl.cc/QNyK8q']]};
@@ -29,7 +30,7 @@ const BOARD={
  pickup:`<h1>場次一覽</h1>${ses('週二','#456FB7','國民場',180,'20:00–22:00','初階・中階','國民運動中心')}${ses('週四','#AE5390','湖美場',180,'20:00–22:00','中階','湖美羽球館')}${ses('週日','#27715A','林森場',160,'19:00–21:00','初階','嘉大林森樂育堂')}`,
  shop:`<h1>店面資訊</h1><div class="kv"><i>地址</i><div>嘉義市青年街27號</div></div><div class="kv"><i>營業</i><div>週一到週五　12:30–19:30<br>週日　12:30–18:30<br>週六公休</div></div><div class="kv"><i>電話</i><div>05-236-9008</div></div>`,
  class:`<h1>上課時間</h1><div class="tm"><b>週六</b><s></s><u>13:00–15:00</u><b>週日</b><u>10:00–12:00</u><u>13:00–15:00</u></div><p>時段自由選，在嘉大林森樂育堂</p><h1 class="r">課程方案</h1><div class="pl"><div><span>月繳 4 堂</span><b>2,400<small> 元</small></b></div><div><span>臨繳 1 堂</span><b>700<small> 元</small></b></div></div><p>月繳送 1 點，集滿 5 點<br>換 1,200 元嘉友體育購物金</p>`};
-const box=(r,p)=>{const y=RY[r],height=RH[r];return p==='board'?{x:X,y,width:COL,height}:p==='full'?{x:RX,y,width:COL,height}:{x:p==='left'?RX:RX+HALF+G,y,width:HALF,height}};
+const box=(r,p)=>{const y=RY[r],height=RH[r];return p==='bl'||p==='br'?{x:p==='bl'?X:X+HALF+G,y,width:HALF,height}:p==='full'?{x:RX,y,width:COL,height}:{x:p==='left'?RX:RX+HALF+G,y,width:HALF,height}};
 const third=i=>({x:i*833,width:i===2?834:833});
 const fdir=path.dirname(require.resolve('@fontsource-variable/noto-sans-tc/package.json'));
 const css=fs.readFileSync(fdir+'/index.css','utf8').replace(/url\(\.\//g,`url(file://${fdir}/`);
@@ -50,7 +51,7 @@ h1{font-size:112px;line-height:1.2;color:${C.main}}.g{color:${C.sub}}
 .tm{display:grid;grid-template-columns:170px 1fr 1fr;gap:18px;align-items:center;margin:16px 0 14px}.tm b{color:${C.main}}.tm u{background:${C.main};color:#fff;font-weight:700;border-radius:16px;text-align:center;height:112px;line-height:108px}.tm s{height:112px;border-radius:16px;border:4px solid ${C.line}}
 .r{border-top:4px solid ${C.line};margin-top:26px;padding-top:20px}.pl{display:grid;grid-template-columns:1fr 1fr;margin:6px 0 12px}.pl span{display:block;font-weight:700}.pl b{font-size:128px;line-height:1.15}
 `;
-const page=k=>`<!doctype html><meta charset=utf-8><style>${css}${style}</style><div class=bar>${TABS.map((t,i)=>`<div class="${t[0]===k?'on':''}" style="width:${third(i).width}px">${t[1]}</div>`).join('')}</div><div class=board>${BOARD[k]}</div>${BTN[k].map(b=>{const q=box(b[0],b[1]);return `<div class="btn ${b[6]?'p':''} ${/left|right/.test(b[1])?'h':''}" style="left:${q.x}px;top:${q.y}px;width:${q.width}px;height:${q.height}px"><b>${b[2]}</b><span>${b[3]}</span></div>`}).join('')}<div class=foot>${FOOTER.map((f,i)=>`<div style="width:${third(i).width}px">${f[0]}</div>`).join('')}</div>`;
+const page=k=>`<!doctype html><meta charset=utf-8><style>${css}${style}</style><div class=bar>${TABS.map((t,i)=>`<div class="${t[0]===k?'on':''}" style="width:${third(i).width}px">${t[1]}</div>`).join('')}</div><div class=board>${BOARD[k]}</div>${BTN[k].map(b=>{const q=box(b[0],b[1]);return `<div class="btn ${b[6]?'p':''} ${b[1]!=='full'?'h':''}" style="left:${q.x}px;top:${q.y}px;width:${q.width}px;height:${q.height}px"><b>${b[2]}</b><span>${b[3]}</span></div>`}).join('')}<div class=foot>${FOOTER.map((f,i)=>`<div style="width:${third(i).width}px">${f[0]}</div>`).join('')}</div>`;
 const layout={size:{width:W,height:H},tabs:TABS.map((t,i)=>({key:t[0],label:t[1],bounds:{x:third(i).x,y:0,width:third(i).width,height:TAB}})),
  menus:Object.fromEntries(Object.entries(BTN).map(([k,v])=>[k,v.map(b=>({label:b[2],link:b[4],url:b[5],...(OLD[b[4]]?{oldUrls:OLD[b[4]]}:{}),bounds:box(b[0],b[1])}))])),
  footer:FOOTER.map((f,i)=>({label:f[0],link:f[1],url:f[2],bounds:{x:third(i).x,y:H-FOOT,width:third(i).width,height:FOOT}}))};

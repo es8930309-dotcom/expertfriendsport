@@ -120,9 +120,9 @@
     }
    },
    {
-    "label": "穿線紀錄",
-    "link": "STRING_RECORD_URL",
-    "url": "",
+    "label": "球線配色模擬",
+    "link": "STRING_COLOR_URL",
+    "url": "https://es8930309-dotcom.github.io/expertfriendsport/string-color/",
     "bounds": {
      "x": 1270,
      "y": 1138,
@@ -137,7 +137,18 @@
     "bounds": {
      "x": 50,
      "y": 1138,
-     "width": 1180,
+     "width": 570,
+     "height": 378
+    }
+   },
+   {
+    "label": "穿線紀錄",
+    "link": "STRING_RECORD_URL",
+    "url": "",
+    "bounds": {
+     "x": 660,
+     "y": 1138,
+     "width": 570,
      "height": 378
     }
    }
