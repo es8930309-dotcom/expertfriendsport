@@ -89,7 +89,7 @@ async function open(user, hash = '', ls = {}) {
     }
     if (/line-scdn/.test(u.host)) return r.fulfill({ contentType: 'text/javascript', body: `window.liff={init:async()=>{},isLoggedIn:()=>${user !== null},isInClient:()=>false,getIDToken:()=>'x',login(){},logout(){}};` });
     if (u.host !== 'demo.local') return r.abort();   // 不連任何真的網站
-    if (u.pathname === '/config.js') return r.fulfill({ contentType: 'text/javascript', body: `window.JY_API_URL='https://demo.local/signup';` });
+    if (u.pathname === '/config.js') return r.fulfill({ contentType: 'text/javascript', body: `window.JY_API_URL='https://demo.local/signup';window.JY_BANK_NAME='張Ｏ旗';` });
     if (u.pathname.startsWith('/_font/')) return r.fulfill({ path: path.join(FONT, 'files', path.basename(u.pathname)), headers: { 'access-control-allow-origin': '*' } });
     if (u.pathname === '/_event.jpg') return r.fulfill({ path: path.join(HERE, '../img/share-home.jpg') });
     const f = path.join(SIGNUP, 'public', u.pathname === '/' ? 'index.html' : u.pathname);
@@ -165,7 +165,7 @@ await tap(sheet('送出')); await page.waitForTimeout(900);
 await shot('friend-3', [page.locator('.row.between', { hasText: '這場你要付' }).last()], { y: .5 });
 // 付款
 await shot('pay-1', ['.opts'], { y: .45 });
-await tap('.opt:has-text("轉帳")'); await page.fill('#last5', '12345'); await shot('pay-2', ['#last5', btn('我轉好了')], { y: .6 });
+await tap('.opt:has-text("轉帳")'); await page.fill('#last5', '12345'); await shot('pay-2', [['.copybank', 1], ['#last5', 2], [btn('我轉好了'), 3]], { y: .5 });
 await tap(btn('我轉好了')); await page.waitForTimeout(900); await shot('pay-3', [page.locator('.hint', { hasText: '已回報轉帳' })], { y: .5 });
 // 候補
 await open(0);
