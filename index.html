@@ -22,13 +22,18 @@
    Layout: one page, phone first. Blue court hero, then one anchored section per service; sections rise in as you scroll. */
 :root {
   /* palette from the 免費工商服務 poster: court blue, yellow, navy */
+  /* theme.js 會依下一場臨打換掉 main、底色、on-main 這些顏色；這裡是預設的藍色 */
   --jy-main: #1F4E9E;
+  --jy-main-d: #1F4E9E; /* 文字用，比色塊深一點 */
   --jy-accent: #F5B700;
   --jy-accent-soft: #FFE08A;
   --jy-ink: #0F2147;
   --jy-bg: #E8EEF8;
   --jy-blue: #CFD9EA;
   --jy-line: #3C65AA;
+  --jy-on-main: #F5B700; /* 色塊上的圖示 */
+  --jy-on-main-soft: #FFE08A; /* 色塊上的副標 */
+  --jy-on-main-dim: rgba(255,255,255,.75); /* 色塊上的小字 */
   --jy-cream: #F6F8FC;
   --jy-white: #FFFFFF;
   --jy-muted: #4A5878;
@@ -44,7 +49,7 @@ img, svg { max-width: 100%; }
 .wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 
 /* nav */
-.nav { position: sticky; top: 0; z-index: 10; background: var(--jy-main); color: #fff; padding-top: env(safe-area-inset-top, 0px); transition: box-shadow .3s ease; }
+.nav { position: sticky; top: 0; z-index: 10; background: var(--jy-main); color: #fff; padding-top: env(safe-area-inset-top, 0px); transition: box-shadow .3s ease, background-color .5s ease; }
 .nav.scrolled { box-shadow: 0 4px 18px rgba(15,33,71,.35); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
 .brand img { display: block; width: 30px; height: 30px; }
@@ -54,11 +59,12 @@ img, svg { max-width: 100%; }
 .nav-links a { position: relative; text-decoration: none; font-weight: 700; font-size: 15px; padding: 10px 10px; border-radius: 8px; white-space: nowrap; }
 .nav-links a::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 3px; border-radius: 3px; background: var(--jy-accent); transform: scaleX(0); transition: transform .3s ease; }
 .nav-links a.active::after { transform: scaleX(1); }
-.nav-links a.active { color: var(--jy-accent-soft); }
+.nav-links a.active { color: var(--jy-on-main-soft); }
 .nav-links a:hover, .nav-links a:focus-visible { background: rgba(255,255,255,.14); }
 
 /* hero */
-.hero { background: var(--jy-main); color: #fff; overflow: hidden; position: relative; }
+.hero { background: var(--jy-main); color: #fff; overflow: hidden; position: relative; transition: background-color .5s ease; }
+.court g { stroke: var(--jy-line); }
 .court { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero .wrap { position: relative; }
 .hero .anim { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
@@ -70,7 +76,7 @@ img, svg { max-width: 100%; }
 .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; padding-block: 40px 56px; }
 .tag { display: inline-block; background: var(--jy-accent); color: var(--jy-ink); font-weight: 700; font-size: 14px; padding: 4px 14px; border-radius: 8px; }
 .hero h1 { font-weight: 700; font-size: clamp(34px, 7vw, 56px); line-height: 1.2; margin: 16px 0 12px; letter-spacing: .02em; text-wrap: balance; }
-.hero p { color: var(--jy-accent-soft); font-weight: 700; font-size: clamp(17px, 3.6vw, 21px); margin: 0 0 28px; }
+.hero p { color: var(--jy-on-main-soft); font-weight: 700; font-size: clamp(17px, 3.6vw, 21px); margin: 0 0 28px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn { transition: transform .2s ease, filter .2s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; border: 2px solid transparent; }
 .btn-accent { background: var(--jy-accent); color: var(--jy-ink); }
@@ -78,7 +84,7 @@ img, svg { max-width: 100%; }
 .btn:active { transform: translateY(0); }
 .btn-ghost { border-color: rgba(255,255,255,.7); color: #fff; }
 .btn-main { background: var(--jy-main); color: #fff; }
-.btn-line { border-color: var(--jy-main); color: var(--jy-main); background: #fff; }
+.btn-line { border-color: var(--jy-main); color: var(--jy-main-d); background: #fff; }
 .btn:focus-visible, .nav-links a:focus-visible, .card:focus-visible { outline: 3px solid var(--jy-accent); outline-offset: 2px; }
 .slogan-wm { justify-self: end; height: 340px; width: auto; opacity: .9; }
 
@@ -87,14 +93,16 @@ img, svg { max-width: 100%; }
 .quick .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .card { display: grid; gap: 4px; background: #fff; border: 2px solid var(--jy-blue); border-radius: 16px; padding: 16px; text-decoration: none; box-shadow: 0 6px 20px rgba(15,33,71,.10); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(15,33,71,.16); border-color: var(--jy-accent); }
-.card b { font-weight: 700; font-size: 17px; color: var(--jy-main); }
+.card b { font-weight: 700; font-size: 17px; color: var(--jy-main-d); }
 .card span { font-size: 14px; color: var(--jy-muted); }
 .card .ico { width: 36px; height: 36px; }
+.ico [stroke="#1F4E9E"] { stroke: var(--jy-main); }
+.ico [fill="#1F4E9E"] { fill: var(--jy-main); }
 
 /* sections */
 section.block { padding-block: 56px 8px; }
 .eyebrow { color: var(--jy-accent); font-weight: 700; font-size: 14px; letter-spacing: .08em; }
-h2 { font-weight: 700; font-size: clamp(26px, 5vw, 34px); line-height: 1.3; margin: 4px 0 8px; color: var(--jy-main); text-wrap: balance; }
+h2 { font-weight: 700; font-size: clamp(26px, 5vw, 34px); line-height: 1.3; margin: 4px 0 8px; color: var(--jy-main-d); text-wrap: balance; }
 .lead { margin: 0 0 24px; max-width: 40em; }
 h3 { font-weight: 700; font-size: 19px; margin: 0 0 8px; }
 .panel { background: var(--jy-bg); border-radius: 20px; padding: 24px; }
@@ -115,13 +123,13 @@ h3 { font-weight: 700; font-size: 19px; margin: 0 0 8px; }
 /* sessions */
 .sessions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
 .session { background: #fff; border: 2px solid var(--jy-blue); border-radius: 16px; padding: 16px; display: grid; gap: 6px; align-content: start; }
-.session .day { font-weight: 700; font-size: 22px; color: var(--jy-main); }
+.session .day { font-weight: 700; font-size: 22px; color: var(--jy-main-d); }
 .session .place { font-weight: 700; }
 .session dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; }
 .session dt { color: var(--jy-muted); }
 .session dd { margin: 0; font-weight: 700; }
 .sessions.trio { grid-template-columns: repeat(3, 1fr); }
-.level { display: inline-block; background: var(--jy-blue); color: var(--jy-main); font-weight: 700; font-size: 13px; padding: 2px 10px; border-radius: 999px; justify-self: start; }
+.level { display: inline-block; background: var(--jy-blue); color: var(--jy-main-d); font-weight: 700; font-size: 13px; padding: 2px 10px; border-radius: 999px; justify-self: start; }
 .perks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
 .perks li { padding-left: 28px; position: relative; }
 .perks li::before { content: ""; position: absolute; left: 0; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--jy-main); }
@@ -137,15 +145,15 @@ h3 { font-weight: 700; font-size: 19px; margin: 0 0 8px; }
 .steps.three { grid-template-columns: repeat(3, 1fr); }
 .biz { background: var(--jy-main); color: #fff; border-radius: 24px; padding: 28px 24px; position: relative; overflow: hidden; }
 .biz h2 { color: #fff; }
-.biz .lead { color: var(--jy-accent-soft); font-weight: 700; }
+.biz .lead { color: var(--jy-on-main-soft); font-weight: 700; }
 .biz .steps li { background: #fff; color: var(--jy-ink); }
 .biz .steps li::before { background: var(--jy-accent); color: var(--jy-ink); }
 .biz .chips li { background: rgba(255,255,255,.14); color: #fff; }
-.biz .note { color: rgba(255,255,255,.75); }
+.biz .note { color: var(--jy-on-main-dim); }
 .banner { display: inline-block; background: var(--jy-accent); color: var(--jy-ink); font-weight: 700; padding: 6px 16px; border-radius: 10px; margin-bottom: 16px; }
 
 .brands { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.brands li { background: #fff; border-radius: 12px; padding: 12px 6px; text-align: center; font-weight: 700; letter-spacing: .06em; color: var(--jy-main); }
+.brands li { background: #fff; border-radius: 12px; padding: 12px 6px; text-align: center; font-weight: 700; letter-spacing: .06em; color: var(--jy-main-d); }
 .features { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .features li { background: #fff; border: 2px solid var(--jy-blue); border-radius: 16px; padding: 16px; display: grid; gap: 2px; align-content: start; }
 .features b { font-weight: 700; font-size: 17px; }
@@ -160,7 +168,7 @@ h3 { font-weight: 700; font-size: 19px; margin: 0 0 8px; }
 .session .when { display: inline-block; justify-self: start; background: var(--jy-accent); color: var(--jy-ink); font-weight: 700; font-size: 13px; padding: 2px 10px; border-radius: 999px; }
 .session.link { text-decoration: none; transition: transform .25s ease, border-color .25s ease; }
 .session.link:hover { transform: translateY(-4px); border-color: var(--jy-accent); }
-.session .more { font-weight: 700; color: var(--jy-main); font-size: 14px; }
+.session .more { font-weight: 700; color: var(--jy-main-d); font-size: 14px; }
 
 .social svg { width: 20px; height: 20px; flex: none; }
 .sessions.club3 { grid-template-columns: repeat(3, 1fr); }
@@ -174,7 +182,7 @@ h3 { font-weight: 700; font-size: 19px; margin: 0 0 8px; }
 .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
 .sec-head h2 { margin: 0; }
 .sec-head .sub { margin: 2px 0 0; font-weight: 700; color: var(--jy-muted); font-size: 16px; }
-.sec-ico { flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--jy-main); color: var(--jy-accent); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(31,78,158,.25); }
+.sec-ico { flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--jy-main); color: var(--jy-on-main); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(15,33,71,.18); }
 .sec-ico svg { width: 28px; height: 28px; }
 h3.bar { display: flex; align-items: center; gap: 10px; font-size: 20px; margin: 0 0 4px; }
 h3.bar::before { content: ""; width: 6px; height: 22px; border-radius: 3px; background: var(--jy-accent); flex: none; }
@@ -185,7 +193,7 @@ section.block > h3.bar { margin: 28px 0 12px; }
 .logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .also { margin: 12px 0 0; font-weight: 700; }
 .auth { display: inline-block; background: var(--jy-accent); color: var(--jy-ink); font-weight: 700; font-size: 14px; line-height: 1.6; padding: 2px 12px; border-radius: 999px; }
-.logos li { background: #fff; border-radius: 12px; height: 64px; display: grid; place-items: center; padding: 10px; font-weight: 700; letter-spacing: .06em; color: var(--jy-main); }
+.logos li { background: #fff; border-radius: 12px; height: 64px; display: grid; place-items: center; padding: 10px; font-weight: 700; letter-spacing: .06em; color: var(--jy-main-d); }
 .logos img { max-height: 40px; max-width: 100%; object-fit: contain; }
 /* LINE lookup steps */
 .mini { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
@@ -194,7 +202,7 @@ section.block > h3.bar { margin: 28px 0 12px; }
 .mi svg { width: 24px; height: 24px; }
 .mini b { display: block; font-weight: 700; font-size: 17px; line-height: 1.4; }
 .mini span:not(.mi) { font-size: 14px; color: var(--jy-muted); }
-.privacy { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 14px; font-weight: 700; color: var(--jy-main); }
+.privacy { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 14px; font-weight: 700; color: var(--jy-main-d); }
 .privacy svg { width: 18px; height: 18px; flex: none; }
 /* venues: each session in its venue color */
 .venues { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -227,7 +235,7 @@ section.block > h3.bar { margin: 28px 0 12px; }
 /* LINE box with QR */
 .line-box { background: var(--jy-main); color: #fff; border-radius: 24px; padding: 28px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
 .line-box h2 { color: #fff; margin: 0 0 4px; }
-.line-box .sub { margin: 0 0 18px; color: var(--jy-accent-soft); font-weight: 700; }
+.line-box .sub { margin: 0 0 18px; color: var(--jy-on-main-soft); font-weight: 700; }
 .line-text { display: grid; gap: 12px; }
 .line-text .sub { margin: 0; }
 .lineid { font-weight: 700; font-size: 18px; }
@@ -251,17 +259,17 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
 .resume h3 { font-size: 16px; margin: 0 0 4px; }
 .resume ul { list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--jy-muted); }
 .resume li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; }
-.resume li span { font-weight: 700; color: var(--jy-main); }
+.resume li span { font-weight: 700; color: var(--jy-main-d); }
 @media (max-width: 480px) { .resume { grid-template-columns: 76px 1fr; gap: 12px; align-items: start; } .resume img { width: 76px; height: 50px; } .resume li { grid-template-columns: 40px 1fr; } }
 /* (old certificate card styles, unused) */
 .cert { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; background: #fff; border: 2px solid var(--jy-blue); border-radius: 20px; padding: 16px; margin: 0 0 16px; }
 .cert img { width: 100%; height: auto; border-radius: 14px; display: block; }
 .cert-badge { display: inline-block; background: var(--jy-accent); color: var(--jy-ink); font-weight: 700; font-size: 13px; padding: 2px 12px; border-radius: 999px; }
-.cert h3 { font-size: 22px; margin: 8px 0 6px; color: var(--jy-main); }
+.cert h3 { font-size: 22px; margin: 8px 0 6px; color: var(--jy-main-d); }
 .cert p { margin: 0 0 12px; }
 .cert-years { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .cert-years li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; background: var(--jy-bg); border-radius: 12px; padding: 8px 12px; }
-.cert-years b { font-size: 22px; color: var(--jy-main); }
+.cert-years b { font-size: 22px; color: var(--jy-main-d); }
 .cert-years span { font-size: 14px; line-height: 1.45; }
 /* venue photos */
 .v-photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
@@ -323,6 +331,7 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
 }
 .ph { display: inline-block !important; }
 </style>
+<script src="theme.js"></script>
 </head>
 <body>
 
@@ -437,17 +446,17 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
     </header>
     <p class="lead"><span class="ph">固定時間、</span><span class="ph">固定場地，</span><span class="ph">下班直接來打就好。</span><br><span class="ph">新手友善，</span><span class="ph">一個人來也 OK！</span></p>
     <div class="venues">
-      <div class="venue" style="--v:#4A6FB5;--va:#C8203A">
+      <div class="venue" style="--v:#456FB7;--va:#C8203A">
         <div class="v-photo"><img src="img/venue-guomin.webp" alt="週二國民場打球的樣子" width="1200" height="675" loading="lazy"><div class="v-top"><span class="day">週二</span><span class="place">國民場</span></div></div>
         <div class="v-body"><span class="level">初階・中階</span>
           <dl><dt>時間</dt><dd>20:00–22:00</dd><dt>地點</dt><dd>國民運動中心</dd><dt>費用</dt><dd class="fee">180 元</dd></dl></div>
       </div>
-      <div class="venue" style="--v:#A8458F;--va:#E8702A">
+      <div class="venue" style="--v:#AE5390;--va:#E8702A">
         <div class="v-photo"><img src="img/venue-humei.webp" alt="週四湖美場打球的樣子" width="1200" height="675" loading="lazy"><div class="v-top"><span class="day">週四</span><span class="place">湖美場</span></div></div>
         <div class="v-body"><span class="level">中階</span>
           <dl><dt>時間</dt><dd>20:00–22:00</dd><dt>地點</dt><dd>湖美羽球館</dd><dt>費用</dt><dd class="fee">180 元</dd></dl></div>
       </div>
-      <div class="venue" style="--v:#2E7A5C;--va:#B8413A">
+      <div class="venue" style="--v:#27715A;--va:#B8413A">
         <div class="v-photo"><img src="img/venue-linsen.webp" alt="週日林森場打球的樣子" width="1200" height="675" loading="lazy"><div class="v-top"><span class="day">週日</span><span class="place">林森場</span></div></div>
         <div class="v-body"><span class="level">初階</span>
           <dl><dt>時間</dt><dd>19:00–21:00</dd><dt>地點</dt><dd>嘉大林森樂育堂</dd><dt>費用</dt><dd class="fee">160 元</dd></dl></div>
