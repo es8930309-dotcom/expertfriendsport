@@ -339,12 +339,11 @@ function draw(){
   // 拍喉：從拍框外緣直接長出來，跟拍框一體（中間不畫接縫）
   const FP=(V.frame||D.frame).filter(q=>q[1]>0).sort((u,v)=>u[0]-v[0]);
   const yc=x=>{ for(let i=0;i<FP.length-1;i++){ const u=FP[i],v=FP[i+1]; if(u[0]<=x&&x<=v[0]) return u[1]+(v[1]-u[1])*(x-u[0])/((v[0]-u[0])||1); } return FP[0][1]; };
-  const X0=135, yL=yc(-X0)+21, yR=yc(X0)+21, yS=Math.max(yL,yR)+150, yEnd=1140+bt;
+  // 短短的細拍喉：小圓角從外緣收進來，往下一小段就截斷
+  const X0=46, W2=19, yL=yc(-X0)+21, yR=yc(X0)+21, yN=Math.max(yL,yR)+26, yEnd=yN+58;
   const top=FP.filter(q=>Math.abs(q[0])<X0).map(q=>`${q[0]} ${q[1]+14}`).reverse().join('L');
-  el('path',{d:`M${-X0} ${yc(-X0)+14}L${-X0} ${yL}C${-X0*.5} ${yL+22} -26 ${yL+70} -22 ${yS}L22 ${yS}C26 ${yR+70} ${X0*.5} ${yR+22} ${X0} ${yR}L${X0} ${yc(X0)+14}L${top}Z`,fill:'#fff'},gFrame);
-  el('path',{d:`M${-X0} ${yL}C${-X0*.5} ${yL+22} -26 ${yL+70} -22 ${yS}M22 ${yS}C26 ${yR+70} ${X0*.5} ${yR+22} ${X0} ${yR}`,fill:'none',stroke:INK,'stroke-width':4,'stroke-linecap':'round'},gFrame);
-  lg.setAttribute('y1',yS); lg.setAttribute('y2',yEnd);
-  el('path',{d:`M-22 ${yS-1}L-22 ${yEnd}M22 ${yS-1}L22 ${yEnd}`,fill:'none',stroke:'url(#shaftFade)','stroke-width':4},gFrame);
+  el('path',{d:`M${-X0} ${yc(-X0)+14}L${-X0} ${yL}Q${-W2} ${yL} ${-W2} ${yN}L${-W2} ${yEnd}L${W2} ${yEnd}L${W2} ${yN}Q${W2} ${yR} ${X0} ${yR}L${X0} ${yc(X0)+14}L${top}Z`,fill:'#fff'},gFrame);
+  el('path',{d:`M${-X0} ${yL}Q${-W2} ${yL} ${-W2} ${yN}L${-W2} ${yEnd}L${W2} ${yEnd}L${W2} ${yN}Q${W2} ${yR} ${X0} ${yR}`,fill:'none',stroke:INK,'stroke-width':4,'stroke-linejoin':'round','stroke-linecap':'round'},gFrame);
   // holes
   V.holes.forEach((h,i)=>{
     if(h[3]) el('circle',{cx:h[0],cy:h[1],r:15,fill:'#fff',stroke:'#F0A020','stroke-width':6},gHole);
