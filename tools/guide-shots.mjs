@@ -143,6 +143,16 @@ await shot('list-1', [['.ptabs', 1], [page.locator('.scard .title').first(), 2],
 await open(0, '#d20270105');
 await shot('list-2', [page.locator('table.info a')], { y: .55 });
 await shot('list-3', [page.locator('ul.list').first()], { y: .45 });
+// 帶三位朋友，再取消其中一位（拍完全部取消，後面的畫面不受影響）
+act(0, { action: 'join', date: D2 }); ['小志', '阿德', '小芸'].forEach(f => { offset += 1000; act(0, { action: 'friend', date: D2, friend: f }); });
+await open(0, '#d20270105');
+await shot('friend-4', [[page.locator('.hint', { hasText: '你帶的朋友' }), 1], [page.locator('.row.between', { hasText: '這場你要付' }).last(), 2]], { top: 0 });
+await shot('cancel-1', [btn('取消報名', '#actionbar')], { top: 0 });
+await tap(btn('取消報名', '#actionbar')); await page.locator('.sheet label.check', { hasText: '阿德' }).locator('input').check();
+await shot('cancel-2', [[page.locator('.sheet label.check', { hasText: '阿德' }), 1], [sheet('取消勾選的'), 2]]);
+await tap(sheet('取消勾選的')); await page.waitForTimeout(900);
+await shot('cancel-3', [page.locator('.hint', { hasText: '你帶的朋友' }), page.locator('.row.between', { hasText: '這場你要付' }).last()], { top: 0 });
+act(0, { action: 'cancel', date: D2, ids: book.S['報名'].g.filter(r => r[7] === uid(0) && r[6] === '報名').map(r => r[0]) });
 // 報名臨打
 await open(0);
 await shot('join-1', [page.locator('.scard .quick button').first()], { top: 0 });
@@ -156,10 +166,6 @@ await shot('friend-3', [page.locator('.row.between', { hasText: '這場你要付
 // 付款
 await shot('pay-1', ['.opts'], { y: .45 });
 await tap('.opt:has-text("轉帳")'); await page.fill('#last5', '12345'); await shot('pay-2', ['#last5', btn('我轉好了')], { y: .6 });
-// 取消
-await shot('cancel-1', [btn('取消報名', '#actionbar')], { top: 0 });
-await tap(btn('取消報名', '#actionbar')); await page.locator('.sheet input').nth(1).check(); await shot('cancel-2', [page.locator('.sheet label.check').nth(1), sheet('取消勾選的')]);
-await tap(sheet('再想想'));
 await tap(btn('我轉好了')); await page.waitForTimeout(900); await shot('pay-3', [page.locator('.hint', { hasText: '已回報轉帳' })], { y: .5 });
 // 候補
 await open(0);

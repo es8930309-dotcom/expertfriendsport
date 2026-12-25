@@ -192,10 +192,25 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
 
 /* this page */
 section.block { padding-top: 48px; }
+.quick3 { margin-top: 28px; }
+.quick3 h2, .t2 { font-size: 24px; margin: 0 0 12px; }
+.t2 { margin-top: 36px; }
+.quick3 .steps { grid-template-columns: repeat(3, 1fr); }
+.quick3 .steps span { font-size: 15px; }
+.vs { margin: 0; display: grid; gap: 8px; }
+.vs div { display: grid; grid-template-columns: 5em 1fr 1fr; gap: 10px; align-items: center; background: #fff; border: 2px solid var(--jy-blue); border-radius: 12px; padding: 10px 14px; line-height: 1.45; }
+.vs .vh { background: none; border-color: transparent; padding-block: 0; font-weight: 700; font-size: 14px; color: var(--jy-muted); }
+.vs dt { font-weight: 700; color: var(--jy-main); }
+.vs dd { margin: 0; font-weight: 700; }
+.vs .old { font-weight: 400; font-size: 14px; color: var(--jy-muted); }
+.tl { margin: 12px 0 8px; font-weight: 700; color: var(--jy-muted); }
+.send { margin-left: auto; flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--jy-blue); background: #fff; color: var(--jy-main); font: 700 14px/1 var(--font); cursor: pointer; }
+.send:hover { border-color: var(--jy-main); }
+.send:focus-visible { outline: 3px solid var(--jy-accent); outline-offset: 2px; }
 section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
 .notice { background: var(--jy-accent-soft); border-radius: 16px; padding: 14px 18px; margin-top: 20px; }
 .notice b { display: block; }
-.toc { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.toc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .toc a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 8px 14px; border-radius: 12px; background: #fff; border: 2px solid var(--jy-blue); font-weight: 700; text-decoration: none; color: var(--jy-main); }
 .toc a::after { content: "›"; color: var(--jy-accent); font-size: 20px; line-height: 1; }
 .toc a:hover, .toc a:focus-visible { border-color: var(--jy-main); }
@@ -234,6 +249,10 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
 .end { padding-bottom: 56px; }
 @media (max-width: 820px) {
   .toc { grid-template-columns: 1fr 1fr; }
+  .quick3 .steps { grid-template-columns: 1fr; gap: 8px; }
+  .quick3 .steps li { display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; padding: 12px 14px; }
+  .quick3 .steps li::before { grid-row: 1 / 3; margin: 0; align-self: center; }
+  .vs div { grid-template-columns: 4.2em 1fr 1fr; padding: 10px 12px; }
   .flow { margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
   .flow li { flex-basis: min(78vw, 320px); }
   .flow li:only-child { flex-basis: 100%; }
@@ -281,14 +300,36 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
 
   <div class="wrap">
     <div class="notice" data-until="2027-01-03T21:00:00+08:00"><b>報名系統 12/27（日）00:00 開放</b><span class="ph">從 1/3（日）林森場開始用系統報名，</span><span class="ph">12 月的場次照舊在社群接龍。</span></div>
+    <section class="quick3" aria-label="快速報名">
+      <h2>只想先報名，看這 3 步</h2>
+      <ol class="steps three">
+        <li><b>用 LINE 登入</b><span><span class="ph">第一次要選名字，</span><span class="ph">之後就不用了</span></span></li>
+        <li><b>按「報名臨打」</b><span><span class="ph">找到想打的那一場，</span><span class="ph">按橘色按鈕</span></span></li>
+        <li><b>看到綠色就成功</b><span><span class="ph">不能來，</span><span class="ph">記得回來按取消</span></span></li>
+      </ol>
+      <div class="cta-row"><a class="btn btn-main" href="#start">看圖一步一步做</a></div>
+    </section>
+    <h2 class="t2">和社群接龍有什麼不同</h2>
+    <dl class="vs">
+      <div class="vh" aria-hidden="true"><span></span><span>社群接龍</span><span>報名系統</span></div>
+      <div><dt>報名</dt><dd class="old">在社群留言</dd><dd>按一下就好</dd></div>
+      <div><dt>剩幾位</dt><dd class="old">自己數</dd><dd>打開就看得到</dd></div>
+      <div><dt>有人取消</dt><dd class="old">看到訊息才知道</dd><dd>候補自動往前排</dd></div>
+      <div><dt>要付多少</dt><dd class="old">自己算</dd><dd>自動加總</dd></div>
+    </dl>
+    <h2 class="t2">想找哪一個功能</h2>
+    <p class="tl">最常用</p>
     <ul class="toc">
       <li><a href="#start">第一次使用</a></li>
-      <li><a href="#list">看場次</a></li>
       <li><a href="#join">報名臨打</a></li>
       <li><a href="#wait">額滿排候補</a></li>
       <li><a href="#friend">帶朋友</a></li>
       <li><a href="#pay">付款</a></li>
       <li><a href="#cancel">取消報名</a></li>
+    </ul>
+    <p class="tl">其他功能</p>
+    <ul class="toc">
+      <li><a href="#list">看場次</a></li>
       <li><a href="#season">季打出席、請假</a></li>
       <li><a href="#plan">申請季打</a></li>
       <li><a href="#me">次數和點數</a></li>
@@ -306,6 +347,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
     <header class="sec-head">
       <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H3"/></svg></span>
       <div><h2>第一次使用</h2><p class="sub"><span class="ph">用 LINE 登入，</span><span class="ph">選一次名字就好</span></p></div>
+      <button class="send" type="button" data-id="start" data-t="第一次使用" aria-label="把「第一次使用」的教學傳給球友">傳給球友</button>
     </header>
     <ol class="flow" aria-label="第一次使用，共 4 步" tabindex="0">
       <li>
@@ -332,6 +374,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
     <div class="panel tip">
       <h3>第一次來打球</h3>
       <ul class="checks">
+        <li><span class="ph">一個人來也 OK。</span></li>
         <li><span class="ph">開打前 10 分鐘到。</span></li>
         <li><span class="ph">帶球拍、</span><span class="ph">水、</span><span class="ph">室內羽球鞋。</span></li>
         <li><span class="ph">到場找團主，</span><span class="ph">說你是第一次來。</span></li>
@@ -343,6 +386,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
     <header class="sec-head">
       <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
       <div><h2>看場次</h2><p class="sub"><span class="ph">首頁會列出這幾天的場次</span></p></div>
+      <button class="send" type="button" data-id="list" data-t="看場次" aria-label="把「看場次」的教學傳給球友">傳給球友</button>
     </header>
     <ol class="flow" aria-label="看場次，共 3 步" tabindex="0">
       <li>
@@ -368,6 +412,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
     <header class="sec-head">
       <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
       <div><h2>報名臨打</h2><p class="sub"><span class="ph">按一下就完成，</span><span class="ph">不用在社群留言</span></p></div>
+      <button class="send" type="button" data-id="join" data-t="報名臨打" aria-label="把「報名臨打」的教學傳給球友">傳給球友</button>
     </header>
     <ol class="flow" aria-label="報名臨打，共 3 步" tabindex="0">
       <li>
@@ -386,7 +431,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
         <img src="img/join-3.webp" alt="第 3 步的手機畫面：看到綠色就成功了" width="720" height="1292" loading="lazy">
       </li>
     </ol>
-    <h3 class="bar" id="wait">額滿了，排候補</h3>
+    <h3 class="bar" id="wait"><span>額滿了，排候補</span><button class="send" type="button" data-id="wait" data-t="額滿了，排候補" aria-label="把「額滿了，排候補」的教學傳給球友">傳給球友</button></h3>
     <p class="p-sub"><span class="ph">有人取消，</span><span class="ph">系統會照順序自動遞補</span></p>
     <ol class="flow" aria-label="排候補，共 4 步" tabindex="0">
       <li>
@@ -410,9 +455,9 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
         <img src="img/wait-4.webp" alt="第 4 步的手機畫面：遞補成功" width="720" height="1292" loading="lazy">
       </li>
     </ol>
-    <h3 class="bar" id="friend">帶朋友一起來</h3>
+    <h3 class="bar" id="friend"><span>帶朋友一起來</span><button class="send" type="button" data-id="friend" data-t="帶朋友一起來" aria-label="把「帶朋友一起來」的教學傳給球友">傳給球友</button></h3>
     <p class="p-sub"><span class="ph">朋友不用登入，</span><span class="ph">你幫他報名就好</span></p>
-    <ol class="flow" aria-label="帶朋友，共 3 步" tabindex="0">
+    <ol class="flow" aria-label="帶朋友，共 4 步" tabindex="0">
       <li>
         <h4><span class="n">1</span><span>按「帶朋友」</span></h4>
         <p><span class="ph">點進場次，</span><span class="ph">按最下面的「帶朋友」。</span><br><span class="ph">自己沒報名，</span><span class="ph">也可以只幫朋友報。</span></p>
@@ -420,7 +465,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
       </li>
       <li>
         <h4><span class="n">2</span><span>填朋友的名字</span></h4>
-        <p><span class="ph">名字可以不填。</span><br><span class="ph">一次報一位，</span><span class="ph">要帶兩位就再按一次。</span></p>
+        <p><span class="ph">一次報一位。</span><br><span class="ph">帶兩位以上，</span><span class="ph">請填名字，</span><span class="ph">之後要取消才分得出是誰。</span></p>
         <img src="img/friend-2.webp" alt="第 2 步的手機畫面：填朋友的名字" width="720" height="1292" loading="lazy">
       </li>
       <li>
@@ -428,8 +473,13 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
         <p><span class="ph">朋友的費用算在你這裡，</span><span class="ph">參與次數也算你的。</span></p>
         <img src="img/friend-3.webp" alt="第 3 步的手機畫面：費用會自動加總" width="720" height="1292" loading="lazy">
       </li>
+      <li>
+        <h4><span class="n">4</span><span>帶三位，就做三次</span></h4>
+        <p><span class="ph">每位朋友都重複第 1、</span><span class="ph">2 步。</span><br><span class="ph">①這裡會列出你帶的朋友，</span><span class="ph">②是全部加起來的費用。</span></p>
+        <img src="img/friend-4.webp" alt="第 4 步的手機畫面：帶三位，就做三次" width="720" height="1292" loading="lazy">
+      </li>
     </ol>
-    <h3 class="bar" id="pay">付款</h3>
+    <h3 class="bar" id="pay"><span>付款</span><button class="send" type="button" data-id="pay" data-t="付款" aria-label="把「付款」的教學傳給球友">傳給球友</button></h3>
     <p class="p-sub"><span class="ph">現場付現、</span><span class="ph">轉帳都可以</span></p>
     <ol class="flow" aria-label="付款，共 3 步" tabindex="0">
       <li>
@@ -448,23 +498,29 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
         <img src="img/pay-3.webp" alt="第 3 步的手機畫面：等團主核對" width="720" height="1292" loading="lazy">
       </li>
     </ol>
-    <h3 class="bar" id="cancel">取消報名</h3>
+    <h3 class="bar" id="cancel"><span>取消報名</span><button class="send" type="button" data-id="cancel" data-t="取消報名" aria-label="把「取消報名」的教學傳給球友">傳給球友</button></h3>
     <p class="p-sub"><span class="ph">不能來，</span><span class="ph">請在開打 1 小時前取消</span></p>
-    <ol class="flow" aria-label="取消報名，共 2 步" tabindex="0">
+    <ol class="flow" aria-label="取消報名，共 3 步" tabindex="0">
       <li>
         <h4><span class="n">1</span><span>按「取消報名」</span></h4>
-        <p><span class="ph">點進你報名的那一場，</span><span class="ph">按最下面的紅字按鈕。</span></p>
+        <p><span class="ph">點進你報名的那一場，</span><span class="ph">按最下面的紅字按鈕。</span><br><span class="ph">括號裡是你報名的總人數。</span></p>
         <img src="img/cancel-1.webp" alt="第 1 步的手機畫面：按「取消報名」" width="720" height="1292" loading="lazy">
       </li>
       <li>
-        <h4><span class="n">2</span><span>選要取消的人</span></h4>
-        <p><span class="ph">有帶朋友，</span><span class="ph">就勾選要取消的人，</span><span class="ph">再按「取消勾選的」。</span><br><span class="ph">只報自己一位，</span><span class="ph">按「確定取消」就好。</span></p>
-        <img src="img/cancel-2.webp" alt="第 2 步的手機畫面：選要取消的人" width="720" height="1292" loading="lazy">
+        <h4><span class="n">2</span><span>勾選要取消的人</span></h4>
+        <p><span class="ph">①例如帶了三位朋友，</span><span class="ph">有一位不能來，</span><span class="ph">只勾他就好。</span><br><span class="ph">②按「取消勾選的」。</span></p>
+        <img src="img/cancel-2.webp" alt="第 2 步的手機畫面：勾選要取消的人" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">3</span><span>其他人不受影響</span></h4>
+        <p><span class="ph">名單和費用會自動更新，</span><span class="ph">你和其他朋友的位子都還在。</span></p>
+        <img src="img/cancel-3.webp" alt="第 3 步的手機畫面：其他人不受影響" width="720" height="1292" loading="lazy">
       </li>
     </ol>
+    <p class="note"><span class="ph">只報自己一位的話，</span><span class="ph">不用勾選，</span><span class="ph">按「確定取消」就好。</span><br><span class="ph">「全部取消」會連你自己的報名一起取消，</span><span class="ph">按之前看清楚。</span></p>
     <div class="alert">
       <span class="x" aria-hidden="true">!</span>
-      <div><b>沒取消，也沒來</b><p><span class="ph">第一次會提醒你，</span><span class="ph">第二次會暫停報名。</span><br><span class="ph">補繳場地費 100 元後恢復。</span></p></div>
+      <div><b>不能來，記得取消</b><p><span class="ph">你一取消，</span><span class="ph">位子馬上讓給候補的球友。</span><br><span class="ph">沒取消也沒來，</span><span class="ph">第一次會提醒你，</span><span class="ph">第二次會暫停報名。</span><br><span class="ph">補繳場地費 100 元後恢復。</span></p></div>
     </div>
   </section>
 
@@ -472,6 +528,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
     <header class="sec-head">
       <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 7-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9"/></svg></span>
       <div><h2>季打球友</h2><p class="sub"><span class="ph">位子先幫你留著，</span><span class="ph">記得回覆</span></p></div>
+      <button class="send" type="button" data-id="season" data-t="季打球友" aria-label="把「季打球友」的教學傳給球友">傳給球友</button>
     </header>
     <ol class="flow" aria-label="季打出席、請假，共 3 步" tabindex="0">
       <li>
@@ -496,7 +553,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
         <li><span class="ph">開打前 1 小時還沒回覆，</span><span class="ph">保留的位子會先讓給臨打。</span><br><span class="ph">這時再按出席，</span><span class="ph">有空位就排得進去，</span><span class="ph">額滿就排候補。</span></li>
       </ul>
     </div>
-    <h3 class="bar" id="plan">申請季打</h3>
+    <h3 class="bar" id="plan"><span>申請季打</span><button class="send" type="button" data-id="plan" data-t="申請季打" aria-label="把「申請季打」的教學傳給球友">傳給球友</button></h3>
     <p class="p-sub"><span class="ph">每週固定來，</span><span class="ph">可以選季繳或年繳</span></p>
     <ol class="flow" aria-label="申請季打，共 3 步" tabindex="0">
       <li>
@@ -521,6 +578,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
     <header class="sec-head">
       <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
       <div><h2>次數和點數</h2><p class="sub"><span class="ph">來打球就會累積，</span><span class="ph">帶朋友來也算你的</span></p></div>
+      <button class="send" type="button" data-id="me" data-t="次數和點數" aria-label="把「次數和點數」的教學傳給球友">傳給球友</button>
     </header>
     <ol class="flow" aria-label="次數和點數，共 2 步" tabindex="0">
       <li>
@@ -535,7 +593,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
       </li>
     </ol>
     <p class="note"><span class="ph">次數和點數，</span><span class="ph">團主點名後才會更新。</span></p>
-    <h3 class="bar" id="points">點數兌換</h3>
+    <h3 class="bar" id="points"><span>點數兌換</span><button class="send" type="button" data-id="points" data-t="點數兌換" aria-label="把「點數兌換」的教學傳給球友">傳給球友</button></h3>
     <p class="p-sub"><span class="ph">寫著「選場次，</span><span class="ph">馬上生效」的，</span><span class="ph">換了就能用</span></p>
     <ol class="flow" aria-label="點數兌換，共 5 步" tabindex="0">
       <li>
@@ -571,12 +629,12 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
         <li><span class="ph">品項和需要的點數，</span><span class="ph">以報名系統顯示的為準。</span></li>
       </ul>
     </div>
-    <h3 class="bar" id="shirt">領紀念衫</h3>
+    <h3 class="bar" id="shirt"><span>領紀念衫</span><button class="send" type="button" data-id="shirt" data-t="領紀念衫" aria-label="把「領紀念衫」的教學傳給球友">傳給球友</button></h3>
     <p class="p-sub"><span class="ph">累積到指定次數，</span><span class="ph">就能免費領一件</span></p>
     <ol class="flow" aria-label="領紀念衫，共 1 步" tabindex="0">
       <li>
         <h4><span class="n">1</span><span>選尺寸，按「登記尺寸」</span></h4>
-        <p><span class="ph">達到次數後，</span><span class="ph">「我的紀錄和點數」最上面會出現這張卡片。</span><br><span class="ph">看尺寸表選好尺寸，</span><span class="ph">登記後到嘉友體育羽球店領取。</span></p>
+        <p><span class="ph">達到次數後，</span><span class="ph">「我的紀錄和點數」最上面會出現這張卡片。</span><br><span class="ph">看尺寸表選好尺寸，</span><span class="ph">登記後到<a href="../#shop">嘉友體育羽球店</a>領取。</span></p>
         <img src="img/shirt-1.webp" alt="第 1 步的手機畫面：選尺寸，按「登記尺寸」" width="720" height="1292" loading="lazy">
       </li>
     </ol>
@@ -586,6 +644,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
     <header class="sec-head">
       <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/></svg></span>
       <div><h2>工商服務</h2><p class="sub"><span class="ph">球友的店和專業服務，</span><span class="ph">都在這裡</span></p></div>
+      <button class="send" type="button" data-id="more" data-t="工商服務" aria-label="把「工商服務」的教學傳給球友">傳給球友</button>
     </header>
     <ol class="flow" aria-label="工商服務，共 4 步" tabindex="0">
       <li>
@@ -609,7 +668,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
         <img src="img/shop-4.webp" alt="第 4 步的手機畫面：按「送出」" width="720" height="1292" loading="lazy">
       </li>
     </ol>
-    <h3 class="bar" id="share">分享給朋友</h3>
+    <h3 class="bar" id="share"><span>分享給朋友</span><button class="send" type="button" data-id="share" data-t="分享給朋友" aria-label="把「分享給朋友」的教學傳給球友">傳給球友</button></h3>
     <p class="p-sub"><span class="ph">想揪朋友，</span><span class="ph">直接把場次傳給他</span></p>
     <ol class="flow" aria-label="分享給朋友，共 2 步" tabindex="0">
       <li>
@@ -623,7 +682,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
         <img src="img/share-2.webp" alt="第 2 步的手機畫面：分享其中一場" width="720" height="1292" loading="lazy">
       </li>
     </ol>
-    <h3 class="bar" id="notice">提醒和活動</h3>
+    <h3 class="bar" id="notice"><span>提醒和活動</span><button class="send" type="button" data-id="notice" data-t="提醒和活動" aria-label="把「提醒和活動」的教學傳給球友">傳給球友</button></h3>
     <p class="p-sub"><span class="ph">這些會自己跳出來，</span><span class="ph">不用設定</span></p>
     <ol class="flow" aria-label="提醒和活動，共 3 步" tabindex="0">
       <li>
@@ -648,8 +707,13 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
     <header class="sec-head">
       <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.5v.2"/></svg></span>
       <div><h2>常見問題</h2><p class="sub"><span class="ph">點問題，</span><span class="ph">看答案</span></p></div>
+      
     </header>
     <div class="qa">
+      <details>
+        <summary>用 LINE 登入，會拿到什麼資料？</summary>
+        <p><span class="ph">會取得你的 LINE 名稱，</span><span class="ph">用來記住你是誰。</span><br><span class="ph">看不到你的聊天內容，</span><span class="ph">也不會用 LINE 傳臨打團的通知給你。</span></p>
+      </details>
       <details>
         <summary>名字選錯了，可以改嗎？</summary>
         <p><span class="ph">自己不能改。</span><br><span class="ph">請私訊團主幫你改。</span></p>
@@ -670,6 +734,10 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
       <details>
         <summary>快開打了才發現不能來？</summary>
         <p><span class="ph">開打前都還能在系統取消，</span><span class="ph">但開打前 1 小時內取消，</span><span class="ph">會記一次臨時取消。</span><br><span class="ph">已經開打，</span><span class="ph">就直接私訊團主。</span></p>
+      </details>
+      <details>
+        <summary>朋友沒填名字，要取消怎麼分？</summary>
+        <p><span class="ph">名單會顯示「你的名字＋的朋友」，</span><span class="ph">好幾位都沒填就會長一樣，</span><span class="ph">由上到下是報名的先後順序。</span></p>
       </details>
       <details>
         <summary>轉帳後才取消，錢怎麼辦？</summary>
@@ -768,6 +836,13 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
     prev.onclick = () => move(-1); next.onclick = () => move(1);
     f.addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true });
     addEventListener("resize", upd); upd();
+  });
+  // 傳給球友：把這一段的連結用手機分享出去，不支援就複製
+  document.querySelectorAll(".send").forEach((b) => b.onclick = async () => {
+    const url = "https://es8930309-dotcom.github.io/expertfriendsport/guide/#" + b.dataset.id, text = "臨打團報名系統教學：" + b.dataset.t;
+    if (navigator.share) { try { return await navigator.share({ text, url }); } catch (e) { if (e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(text + "\n" + url); b.textContent = "已複製"; } catch (e) { b.textContent = "複製失敗"; }
+    setTimeout(() => { b.textContent = "傳給球友"; }, 2000);
   });
   // 有期限的公告：過了日期自動收起來
   document.querySelectorAll("[data-until]").forEach((e) => { if (Date.now() > Date.parse(e.dataset.until)) e.remove(); });
