@@ -153,6 +153,10 @@ h3 { font-weight: 700; font-size: 19px; margin: 0 0 8px; }
 .f-ico { width: 44px; height: 44px; border-radius: 12px; background: var(--jy-accent); display: grid; place-items: center; margin-bottom: 8px; }
 .f-ico svg { width: 24px; height: 24px; fill: none; stroke: var(--jy-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .signup { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+.when-note { margin: 12px 0 0; }
+.group { margin-top: 16px; }
+.group p { margin: 0; }
+.group .chips { margin: 12px 0; }
 .session .when { display: inline-block; justify-self: start; background: var(--jy-accent); color: var(--jy-ink); font-weight: 700; font-size: 13px; padding: 2px 10px; border-radius: 999px; }
 .session.link { text-decoration: none; transition: transform .25s ease, border-color .25s ease; }
 .session.link:hover { transform: translateY(-4px); border-color: var(--jy-accent); }
@@ -462,8 +466,15 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
       <div>
         <h3>怎麼報名</h3>
         <p style="margin:0"><span class="ph">用 LINE 登入臨打團報名系統就能報名，</span><span class="ph">也能查自己的點數。</span><br><span class="ph">沒辦法來的話，</span><span class="ph">開打 1 小時前，</span><span class="ph">自己在報名系統按取消就好～</span></p>
+        <p class="when-note" data-until="2027-01-03T21:00:00+08:00"><b>1/3（日）起的場次用系統報名</b><br><span class="ph">每場 7 天前開放，</span><span class="ph">1/3 這場 12/27（日）00:00 開放。</span><br><span class="ph">12/27、12/29、12/31</span> <span class="ph">照舊在社群接龍。</span></p>
       </div>
       <div class="cta-row"><a class="btn btn-main" href="https://liff.line.me/2012739737-pAAqKAQy" target="_blank" rel="noopener">我要報名</a><a class="btn btn-line" href="guide/">報名系統使用說明</a><a class="btn btn-line" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener">LINE 私訊</a></div>
+    </div>
+    <div class="panel group">
+      <h3>LINE 社群做什麼</h3>
+      <p><span class="ph">報名用系統，</span><span class="ph">社群用來認識球友。</span></p>
+      <ul class="chips"><li>停團、換場地公告</li><li>球敘照片</li><li>商品優惠先看</li><li>聊天約球</li></ul>
+      <p><span class="ph">報名完，</span><span class="ph">歡迎進社群認識大家。</span><br><span class="ph">還沒加入的，</span><span class="ph">LINE 私訊我拿連結。</span></p>
     </div>
   </section>
 
@@ -582,6 +593,7 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // sections rise in as they scroll into view
+  document.querySelectorAll("[data-until]").forEach((e) => { if (Date.now() > Date.parse(e.dataset.until)) e.remove(); });
   const sel = ".resume, .sec-head, section.block .lead, section.block > h3.bar, .card, .steps li, .session, .venue, .panel, .features li, .bsteps li, .biz .chips, .line-box, .shop .wrap > *";
   const els = [...document.querySelectorAll(sel)];
   if (!reduce && "IntersectionObserver" in window) {
