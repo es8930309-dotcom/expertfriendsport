@@ -492,21 +492,48 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
     </ol>
     <h3 class="bar" id="pay"><span>付款</span><button class="send" type="button" data-id="pay" data-t="付款" aria-label="把「付款」的教學傳給球友">傳給球友</button></h3>
     <p class="p-sub"><span class="ph">現場付現、</span><span class="ph">轉帳都可以</span></p>
-    <ol class="flow" aria-label="付款，共 3 步" tabindex="0">
+    <ol class="flow" aria-label="付款，共 4 步" tabindex="0">
       <li>
         <h4><span class="n">1</span><span>選付款方式</span></h4>
         <p><span class="ph">報名後，</span><span class="ph">在場次頁選「現場付現」或「轉帳」。</span><br><span class="ph">付現的話，</span><span class="ph">到場交給團主就好。</span></p>
         <img src="img/pay-1.webp" alt="第 1 步的手機畫面：選付款方式" width="720" height="1292" loading="lazy">
       </li>
       <li>
-        <h4><span class="n">2</span><span>複製帳號去轉帳，再填末 5 碼</span></h4>
-        <p><span class="ph">①按一下複製帳號，</span><span class="ph">到網路銀行貼上。</span><br><span class="ph">轉好後，</span><span class="ph">②填你的帳號末 5 碼，</span><span class="ph">③按「我轉好了」。</span></p>
-        <img src="img/pay-2.webp" alt="第 2 步的手機畫面：複製帳號去轉帳，再填末 5 碼" width="720" height="1292" loading="lazy">
+        <h4><span class="n">2</span><span>先填你的帳號末 5 碼</span></h4>
+        <p><span class="ph">①填你要用來轉帳的帳號末 5 碼，</span><span class="ph">②按「下一步」，</span><span class="ph">就會出現轉帳帳號。</span><br><span class="ph">填一次會記住，</span><span class="ph">團主才知道是你轉的。</span></p>
+        <img src="img/pay-2.webp" alt="第 2 步的手機畫面：先填你的帳號末 5 碼" width="720" height="1292" loading="lazy">
       </li>
       <li>
-        <h4><span class="n">3</span><span>等團主核對</span></h4>
-        <p><span class="ph">看到「已回報轉帳」就完成了。</span></p>
-        <img src="img/pay-3.webp" alt="第 3 步的手機畫面：等團主核對" width="720" height="1292" loading="lazy">
+        <h4><span class="n">3</span><span>複製帳號，去轉帳</span></h4>
+        <p><span class="ph">①按「複製帳號」，</span><span class="ph">到網路銀行貼上。</span><br><span class="ph">轉好後回到這裡，</span><span class="ph">②按「我轉好了」。</span></p>
+        <img src="img/pay-3.webp" alt="第 3 步的手機畫面：複製帳號，去轉帳" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">4</span><span>等團主確認</span></h4>
+        <p><span class="ph">看到「已回報轉帳」就完成了。</span><br><span class="ph">團主確認收款後，</span><span class="ph">畫面會跟著更新。</span></p>
+        <img src="img/pay-4.webp" alt="第 4 步的手機畫面：等團主確認" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <div class="panel tip" id="early">
+      <h3>報名當天就轉好，多送 1 點</h3>
+      <ul class="checks">
+        <li><span class="ph">報名當天 24:00 前轉好就算。</span><span class="ph">晚上 10 點後才報名的，</span><span class="ph">可以到隔天 24:00。</span></li>
+        <li><span class="ph">候補的話，</span><span class="ph">從遞補成功那天開始算。</span></li>
+        <li><span class="ph">看的是錢進來的時間，</span><span class="ph">晚一點才回來按，</span><span class="ph">也算準時。</span></li>
+        <li><span class="ph">當天有來打，</span><span class="ph">隔天會自動送點。</span><span class="ph">一場送一次。</span></li>
+        <li><span class="ph">開打當天才報名的，</span><span class="ph">沒有送點。</span></li>
+      </ul>
+    </div>
+    <ol class="flow" aria-label="忘了按、換帳號" tabindex="0">
+      <li>
+        <h4><span>忘了按「我轉好了」？</span></h4>
+        <p><span class="ph">打開報名頁，</span><span class="ph">最上面會提醒你。</span><br><span class="ph">照著按，</span><span class="ph">補一下就好。</span></p>
+        <img src="img/pay-5.webp" alt="手機畫面：忘了按「我轉好了」？" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span>這次用別的帳號轉？</span></h4>
+        <p><span class="ph">轉帳前按「換帳號」，</span><span class="ph">改填這次的末 5 碼。</span><br><span class="ph">忘了改也沒關係，</span><span class="ph">團主確認後就會記住。</span></p>
+        <img src="img/pay-6.webp" alt="手機畫面：這次用別的帳號轉？" width="720" height="1292" loading="lazy">
       </li>
     </ol>
     <h3 class="bar" id="cancel"><span>取消報名</span><button class="send" type="button" data-id="cancel" data-t="取消報名" aria-label="把「取消報名」的教學傳給球友">傳給球友</button></h3>
@@ -528,6 +555,14 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
         <img src="img/cancel-3.webp" alt="第 3 步的手機畫面：其他人不受影響" width="720" height="1292" loading="lazy">
       </li>
     </ol>
+    <ol class="flow" aria-label="已經轉帳才取消" tabindex="0">
+      <li>
+        <h4><span>已經轉帳才取消？</span></h4>
+        <p><span class="ph">選「留到下一場」，</span><span class="ph">下次報名會自動抵。</span><br><span class="ph">選「我要退款」，</span><span class="ph">再用 LINE 把退款帳號傳給團主。</span></p>
+        <img src="img/cancel-4.webp" alt="手機畫面：已經轉帳才取消？" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <p class="note"><span class="ph">開打前 1 小時內才取消、</span><span class="ph">沒來、</span><span class="ph">或停團，</span><span class="ph">已經轉的錢都會留到下一場。</span><br><span class="ph">留著的錢不會過期，</span><span class="ph">在「我的紀錄和點數」看得到，</span><span class="ph">也可以在那裡申請退款。</span></p>
     <p class="note"><span class="ph">只報自己一位的話，</span><span class="ph">不用勾選，</span><span class="ph">按「確定取消」就好。</span><br><span class="ph">「全部取消」會連你自己的報名一起取消，</span><span class="ph">按之前看清楚。</span></p>
     <div class="alert">
       <span class="x" aria-hidden="true">!</span>
@@ -603,7 +638,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
         <img src="img/me-2.webp" alt="第 2 步的手機畫面：往下滑看出席月曆" width="720" height="1292" loading="lazy">
       </li>
     </ol>
-    <p class="note"><span class="ph">次數和點數，</span><span class="ph">團主點名後才會更新。</span></p>
+    <p class="note"><span class="ph">次數和點數，</span><span class="ph">團主點名後才會更新。</span><br><span class="ph">報名當天就轉好帳，</span><span class="ph">多送 1 點，</span><span class="ph"><a href="#early">看怎麼算</a>。</span></p>
     <h3 class="bar" id="points"><span>點數兌換</span><button class="send" type="button" data-id="points" data-t="點數兌換" aria-label="把「點數兌換」的教學傳給球友">傳給球友</button></h3>
     <p class="p-sub"><span class="ph">寫著「選場次，</span><span class="ph">馬上生效」的，</span><span class="ph">換了就能用</span></p>
     <ol class="flow" aria-label="點數兌換，共 5 步" tabindex="0">
@@ -752,7 +787,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
       </details>
       <details>
         <summary>轉帳後才取消，錢怎麼辦？</summary>
-        <p><span class="ph">請私訊團主處理。</span></p>
+        <p><span class="ph">可以選「留到下一場」或「我要退款」。</span><span class="ph">開打前 1 小時內才取消的，</span><span class="ph">會留到下一場。</span><br><span class="ph">轉了帳但忘了按「我轉好了」就取消的，</span><span class="ph">請私訊團主。</span></p>
       </details>
       <details>
         <summary>幫朋友報名，但朋友也有自己的帳號？</summary>
@@ -792,7 +827,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
 
 <button class="totop" type="button" aria-label="回到最上面">↑</button>
 <footer class="foot">
-  <div class="wrap"><span>嘉友體育<br>說明更新 2026/12/25</span><span class="soc"><a href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener" aria-label="LINE 官方帳號"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="currentColor"/></svg></a><a href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener" aria-label="Facebook 粉專"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a></span></div>
+  <div class="wrap"><span>嘉友體育<br>說明更新 2026/12/28</span><span class="soc"><a href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener" aria-label="LINE 官方帳號"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="currentColor"/></svg></a><a href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener" aria-label="Facebook 粉專"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a></span></div>
 </footer>
 <script>
 (() => {
