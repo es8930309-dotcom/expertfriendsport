@@ -120,7 +120,8 @@ h3.bar::before { content: ""; width: 6px; height: 22px; border-radius: 3px; back
 section.block > h3.bar { margin: 28px 0 12px; }
 .p-sub { margin: 0 0 12px; color: var(--jy-muted); }
 .two > *, .panel { min-width: 0; }
-.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.also { margin: 12px 0 0; font-weight: 700; }
 .logos li { background: #fff; border-radius: 12px; height: 64px; display: grid; place-items: center; padding: 10px; font-weight: 700; letter-spacing: .06em; color: var(--jy-main); }
 .logos img { max-height: 40px; max-width: 100%; object-fit: contain; }
 .bi { width: 52px; height: 52px; border-radius: 50%; background: var(--jy-accent); display: grid; place-items: center; position: relative; }
@@ -203,9 +204,9 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
 .alert b { color: #B03030; font-size: 18px; }
 .alert p { margin: 0; }
 .panel.tip { background: var(--jy-accent-soft); margin-top: 16px; }
-.strings .logos { grid-template-columns: repeat(6, 1fr); }
+.strings .logos { grid-template-columns: repeat(4, 1fr); }
 .shop .wrap { grid-template-columns: 1fr; }
-@media (max-width: 820px) { .strings .logos { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 820px) { .strings .logos { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .facts, .lbs { gap: 8px; } .lbs small { font-size: 13px; } }
 </style>
 </head>
@@ -293,7 +294,8 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
     <div class="panel">
       <h3 class="bar">線種選擇</h3>
       <p class="p-sub"><span class="ph">這些品牌的球線，</span><span class="ph">店裡都有</span></p>
-      <ul class="logos"><li><img src="img/logos/yonex.webp" alt="YONEX" width="320" height="160" loading="lazy"></li><li><img src="img/logos/victor.webp" alt="VICTOR" width="320" height="160" loading="lazy"></li><li><img src="img/logos/kizuna.webp" alt="KIZUNA" width="320" height="160" loading="lazy"></li><li><img src="img/logos/gosen.webp" alt="GOSEN" width="320" height="160" loading="lazy"></li><li><img src="img/logos/toalson.webp" alt="TOALSON" width="320" height="160" loading="lazy"></li><li><img src="img/logos/mizuno.webp" alt="MIZUNO" width="320" height="160" loading="lazy"></li></ul>
+      <ul class="logos"><li><img src="img/logos/kizuna.webp" alt="KIZUNA" width="320" height="160" loading="lazy"></li><li><img src="img/logos/gosen.webp" alt="GOSEN" width="320" height="160" loading="lazy"></li><li><img src="img/logos/toalson.webp" alt="TOALSON" width="320" height="160" loading="lazy"></li><li><img src="img/logos/mizuno.webp" alt="MIZUNO" width="320" height="160" loading="lazy"></li></ul>
+      <p class="also"><span class="ph">也可指定</span> <span class="ph">YONEX、VICTOR 球線</span></p>
       <p class="note"><span class="ph">不知道選哪條？</span><br><span class="ph">告訴我你的打法和習慣，</span><span class="ph">現場幫你介紹。</span></p>
     </div>
   </section>
