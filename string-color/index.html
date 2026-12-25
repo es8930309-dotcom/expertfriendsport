@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嘉友體育｜球線顏色模擬器</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 店員在櫃檯陪客人挑線，親切、直接
+   IDEA: 穿線櫃檯的色卡＋一支剛穿好的球拍（版面跟「穿線步驟圖解」同一套）
+   PICTURE: 線譜圖風格拍面，直線／橫線即時換色
+   COLOUR and TYPE: 嘉友球場藍＋黃，LINE Seed TW（退回 Noto Sans TC）
+   LAYOUT: 電腦一個畫面：左選線、右拍面＋色卡；手機一個畫面不用捲 */
+:root{color-scheme:light dark;
+  --main:#1F4E9E;--accent:#F5B700;--soft-c:#FFE08A;--deep:#0F1F3D;
+  --bg:light-dark(#FFFFFF,#0B1630);--panel:light-dark(#EEF3FB,#13254A);
+  --ink:light-dark(#0F1F3D,#EEF3FB);--muted:light-dark(#5B6B85,#A9B8D3);
+  --line:light-dark(#C8D5EA,#24406F);--hl:light-dark(#1F4E9E,#9DC1FF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'LINE Seed TW','LINESeedTW','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--main);color:#fff;padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{background:var(--accent);color:var(--deep);font-weight:800;font-size:13px;padding:4px 10px;border-radius:6px;white-space:nowrap}
+h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}
+header p{margin:0;color:var(--soft-c);font-size:14px}
+.acts{flex:none}
+.home{color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;padding:8px 0}
+.hbtn{margin-left:auto;display:flex;gap:6px}
+.hbtn button{min-height:36px;padding:0 12px;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:14px;border-radius:10px}
+.wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:20px;padding:20px 24px 32px;max-width:1360px;margin:0 auto;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px}
+.pick{padding:16px}
+h2{font-size:15px;font-weight:800;color:var(--hl);margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+h2 small{font-weight:400;color:var(--muted);font-size:13px}
+.blk+.blk{margin-top:16px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--panel);border-radius:12px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--ink);font-weight:800;min-height:40px;border-radius:9px;padding:0 1px;font-size:13px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg button[aria-pressed=true]{background:var(--main);color:#fff}
+.models{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.model{background:var(--panel);color:var(--ink);text-align:left;padding:8px 12px;border:2px solid transparent;display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-height:44px}
+.model b{font-weight:800;font-size:15px;line-height:1.25}
+.model span{font-size:13px;color:var(--muted);text-align:right}
+.model[aria-pressed=true]{border-color:var(--main);background:var(--bg)}
+.p-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.p-head .t{flex:1 1 220px}
+.nm{font-size:24px;font-weight:800;line-height:1.15;color:var(--hl)}
+.sp{color:var(--muted);font-size:14px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--panel);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:700;color:var(--hl)}
+.acts{display:flex;gap:6px}
+.btn{background:var(--accent);color:var(--deep);font-weight:800;padding:0 16px;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);font-weight:700}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 360px}
+.stage{position:relative;padding:12px;transition:background .3s;border-radius:0 0 0 16px;display:flex;align-items:center;justify-content:center;min-height:420px}
+.stage svg{display:block;width:100%;height:auto;max-height:70vh}
+.bgs{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.bgs button{width:26px;height:26px;min-height:0;border-radius:50%;border:2px solid rgba(255,255,255,.7);padding:0;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.bgs button[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}
+.side{border-left:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:16px}
+.target{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--panel);border-radius:10px;padding:3px;margin-bottom:8px}
+.target:empty{display:none}
+.target button{background:transparent;color:var(--ink);font-weight:700;min-height:34px;font-size:13px;border-radius:8px}
+.target button[aria-pressed=true]{background:var(--deep);color:#fff}
+:root[data-theme=dark] .target button[aria-pressed=true]{background:var(--main)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px}
+.chip{background:transparent;color:var(--ink);padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;line-height:1.2;min-height:0}
+.dot{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);position:relative;overflow:hidden;flex:none}
+.dot.dual::after{content:"";position:absolute;inset:0 0 0 50%;background:var(--c2)}
+.chip[aria-pressed=true] .dot{outline:3px solid var(--accent);outline-offset:2px}
+.frames{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frames button{width:34px;height:34px;min-height:34px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);flex:none}
+.frames button[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}
+.flab{display:none}
+.frames label{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);white-space:nowrap}
+input[type=color]{width:38px;height:34px;border:0;background:none;padding:0}
+.note{color:var(--muted);font-size:12px;margin:0;line-height:1.5}
+.sheet{position:fixed;inset:0;background:rgba(15,31,61,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.sheet .in{background:var(--bg);width:min(720px,100%);max-height:85dvh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 18px 22px}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sheet .top b{font-size:17px;color:var(--hl)}
+.sheet .top button{min-height:40px;padding:0 14px;background:var(--panel);color:var(--ink);font-weight:700}
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.cmpc{background:var(--panel);border-radius:14px;padding:8px;font-size:13px;line-height:1.3;position:relative}
+.cmpc svg{width:100%;height:auto;display:block}
+.cmpc b{display:block;margin-top:6px}
+.cmpc button{position:absolute;top:4px;right:4px;width:32px;height:32px;min-height:32px;border-radius:50%;background:var(--bg);color:var(--ink);font-weight:800}
+.empty{color:var(--muted);font-size:14px;background:var(--panel);border-radius:12px;padding:14px}
+footer{background:var(--deep);color:#fff;display:flex;justify-content:space-between;padding:14px 24px;font-weight:700;font-size:14px}
+footer i{font-style:normal;color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10}
+.toast.on{opacity:1}
+.str line{transition:stroke .35s}
+@media (prefers-reduced-motion:reduce){.str line,.stage{transition:none}}
+
+/* 電腦：整頁固定一個畫面，跟穿線圖解一樣 */
+@media (min-width:1101px){
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;overflow:hidden}
+  header{padding:10px 20px}
+  footer{display:none}
+  .wrap{flex:1;min-height:0;max-width:none;width:100%;grid-template-columns:340px minmax(0,1fr);gap:14px;padding:14px 18px;align-items:stretch}
+  .pick{overflow:auto;min-height:0}
+  .models{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pick{padding:12px 14px}.blk+.blk{margin-top:10px}h2{margin-bottom:6px}
+  .seg button{min-height:36px}
+  .models{gap:4px}
+  .model{flex-direction:column;justify-content:center;align-items:flex-start;gap:0;padding:3px 10px;min-height:42px;line-height:1.2}
+  .model b{font-size:14px}.model b small{font-size:11px!important}
+  .model span{font-size:11.5px;text-align:left}
+  .player{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .body{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 380px}
+  .stage{min-height:0;padding:10px}
+  .stage svg{width:100%;height:100%;max-height:none}
+  .side{min-height:0;overflow:auto}
+}
+@media (min-width:861px) and (max-width:1100px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}.models{gap:4px}.model{flex-direction:column;justify-content:center;align-items:flex-start;gap:0;padding:4px 10px;min-height:44px;line-height:1.2}.model b{font-size:14px}.model span{font-size:11.5px;text-align:left}.body{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line)}.stage{border-radius:0}}
+
+/* 手機：一個畫面看完，不用往下滑 */
+@media (max-width:860px){
+  html,body{height:100%}
+  body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  header{padding:8px 12px;gap:8px;flex-wrap:nowrap}
+  header .pill,header p,footer,h2,.tags,.side .note{display:none}
+  h1{font-size:17px;white-space:nowrap}
+  .hbtn button{min-height:34px;padding:0 10px;font-size:13px}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px 10px 8px;margin:0;width:100%}
+  .card,.body,.side,.blk{display:contents}
+  .stage{order:1;flex:1 1 0;min-height:120px;border-radius:14px;padding:6px}
+  .stage svg{width:auto;height:100%;max-height:none;max-width:100%}
+  .bgs{right:8px;bottom:8px}.bgs button{width:22px;height:22px}
+  .p-head{order:2;flex:none;padding:0;border:0;flex-wrap:nowrap;gap:8px}
+  .nm{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sp{font-size:12px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acts button{min-height:40px;padding:0 10px;font-size:14px}
+  .seg{order:3;flex:none}
+  .seg{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:3px}.seg button{min-height:36px;font-size:11.5px}
+  .models{order:4;flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+  .model{flex:none;flex-direction:column;gap:0;padding:4px 12px;min-height:44px;justify-content:center}
+  .model b{font-size:14px;white-space:nowrap}.model span{font-size:11px}
+  .target{order:5;flex:none;margin:0}
+  .target button{min-height:32px}
+  .sw{order:6;flex:none;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .chip{flex:none;width:58px;font-size:11px}
+  .dot{width:32px;height:32px}
+  .frames{order:7;flex:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding:3px}
+  .frames button{width:30px;height:30px;min-height:30px}
+  .flab{display:block;flex:none;font-size:11px;font-weight:800;line-height:1.15;color:var(--hl);padding-right:2px}
+  .models::-webkit-scrollbar,.sw::-webkit-scrollbar,.frames::-webkit-scrollbar{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="../">← 首頁</a>  <span class="pill">嘉友體育羽球店</span><h1>球線顏色模擬器</h1><p>先選線、再挑色，看看穿上去長怎樣</p>
+  <div class="hbtn"><button id="openCmp">比較 <span id="cmpN">0</span></button><button id="openInfo">說明</button></div>
+</header>
+
+<div class="wrap">
+  <section class="card pick">
+    <div class="blk"><h2>品牌</h2><div class="seg" id="brands"></div></div>
+    <div class="blk"><h2>線種 <small>由細到粗・左→右</small></h2><div class="models" id="models"></div></div>
+  </section>
+
+  <section class="card player">
+    <div class="p-head">
+      <div class="t"><div class="nm" id="rName"></div><div class="sp" id="rSpec"></div></div>
+      <div class="tags" id="rTags"></div>
+      <div class="acts"><button class="btn" id="copy">複製給店家</button><button class="btn ghost" id="add">＋比較</button></div>
+    </div>
+    <div class="body">
+      <div class="stage" id="stage"><div id="racket" style="display:contents"></div><div class="bgs" id="bgs" aria-label="背景"></div></div>
+      <div class="side">
+        <div class="blk"><h2>球線顏色 <small id="cName"></small></h2><div class="target" id="target"></div><div class="sw" id="colors"></div></div>
+        <div class="blk"><h2>球拍顏色 <small>挑最接近你球拍的</small></h2><div class="frames" id="frames"></div></div>
+        <p class="note">顏色是螢幕示意，實際色澤和現貨以店內為準。嘉友體育是美津濃、GOSEN、KIZUNA、TOALSON 授權經銷，跟 YONEX、VICTOR 沒有合作或授權關係。各品牌名稱為其所有的註冊商標。</p>
+      </div>
+    </div>
+  </section>
+</div>
+<footer><span>嘉友體育</span><span><i>●</i> 嘉義羽球</span></footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="in">
+  <div id="pCmp"><div class="top"><b>比較看看（最多 4 組）</b><button data-close>關閉</button></div><div class="cmp" id="cmp"></div></div>
+  <div id="pInfo"><div class="top"><b>說明</b><button data-close>關閉</button></div>
+    <p class="note" style="font-size:14px">線種和顏色都照台灣官方網站（YONEX 台灣官網與官方商城、VICTOR 勝利體育、GOSEN 台灣總代理、KIZUNA 台灣代理南運體育）和台灣美津濃型錄整理，TOALSON 依店內現貨整理，線種依線徑由細到粗排列。螢幕上的顏色是示意，實際色澤和現貨以店內為準，想要的顏色可以先私訊問有沒有貨喔！</p>
+    <p class="note" style="font-size:14px;margin-top:8px">YONEX、VICTOR、美津濃、GOSEN、KIZUNA、TOALSON 為各品牌所有的註冊商標。本頁說明本店穿線可以選用的球線。嘉友體育是美津濃、GOSEN、KIZUNA、TOALSON 授權經銷，跟 YONEX、VICTOR 沒有合作或授權關係。</p>
+  </div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+
+<script>
+{
+// ===== 顏色表（店家可直接改這裡） =====
+const C={
+  珍珠藍:'#2C3E73',深珍珠藍:'#2C3E73',冰梅紅:'#D6265B',深湖藍:'#1D6FA8',鈦白:'#EDEEF0',活力紅:'#E8343E',香檳金:'#D9BE7A',炫彩紫:'#9B4FD6',冰晶紫:'#C9B8F0',幻影金:'#C7A64B',皇家藍:'#2747A8',玄彩紫:'#6B3FA0',冷冰藍:'#A9D8F0',水湖藍:'#2FA4C9',冰玉綠:'#A8E6CF',冰莓粉:'#F5A8C8',
+  白:'#F6F6F1',金屬白:'#E3E7EA',象牙白:'#F3EEDD',冷白:'#EEF3F6',黃:'#E8F21C',螢光黃:'#E8F21C',閃亮黃:'#F5E400',
+  橘:'#FF8A1F',橙:'#FF8A1F',閃亮橘:'#FF6A00',螢光橘:'#FF7A1A',熱力橙:'#FF6F1F',
+  螢光粉:'#FF4FA3',粉:'#FF8DBE',粉紅:'#FF7DB5',淺粉:'#F9C2D3',活力粉:'#FF6FAE',櫻花粉:'#FBC8D6',玫瑰粉:'#E8618C',胭脂粉:'#E0457B',
+  紅:'#E02A35',鞭炮紅:'#E0262F',火焰紅:'#E8402A',
+  黑:'#1D1D1F',雅黑:'#1D1D1F',灰:'#8A8F98',
+  藍:'#2D6BE0',寶藍:'#1F4FC4',寶石藍:'#2D5BD0',酷藍:'#2F7FD8',深珍珠藍:'#2C3E73',天空藍:'#6EC3F0',淺藍:'#8EC9F2',水藍:'#7CC8F0',珊瑚藍:'#3FA6C8',土耳其藍:'#2BB5B8',藍綠:'#1F9E9A',
+  綠:'#2FB84F',冷綠:'#4FD6A4',翠綠:'#1FA86A',蒂芙尼藍:'#7FD8D0',淡粉綠:'#A8E6C3',薄荷綠:'#7FE0C6',螢光綠:'#7CF03A',青果綠:'#9BD34A',
+  紫:'#7A4DD8',白色:'#F6F6F1',黑色:'#1D1D1F',橘色:'#FF8A1F',紅色:'#E02A35',綠色:'#2FB84F',紫色:'#7A4DD8',淺紅色:'#F26B6B',淺紫:'#C3A8E6',桃紅:'#E8417F',琉玉青:'#3FB5A8',米白:'#EFE8D6',肉球粉:'#F7B4C4',清新藍:'#8FD0EE',虎斑橘:'#F59A3C',肉球薄荷綠:'#9FE3CF',萊姆綠:'#B6E03A',深藍:'#26318F',湖水綠:'#3DBFA0',桔:'#FF8A3A',薰衣草紫:'#B9A3E3',薰衣草:'#B9A3E3',鑽石紫:'#8C5CE0',宇宙金:'#C9A44A'
+};
+const GA=m=>parseFloat((m.g.match(/[0-9.]+/)||[9])[0]);
+const ALL_BRANDS=[
+ {id:'yonex',name:'YONEX',models:[
+  {n:'AEROSONIC',s:'BGAS',g:'0.61',t:['高彈'],c:['白']},
+  {n:'EXBOLT 63',s:'BGXB63',g:'0.63',t:['高彈'],c:['白','黃','黑','薄荷綠','淺粉','薰衣草紫']},
+  {n:'BG66 Ultimax',s:'BG66UM',g:'0.65',t:['高彈'],c:['白','黃','紅','藍','螢光粉','淡粉綠','深珍珠藍']},
+  {n:'BG66 FORCE',s:'BG66 FORCE',g:'0.65',t:['高彈'],c:['白']},
+  {n:'EXBOLT 65',s:'BGXB65',g:'0.65',t:['高彈'],c:['白','黃','黑','藍','綠','紫']},
+  {n:'AEROBITE',s:'BGAB',g:'直0.67／橫0.61',t:['控球','子母線'],dual:[['白','紅'],['白','綠'],['白','藍']]},
+  {n:'EXBOLT 68',s:'BGXB68',g:'0.68',t:['耐打'],c:['白','黃','黑','閃亮橘','土耳其藍']},
+  {n:'BG80',s:'BG80',g:'0.68',t:['高彈'],c:['白','黃','黑','天空藍','螢光粉']},
+  {n:'BG80 Power',s:'BG80P',g:'0.68',t:['高彈'],c:['白']},
+  {n:'SKYARC',s:'SKYARC',g:'0.69',t:['控球'],c:['白']},
+  {n:'BG65',s:'BG65',g:'0.70',t:['耐打'],c:['白','黃','橘','寶藍','土耳其藍']},
+  {n:'BG65 Titanium',s:'BG65 Titanium',g:'0.70',t:['耐打'],c:['白','紅','粉']},
+  {n:'AEROBITE BOOST',s:'BGABBT',g:'直0.72／橫0.61',t:['控球','子母線'],dual:[['灰','紅'],['灰','黃']]}
+ ]},
+ {id:'victor',name:'VICTOR',models:[
+  {n:'VBS-58N',s:'VBS-58N',g:'0.58',t:['最細','高彈','打感適中'],c:['象牙白','螢光黃','淺藍','活力粉','薰衣草']},
+  {n:'VBS-61',s:'VBS-61',g:'0.61',t:['細線','高彈','打感適中'],c:['象牙白','螢光黃','淺藍','翠綠','櫻花粉','薰衣草','蒂芙尼藍']},
+  {n:'VBS-63',s:'VBS-63',g:'0.63',t:['高彈','打感適中'],c:['象牙白','寶石藍','鞭炮紅','螢光黃','櫻花粉','冷綠','淺藍','螢光橘','活力粉']},
+  {n:'VBS-66N',s:'VBS-66N',g:'0.66',t:['高彈','打感適中','顏色最多'],c:['象牙白','螢光黃','冷綠','寶石藍','螢光橘','活力粉','淺藍','薰衣草','玫瑰粉','櫻花粉','宇宙金']},
+  {n:'VBS-68',s:'VBS-68',g:'0.68',t:['控制','打感偏硬'],c:['象牙白','螢光黃','櫻花粉','淺藍','翠綠','薰衣草']},
+  {n:'VBS-68P',s:'VBS-68P',g:'0.68',t:['控制','打感偏軟'],c:['象牙白','雅黑','螢光黃','寶石藍','熱力橙','活力粉']},
+  {n:'VBS-70',s:'VBS-70',g:'0.70',t:['耐久','打感適中'],c:['象牙白','火焰紅','螢光黃','酷藍','冷綠','淺藍']},
+  {n:'VBS-70P',s:'VBS-70P',g:'0.70',t:['耐久','打感偏軟'],c:['象牙白','螢光黃','酷藍','冷綠']}
+ ]},
+
+ {id:'mizuno',name:'美津濃',models:[
+  {n:'M-SMOOTH 63H',s:'M-SMOOTH 63H',g:'0.63',t:['持球＋高彈','操控兼速度'],c:['白','螢光黃']},
+  {n:'M-SMOOTH 64R',s:'M-SMOOTH 64R',g:'0.64',t:['高反彈','紮實芯感'],c:['白','黑','淺藍','螢光黃','粉紅'],hx:{粉紅:'#F2A3B6'}},
+  {n:'M-SMOOTH 65H',s:'M-SMOOTH 65H',g:'0.65',t:['持球感','POWER SHOT'],c:['白','黑','螢光黃','橘','紅','粉紅'],hx:{粉紅:'#F2A3B6'}},
+  {n:'M-SMOOTH 66H',s:'M-SMOOTH 66H',g:'0.66',t:['持球感','POWER SHOT'],c:['白','黑','藍','螢光黃','紅'],hx:{藍:'#6F78C2'}},
+  {n:'M-SMOOTH 68S',s:'M-SMOOTH 68S',g:'0.68',t:['紮實打感','殺球力道'],c:['白','黑','藍','螢光黃'],hx:{藍:'#6F78C2'}},
+  {n:'M-SMOOTH 70R',s:'M-SMOOTH 70R',g:'0.70',t:['高回彈','耐用'],c:['白','淺藍','螢光黃']}
+ ]},
+ {id:'gosen',name:'GOSEN',models:[
+  {n:'G-TONE 58',s:'G-TONE 58',g:'0.58',t:['高彈','金屬音'],c:['米白']},
+  {n:'RYZONIC 58',s:'RYZONIC 58',g:'0.58',t:['高彈','打球音'],c:['白','黃','肉球粉','清新藍','虎斑橘'],hx:{黃:'#C9DB2E'}},
+  {n:'RYZONIC 62',s:'RYZONIC 62',g:'0.62',t:['高彈','打球音'],c:['白','黑','黃','粉紅'],hx:{黃:'#C9DB2E',粉紅:'#E83F86'}},
+  {n:'EMBLAST 63',s:'EMBLAST 63',g:'0.63',t:['攻擊','硬實打感'],c:['白色','黑色','螢光黃','橘色','淺紅色']},
+  {n:'RYZONIC 65',s:'RYZONIC 65',g:'0.65',t:['均衡','張力維持'],c:['白','黑','紅','粉紅','黃','綠','紫','橘','肉球粉','肉球薄荷綠'],hx:{黃:'#C9DB2E',粉紅:'#E83F86'}},
+  {n:'G-TONE 5',s:'G-TONE 5',g:'0.65',t:['高彈','金屬音'],c:['米白','桃紅','螢光黃','淺藍','萊姆綠','橘']},
+  {n:'EMBLAST 66',s:'EMBLAST 66',g:'0.66',t:['攻擊','硬實打感'],c:['白色','黑色','螢光黃','橘色','淺紅色']},
+  {n:'RYZONIC FEEL 66',s:'RYZONIC FEEL 66',g:'0.66',t:['高反發','持球感'],c:['白色','黑色','螢光黃','橘色','淺藍','淺粉','紅色','綠色','紫色']},
+  {n:'RYZONIC 69',s:'RYZONIC 69',g:'0.69',t:['耐久'],c:['白','黑','綠','粉紅','黃'],hx:{黃:'#C9DB2E',粉紅:'#E83F86'}},
+  {n:'RYZONIC FEEL 70',s:'RYZONIC FEEL 70',g:'0.70',t:['高反發','持球感'],c:['白色','黑色','螢光黃','橘色','淺藍','淺粉','紅色','綠色','紫色']}
+ ]},
+ {id:'kizuna',name:'KIZUNA',models:[
+  {n:'Z58P',s:'Z58P',g:'0.58',t:['細緻','輕彈'],c:['白','黃','橘','淺紫']},
+  {n:'Z61S',s:'Z61S',g:'0.61',t:['暴力','瞬彈'],c:['白','黃','紅','桃紅']},
+  {n:'Z63X',s:'Z63X',g:'0.63',t:['強彈'],c:['白','琉玉青']},
+  {n:'Z65P',s:'Z65P',g:'0.65',t:['高彈','耐久'],c:['白','黃','桃紅']},
+  {n:'Z66L',s:'Z66L',g:'0.66',t:['金牌66'],c:['白','黃','紅']},
+  {n:'Z69P',s:'Z69P',g:'0.69',t:['耐久','控制'],c:['白','黃','紅','黑']},
+  {n:'Z69T',s:'Z69T',g:'0.69',t:['強力','控制'],c:['白','黃','紅']}
+ ]},
+ {id:'toalson',name:'TOALSON',models:[
+  {n:'ION 63',s:'ION 63',g:'0.63',t:['不易跑線','清脆打音'],c:['白','黃','紅','黑','深藍','水藍','湖水綠','桔','桃紅','淺紫'],hx:{水藍:'#5E9FE6'}},
+  {n:'ION 65',s:'ION 65',g:'0.65',t:['不易跑線','爽快打感'],c:['白','黃','紅','黑','深藍','水藍','湖水綠','桔','桃紅','淺紫'],hx:{水藍:'#5E9FE6'}},
+  {n:'ION 68',s:'ION 68',g:'0.68',t:['不易跑線','穩定打感'],c:['白','黃','紅','黑','深藍','水藍','綠','桔','桃紅','淺紫'],hx:{水藍:'#5E9FE6',綠:'#6CCB5F'}}
+ ]},
+ // 李寧：封存（資料保留，不顯示）
+ {id:'lining',name:'李寧',archived:true,models:[
+  {n:'N58',s:'N58',g:'0.58',t:['高彈','擊球聲清脆'],c:['白','螢光黃','粉','橘','青果綠']},
+  {n:'N61',s:'N61',g:'0.61',t:['高彈','出球快'],c:['象牙白','螢光黃','活力粉','熱力橙']},
+  {n:'N63',s:'N63',g:'0.63',t:['高彈'],c:['白','螢光黃']},
+  {n:'N65',s:'N65',g:'0.65',t:['高反彈','保磅穩定'],c:['象牙白','螢光黃','雅黑','冰梅紅','深湖藍','活力粉','螢光綠','鑽石紫','青果綠']},
+  {n:'1號線',s:'No.1',g:'0.65',t:['高反彈'],c:['象牙白','螢光黃','雅黑','火焰紅','珊瑚藍','熱力橙','活力粉','香檳金','炫彩紫','青果綠','冰晶紫']},
+  {n:'LT66',s:'LT66',g:'0.66',t:['高反彈','碳奈米管'],c:['灰','紫','綠']},
+  {n:'LT66 POWER',s:'LT66 POWER',g:'0.66',t:['高反彈','碳奈米管'],c:['灰','紫','綠']},
+  {n:'L67 QUICK',s:'L67 QUICK',g:'0.67',t:['高反彈'],c:['象牙白','螢光黃','火焰紅','水湖藍','活力粉','熱力橙','冰晶紫','冰玉綠','冰莓粉','炫彩紫']},
+  {n:'N68',s:'N68',g:'0.68',t:['高反彈','控球','殺球強勁'],c:['象牙白','螢光黃','冰梅紅','珊瑚藍','熱力橙']},
+  {n:'N69',s:'N69',g:'0.69',t:['均衡','耐久兼反彈'],c:['鈦白','螢光黃','火焰紅','青果綠','深湖藍','活力粉','熱力橙']},
+  {n:'5號線',s:'No.5',g:'0.69',t:['耐打','反彈'],c:['鈦白','螢光黃','雅黑','火焰紅','幻影金','皇家藍','玄彩紫','冷冰藍','青果綠','冰晶紫','活力粉']},
+  {n:'N70',s:'N70',g:'0.70',t:['耐久'],c:['象牙白','螢光黃','雅黑','活力紅']},
+  {n:'7號線',s:'No.7',g:'0.70',t:['超耐打'],c:['象牙白','螢光黃','雅黑','酷藍','活力粉','幻影金','玄彩紫','熱力橙','青果綠','火焰紅']},
+  {n:'LT70',s:'LT70',g:'0.70',t:['耐久','碳奈米管'],c:['灰','紫','綠']},
+  {n:'L9',s:'L9',g:'0.70',t:['耐用'],c:['白']}
+ ]}
+];
+const BRANDS=ALL_BRANDS.filter(b=>!b.archived);
+ALL_BRANDS.forEach(b=>b.models.sort((x,y)=>GA(x)-GA(y)));
+const FRAMES=[['白（線譜圖同款）','#FFFFFF'],['灰','#D4D9E0'],['黑','#26272B'],['深藍','#1E2F6B'],['紅','#C8102E'],['黃綠','#C9E62B'],['紫','#5B2A86'],['莓紫','#B0237A'],['粉','#F1A7C1'],['金','#C8A24A']];
+const STAGES=[['#1F4E9E','球場藍'],['#FFFFFF','白'],['#0F1F3D','深藍']];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+const S=Object.assign({b:0,m:0,main:'白',cross:'白',tgt:'both',frame:'#FFFFFF',stage:0},load('jy-str3',{}));
+let cmp=load('jy-str2-cmp',[]);
+const brand=()=>BRANDS[S.b]||BRANDS[0];
+const model=()=>brand().models[S.m]||brand().models[0];
+const hex=(n,m)=>(m&&m.hx&&m.hx[n])||C[n]||'#ccc';
+function shade(h,a){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return '#'+[f(r),f(g),f(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+
+// ===== 球拍（YONEX 方形拍頭比例） =====
+
+const RK={fr:'M-560 -49L-560 -56L-560 -63L-560 -70L-560 -77L-559 -84L-559 -91L-559 -98L-558 -104L-558 -111L-557 -118L-556 -124L-556 -131L-555 -137L-554 -144L-554 -150L-553 -157L-552 -164L-551 -170L-550 -177L-549 -184L-548 -191L-546 -198L-545 -204L-544 -211L-543 -218L-542 -225L-540 -232L-539 -239L-538 -246L-536 -252L-535 -259L-533 -266L-531 -273L-530 -280L-528 -286L-526 -293L-524 -300L-522 -306L-520 -313L-518 -320L-516 -326L-514 -333L-512 -340L-510 -347L-508 -354L-505 -361L-503 -368L-500 -375L-498 -382L-495 -388L-492 -395L-490 -402L-487 -409L-484 -416L-481 -422L-478 -429L-475 -436L-472 -442L-469 -449L-466 -455L-463 -462L-460 -468L-456 -475L-453 -481L-449 -488L-445 -496L-440 -504L-436 -512L-431 -519L-427 -526L-423 -532L-420 -538L-418 -542L-416 -545L-414 -547L-413 -549L-412 -551L-410 -553L-409 -555L-407 -558L-404 -562L-401 -566L-398 -570L-394 -575L-391 -580L-388 -584L-384 -588L-381 -592L-379 -596L-376 -599L-374 -601L-372 -604L-370 -607L-368 -609L-365 -612L-362 -616L-358 -620L-354 -624L-349 -629L-344 -634L-339 -639L-334 -644L-330 -648L-326 -652L-324 -655L-322 -657L-321 -658L-320 -659L-318 -661L-317 -662L-314 -664L-311 -667L-306 -671L-301 -675L-295 -680L-288 -685L-282 -690L-275 -696L-269 -700L-262 -705L-257 -709L-251 -712L-245 -716L-239 -719L-234 -723L-228 -726L-222 -729L-217 -732L-211 -735L-205 -738L-199 -740L-194 -743L-188 -746L-182 -748L-176 -751L-170 -753L-164 -755L-158 -757L-152 -759L-145 -761L-139 -763L-133 -765L-126 -766L-120 -768L-114 -770L-108 -771L-103 -772L-97 -773L-91 -774L-85 -775L-79 -776L-73 -777L-67 -778L-61 -778L-54 -779L-48 -779L-42 -779L-35 -780L-29 -780L-23 -780L-17 -780L-11 -780L-5 -780L1 -780L6 -780L12 -780L18 -780L24 -780L30 -780L36 -779L43 -779L49 -779L55 -778L62 -778L68 -777L74 -776L80 -776L86 -775L92 -774L98 -773L104 -772L110 -771L116 -770L122 -768L128 -766L134 -765L140 -763L146 -761L152 -759L159 -757L165 -755L171 -752L177 -750L183 -748L189 -745L195 -743L200 -740L206 -738L212 -735L218 -732L224 -729L229 -726L235 -722L240 -719L246 -716L252 -712L258 -708L263 -704L269 -700L276 -695L282 -690L289 -684L296 -679L302 -674L307 -670L311 -666L315 -664L317 -662L319 -660L320 -660L321 -658L322 -657L324 -655L327 -653L330 -649L334 -645L339 -640L344 -634L349 -629L354 -624L358 -619L362 -615L365 -612L368 -608L370 -606L373 -603L375 -600L377 -598L380 -595L382 -591L385 -588L388 -583L392 -579L395 -574L398 -570L401 -565L404 -561L407 -558L409 -555L411 -552L412 -550L413 -549L415 -547L416 -544L418 -541L421 -537L424 -532L428 -525L432 -518L436 -511L440 -503L445 -495L449 -488L453 -481L456 -474L460 -468L463 -461L466 -455L469 -449L472 -443L475 -436L478 -430L481 -423L484 -416L487 -409L489 -402L492 -395L494 -388L497 -381L500 -374L502 -367L504 -360L507 -354L509 -347L511 -340L514 -334L516 -327L518 -321L520 -314L522 -307L524 -300L526 -294L528 -287L529 -280L531 -273L533 -266L534 -260L536 -253L537 -246L539 -240L540 -233L541 -226L542 -220L544 -213L545 -206L546 -199L547 -192L548 -185L550 -178L550 -172L552 -165L552 -158L553 -151L554 -145L555 -138L556 -132L556 -125L557 -118L558 -112L558 -105L558 -98L559 -91L559 -84L559 -77L560 -70L560 -63L560 -56L560 -49L560 -42L560 -36L560 -29L560 -22L560 -15L560 -9L560 -2L559 5L559 11L559 18L558 24L558 31L558 38L557 44L556 51L556 58L555 64L554 71L554 78L553 85L552 92L551 99L550 106L549 113L548 119L547 126L546 133L544 140L543 146L542 153L541 160L539 166L538 172L537 177L536 182L534 188L533 193L532 199L530 204L528 211L526 218L524 225L522 232L519 240L516 248L514 255L511 263L508 270L506 277L503 283L501 290L498 296L495 303L493 309L490 315L487 322L484 328L481 334L478 340L474 347L471 353L467 359L464 366L459 373L455 380L450 387L445 394L440 402L435 410L429 418L424 425L418 433L411 441L405 449L398 457L390 465L383 473L376 480L369 487L362 494L356 500L349 506L343 511L337 516L331 521L325 526L319 530L313 534L307 539L301 543L295 547L290 550L284 554L278 557L273 561L267 564L262 567L256 570L250 573L245 576L239 579L233 582L228 584L222 587L216 589L210 592L204 594L198 596L192 598L186 601L181 603L175 605L169 607L163 608L157 610L151 612L145 614L140 615L134 617L128 618L122 619L116 621L111 622L105 623L100 624L94 625L88 626L83 627L78 628L72 629L67 630L62 631L57 632L51 633L45 634L38 634L30 634L21 635L11 635L0 635L-10 635L-20 635L-29 634L-37 634L-44 634L-50 633L-56 632L-61 631L-66 630L-71 629L-76 628L-82 627L-87 626L-93 625L-98 624L-104 623L-110 622L-115 621L-121 619L-127 618L-132 617L-138 615L-144 614L-150 612L-156 611L-162 609L-168 607L-174 605L-180 603L-186 601L-192 599L-197 597L-203 594L-209 592L-215 589L-221 587L-226 584L-232 582L-238 579L-244 576L-249 573L-255 570L-260 567L-266 564L-272 561L-277 558L-283 554L-289 550L-294 547L-300 543L-306 539L-312 535L-318 530L-324 526L-330 522L-336 517L-342 512L-349 507L-355 501L-362 495L-368 488L-376 481L-383 474L-390 466L-397 458L-404 449L-411 441L-417 434L-423 426L-429 418L-434 410L-440 403L-445 395L-450 387L-454 380L-459 373L-463 366L-467 359L-470 352L-474 346L-477 339L-480 333L-484 327L-487 320L-490 314L-493 308L-495 302L-498 295L-501 289L-503 283L-506 277L-508 270L-511 264L-513 257L-516 250L-518 244L-520 237L-522 230L-524 223L-526 216L-528 210L-530 204L-532 197L-533 191L-535 184L-536 178L-538 171L-539 165L-541 158L-542 151L-544 145L-545 138L-546 131L-547 124L-548 118L-550 111L-550 104L-551 98L-552 91L-553 84L-554 78L-555 71L-555 65L-556 58L-556 52L-557 45L-558 38L-558 32L-558 25L-559 18L-559 12L-559 5L-560 -2L-560 -9L-560 -15L-560 -22L-560 -29L-560 -36L-560 -42Z',holes:[[24, -780], [24, 635], [72, 629], [72, -776], [121, -768], [121, 620], [169, 607], [169, -753], [217, -732], [217, 589], [265, 565], [265, -703], [308, -669], [314, 534], [362, 494], [361, -617], [406, -558], [410, 442], [506, 275], [506, -355], [458, -470], [458, 374], [-24, -780], [-24, 635], [-72, 629], [-72, -777], [-121, -768], [-121, 620], [-169, 607], [-169, -753], [-217, -732], [-217, 588], [-265, 564], [-265, -703], [-308, -670], [-314, 534], [-362, 495], [-361, -617], [-406, -559], [-410, 443], [-506, 275], [-506, -357], [-458, -471], [-458, 373], [-484, 325], [485, 325], [-526, 217], [526, 217], [540, 163], [-540, 163], [-550, 109], [550, 109], [556, 56], [-556, 56], [-560, 2], [560, 2], [560, -52], [-560, -52], [-558, -106], [558, -106], [552, -160], [-552, -160], [-544, -214], [544, -214], [532, -268], [-533, -268], [-518, -321], [518, -320], [-478, -429], [479, -429], [-426, -527], [426, -527], [385, -588], [-384, -588], [-335, -644], [335, -644]],mx:[-445, -421, -385, -348, -311, -265, -217, -169, -121, -72, -24, 24, 72, 121, 169, 217, 265, 311, 349, 385, 421, 446],bottom:634.1,cy:[-644, -588, -527, -471, -429, -356, -321, -268, -214, -160, -106, -52, 2, 56, 109, 163, 217, 275, 325, 374, 442]};
+let uid=0;
+// 拍面畫法跟「穿線步驟圖解」同一套：雙層拍框、孔點、T 頭、往下淡出的中管
+// 拍面照線譜圖：蛋形拍頭、雙線拍框、22 直 22 橫平均分布
+// 拍面照使用者給的線譜圖描出來（上圓、最寬處偏下、下緣收尖），不畫 LOGO
+const FACE='M0.0 -756.4L11.9 -756.3L23.7 -756.0L35.5 -755.4L47.3 -754.5L59.1 -753.5L70.8 -752.1L82.5 -750.6L94.1 -748.7L105.7 -746.6L117.1 -744.2L128.5 -741.5L139.7 -738.5L150.9 -735.3L161.9 -731.7L172.8 -727.8L183.6 -723.6L194.2 -719.1L204.7 -714.3L215.0 -709.2L225.1 -703.8L235.1 -698.0L244.9 -692.0L254.5 -685.7L263.9 -679.1L273.1 -672.2L282.1 -665.0L290.9 -657.6L299.4 -650.0L307.8 -642.2L316.0 -634.1L324.0 -625.9L331.7 -617.5L339.3 -608.9L346.6 -600.2L353.8 -591.4L360.8 -582.4L367.5 -573.4L374.1 -564.2L380.5 -555.0L386.8 -545.7L392.8 -536.4L398.7 -527.0L404.4 -517.5L410.0 -508.1L415.4 -498.6L420.7 -489.1L425.8 -479.6L430.7 -470.1L435.6 -460.5L440.3 -451.0L444.9 -441.5L449.3 -432.0L453.7 -422.5L457.9 -412.9L462.0 -403.4L466.0 -394.0L469.8 -384.5L473.6 -375.0L477.3 -365.5L480.8 -356.1L484.3 -346.7L487.7 -337.2L490.9 -327.8L494.1 -318.4L497.1 -309.0L500.1 -299.6L502.9 -290.2L505.6 -280.8L508.2 -271.4L510.7 -262.0L513.1 -252.7L515.4 -243.3L517.6 -233.9L519.6 -224.5L521.6 -215.1L523.4 -205.7L525.1 -196.3L526.7 -186.9L528.2 -177.4L529.5 -168.0L530.8 -158.5L531.9 -149.1L532.9 -139.6L533.9 -130.1L534.7 -120.6L535.5 -111.0L536.1 -101.5L536.7 -91.9L537.1 -82.3L537.5 -72.7L537.9 -63.1L538.1 -53.5L538.3 -43.8L538.3 -34.2L538.3 -24.5L538.2 -14.8L538.1 -5.1L537.8 4.6L537.5 14.4L537.0 24.1L536.4 33.9L535.8 43.7L535.0 53.4L534.1 63.2L533.1 73.0L531.9 82.8L530.6 92.6L529.1 102.4L527.5 112.3L525.8 122.1L523.9 131.9L521.8 141.7L519.6 151.5L517.2 161.4L514.7 171.2L512.0 181.0L509.1 190.8L506.1 200.7L503.0 210.5L499.7 220.3L496.2 230.1L492.6 240.0L488.8 249.8L484.9 259.6L480.8 269.4L476.6 279.1L472.2 288.9L467.7 298.6L463.0 308.3L458.1 317.9L453.1 327.5L447.9 337.0L442.4 346.4L436.9 355.8L431.1 365.0L425.1 374.2L418.9 383.2L412.5 392.1L405.9 400.9L399.1 409.5L392.1 418.0L384.9 426.3L377.5 434.4L369.8 442.4L362.0 450.3L353.9 458.0L345.6 465.5L337.2 472.8L328.5 480.0L319.7 487.1L310.7 494.0L301.5 500.7L292.2 507.4L282.7 513.9L273.1 520.2L263.3 526.5L253.4 532.6L243.4 538.6L233.2 544.5L223.0 550.2L212.6 555.9L202.1 561.4L191.5 566.7L180.9 571.9L170.1 576.9L159.2 581.7L148.3 586.4L137.2 590.7L126.1 594.9L114.9 598.7L103.6 602.3L92.3 605.6L80.9 608.5L69.4 611.1L57.9 613.3L46.4 615.1L34.8 616.6L23.2 617.6L11.6 618.2L0.0 618.4L-11.6 618.2L-23.2 617.6L-34.8 616.6L-46.4 615.1L-57.9 613.3L-69.4 611.1L-80.9 608.5L-92.3 605.6L-103.6 602.3L-114.9 598.7L-126.1 594.9L-137.2 590.7L-148.3 586.4L-159.2 581.7L-170.1 576.9L-180.9 571.9L-191.5 566.7L-202.1 561.4L-212.6 555.9L-223.0 550.2L-233.2 544.5L-243.4 538.6L-253.4 532.6L-263.3 526.5L-273.1 520.2L-282.7 513.9L-292.2 507.4L-301.5 500.7L-310.7 494.0L-319.7 487.1L-328.5 480.0L-337.2 472.8L-345.6 465.5L-353.9 458.0L-362.0 450.3L-369.8 442.4L-377.5 434.4L-384.9 426.3L-392.1 418.0L-399.1 409.5L-405.9 400.9L-412.5 392.1L-418.9 383.2L-425.1 374.2L-431.1 365.0L-436.9 355.8L-442.4 346.4L-447.9 337.0L-453.1 327.5L-458.1 317.9L-463.0 308.3L-467.7 298.6L-472.2 288.9L-476.6 279.1L-480.8 269.4L-484.9 259.6L-488.8 249.8L-492.6 240.0L-496.2 230.1L-499.7 220.3L-503.0 210.5L-506.1 200.7L-509.1 190.8L-512.0 181.0L-514.7 171.2L-517.2 161.4L-519.6 151.5L-521.8 141.7L-523.9 131.9L-525.8 122.1L-527.5 112.3L-529.1 102.4L-530.6 92.6L-531.9 82.8L-533.1 73.0L-534.1 63.2L-535.0 53.4L-535.8 43.7L-536.4 33.9L-537.0 24.1L-537.5 14.4L-537.8 4.6L-538.1 -5.1L-538.2 -14.8L-538.3 -24.5L-538.3 -34.2L-538.3 -43.8L-538.1 -53.5L-537.9 -63.1L-537.5 -72.7L-537.1 -82.3L-536.7 -91.9L-536.1 -101.5L-535.5 -111.0L-534.7 -120.6L-533.9 -130.1L-532.9 -139.6L-531.9 -149.1L-530.8 -158.5L-529.5 -168.0L-528.2 -177.4L-526.7 -186.9L-525.1 -196.3L-523.4 -205.7L-521.6 -215.1L-519.6 -224.5L-517.6 -233.9L-515.4 -243.3L-513.1 -252.7L-510.7 -262.0L-508.2 -271.4L-505.6 -280.8L-502.9 -290.2L-500.1 -299.6L-497.1 -309.0L-494.1 -318.4L-490.9 -327.8L-487.7 -337.2L-484.3 -346.7L-480.8 -356.1L-477.3 -365.5L-473.6 -375.0L-469.8 -384.5L-466.0 -394.0L-462.0 -403.4L-457.9 -412.9L-453.7 -422.5L-449.3 -432.0L-444.9 -441.5L-440.3 -451.0L-435.6 -460.5L-430.7 -470.1L-425.8 -479.6L-420.7 -489.1L-415.4 -498.6L-410.0 -508.1L-404.4 -517.5L-398.7 -527.0L-392.8 -536.4L-386.8 -545.7L-380.5 -555.0L-374.1 -564.2L-367.5 -573.4L-360.8 -582.4L-353.8 -591.4L-346.6 -600.2L-339.3 -608.9L-331.7 -617.5L-324.0 -625.9L-316.0 -634.1L-307.8 -642.2L-299.4 -650.0L-290.9 -657.6L-282.1 -665.0L-273.1 -672.2L-263.9 -679.1L-254.5 -685.7L-244.9 -692.0L-235.1 -698.0L-225.1 -703.8L-215.0 -709.2L-204.7 -714.3L-194.2 -719.1L-183.6 -723.6L-172.8 -727.8L-161.9 -731.7L-150.9 -735.3L-139.7 -738.5L-128.5 -741.5L-117.1 -744.2L-105.7 -746.6L-94.1 -748.7L-82.5 -750.6L-70.8 -752.1L-59.1 -753.5L-47.3 -754.5L-35.5 -755.4L-23.7 -756.0L-11.9 -756.3Z';
+const MX=Array.from({length:22},(_,k)=>(-483+k*46).toFixed(0));
+const CY=Array.from({length:22},(_,k)=>(-650+k*50.4).toFixed(0));
+// 拍喉和中管跟拍框一體：先畫整體外輪廓，再填同色蓋掉接縫
+const TH='M-100 612 Q-30 628 -24 662 Q-18 690 -16 720 L-16 860 L16 860 L16 720 Q18 690 24 662 Q30 628 100 612 Z';
+function racket(o){
+  const id='k'+(uid++),fr=o.frame,mc=o.mh||hex(o.main),cc=o.ch||hex(o.cross);
+  const lum=parseInt(fr.slice(1,3),16)*.3+parseInt(fr.slice(3,5),16)*.59+parseInt(fr.slice(5,7),16)*.11;
+  const ol=lum>200?'#1C1C1E':shade(fr,-.55), sw=7;
+  const M=MX.map(x=>`<line x1="${x}" y1="-820" x2="${x}" y2="700"/>`).join('');
+  const C=CY.map(y=>`<line x1="-620" y1="${y}" x2="620" y2="${y}"/>`).join('');
+  return `<svg viewBox="-640 -830 1280 1700" role="img" aria-label="球拍穿線示意">
+  <defs><clipPath id="${id}c"><path d="${FACE}"/></clipPath></defs>
+  <path d="${TH}" fill="${ol}" stroke="${ol}" stroke-width="10" stroke-linejoin="round"/>
+  <g clip-path="url(#${id}c)">
+    <g class="str" stroke="${cc}" stroke-width="${sw}">${C}</g>
+    <g stroke="#000" stroke-width="${sw+3}" opacity=".14">${M}</g>
+    <g class="str" stroke="${mc}" stroke-width="${sw}">${M}</g>
+  </g>
+  <path d="${FACE}" fill="none" stroke="${ol}" stroke-width="50" stroke-linejoin="round"/>
+  <path d="${TH}" fill="${fr}"/>
+  <path d="${FACE}" fill="none" stroke="${fr}" stroke-width="40" stroke-linejoin="round"/>
+</svg>`}
+
+// ===== 畫面 =====
+function colorName(){return S.main===S.cross?S.main:`直線${S.main}／橫線${S.cross}`}
+function render(){
+  const b=brand(),m=model();
+  S.mh=hex(S.main,m);S.ch=hex(S.cross,m);
+  $('racket').innerHTML=racket(S);
+  $('stage').style.background=STAGES[S.stage][0];
+  $('bgs').innerHTML=STAGES.map((s,i)=>`<button style="background:${s[0]}" aria-label="背景${s[1]}" aria-pressed="${i===S.stage}" data-i="${i}"></button>`).join('');
+  $('brands').innerHTML=BRANDS.map((x,i)=>`<button aria-pressed="${i===S.b}" data-i="${i}">${esc(x.name)}</button>`).join('');
+  // 線種數量：標題改顯示排序方式
+  $('models').innerHTML=b.models.map((x,i)=>{const code=x.s.replace(/\W/g,'').toUpperCase()!==x.n.replace(/\W/g,'').toUpperCase()&&!/^No\./.test(x.s)?x.s+'・':'';return `<button class="model" aria-pressed="${i===S.m}" data-i="${i}"><b>${esc(x.n)}</b><span>${esc(code)}${esc(x.g.replace(/[直橫]/g,''))} mm</span></button>`}).join('');
+  if(m.dual){
+    $('target').innerHTML='';
+    $('colors').innerHTML=m.dual.map((d,i)=>`<button class="chip" aria-pressed="${S.main===d[0]&&S.cross===d[1]}" data-d="${i}"><span class="dot dual" style="background:${hex(d[0],m)};--c2:${hex(d[1],m)}"></span>${esc(d[0])}／${esc(d[1])}</button>`).join('');
+  }else{
+    $('target').innerHTML=[['both','整支同色'],['main','只換直線'],['cross','只換橫線']].map(t=>`<button aria-pressed="${S.tgt===t[0]}" data-t="${t[0]}">${t[1]}</button>`).join('');
+    const cur=S.tgt==='cross'?S.cross:S.main;
+    $('colors').innerHTML=m.c.map(n=>`<button class="chip" aria-pressed="${n===cur}" data-c="${esc(n)}"><span class="dot" style="background:${hex(n,m)}"></span>${esc(n)}</button>`).join('');
+  }
+  $('cName').textContent=colorName();
+  $('frames').innerHTML='<span class="flab">球拍<br>顏色</span>'+FRAMES.map((f,i)=>`<button style="background:${f[1]}" aria-label="球拍顏色${f[0]}" title="${f[0]}" aria-pressed="${f[1].toLowerCase()===S.frame.toLowerCase()}" data-f="${i}"></button>`).join('')+`<label>自訂 <input type="color" id="fc" value="${S.frame}"></label>`;
+  $('rName').textContent=`${b.name} ${m.n}`;
+  $('rSpec').textContent=`${m.g} mm・${colorName()}`;
+  $('rTags').innerHTML=m.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+  $('cmp').innerHTML=cmp.length?cmp.map((x,i)=>`<div class="cmpc"><div style="background:${STAGES[S.stage][0]};border-radius:10px;padding:4px">${racket(x)}</div><b>${esc(x.label)}</b>${esc(x.color)}<button data-x="${i}" aria-label="移除">×</button></div>`).join(''):'<div class="empty">看到喜歡的組合，按「＋比較」放進來，一起比比看哪個好看。</div>';
+  $('cmpN').textContent=cmp.length;
+  save('jy-str3',S);
+}
+function ensureColor(){
+  const m=model();
+  if(m.dual){[S.main,S.cross]=m.dual[0];S.tgt='both';return}
+  if(!m.c.includes(S.main))S.main=m.c[0];
+  if(!m.c.includes(S.cross))S.cross=S.main;
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
+
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet'){$('sheet').classList.remove('on');return}
+  const t=e.target.closest('button');if(!t)return;
+  const p=t.parentElement.id;
+  if(p==='brands'){S.b=+t.dataset.i;S.m=0;ensureColor()}
+  else if(t.classList.contains('model')){S.m=+t.dataset.i;ensureColor()}
+  else if(p==='target'){S.tgt=t.dataset.t}
+  else if(t.dataset.c){const c=t.dataset.c;if(S.tgt!=='cross')S.main=c;if(S.tgt!=='main')S.cross=c}
+  else if(t.dataset.d!=null){[S.main,S.cross]=model().dual[+t.dataset.d]}
+  else if(t.dataset.f){S.frame=FRAMES[+t.dataset.f][1]}
+  else if(p==='bgs'){S.stage=+t.dataset.i}
+  else if(t.dataset.x!=null){cmp.splice(+t.dataset.x,1);save('jy-str2-cmp',cmp)}
+  else if(t.id==='add'){
+    if(cmp.length>=4){toast('最多比 4 組，先刪掉一組喔');return}
+    cmp.push({main:S.main,cross:S.cross,mh:S.mh,ch:S.ch,frame:S.frame,label:`${brand().name} ${model().s}`,color:colorName()});save('jy-str2-cmp',cmp);toast('加進比較了！');
+  }
+  else if(t.id==='copy'){
+    const txt=`嗨～我想穿：${brand().name} ${model().n}（${model().g} mm）\n顏色：${colorName()}\n磅數：　磅`;
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('複製好了，貼到 LINE 傳給我吧！'),()=>toast('複製失敗，可以截圖傳給我'));
+    return;
+  }
+  else if(t.id==='openCmp'||t.id==='openInfo'){$('pCmp').hidden=t.id!=='openCmp';$('pInfo').hidden=t.id!=='openInfo';$('sheet').classList.add('on');return}
+  else if(t.hasAttribute('data-close')){$('sheet').classList.remove('on');return}
+  else return;
+  render();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').classList.remove('on')});
+document.addEventListener('input',e=>{if(e.target.id==='fc'){S.frame=e.target.value;$('racket').innerHTML=racket(S);save('jy-str3',S)}});
+document.addEventListener('change',e=>{if(e.target.id==='fc')render()});
+ensureColor();render();
+}
+</script>
+</body>
+</html>
