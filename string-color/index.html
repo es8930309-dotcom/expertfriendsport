@@ -26,6 +26,8 @@ header{background:var(--main);color:#fff;padding:12px 24px;display:flex;align-it
 .pill{background:var(--accent);color:var(--deep);font-weight:800;font-size:13px;padding:4px 10px;border-radius:6px;white-space:nowrap}
 h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}
 header p{margin:0;color:var(--soft-c);font-size:14px}
+.acts{flex:none}
+.home{color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;padding:8px 0}
 .hbtn{margin-left:auto;display:flex;gap:6px}
 .hbtn button{min-height:36px;padding:0 12px;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:14px;border-radius:10px}
 .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:20px;padding:20px 24px 32px;max-width:1360px;margin:0 auto;align-items:start}
@@ -153,7 +155,7 @@ footer i{font-style:normal;color:var(--accent)}
 </head>
 <body>
 <header>
-  <span class="pill">嘉友體育羽球店</span><h1>球線顏色模擬器</h1><p>先選線、再挑色，看看穿上去長怎樣</p>
+  <a class="home" href="../">← 首頁</a>  <span class="pill">嘉友體育羽球店</span><h1>球線顏色模擬器</h1><p>先選線、再挑色，看看穿上去長怎樣</p>
   <div class="hbtn"><button id="openCmp">比較 <span id="cmpN">0</span></button><button id="openInfo">說明</button></div>
 </header>
 
@@ -174,7 +176,7 @@ footer i{font-style:normal;color:var(--accent)}
       <div class="side">
         <div class="blk"><h2>球線顏色 <small id="cName"></small></h2><div class="target" id="target"></div><div class="sw" id="colors"></div></div>
         <div class="blk"><h2>球拍顏色 <small>挑最接近你球拍的</small></h2><div class="frames" id="frames"></div></div>
-        <p class="note">顏色是螢幕示意，實際色澤和現貨以店內為準。YONEX、VICTOR、美津濃、GOSEN、KIZUNA、TOALSON 為各品牌所有的註冊商標，本頁跟品牌沒有合作或授權關係。</p>
+        <p class="note">顏色是螢幕示意，實際色澤和現貨以店內為準。嘉友體育是美津濃、GOSEN、KIZUNA、TOALSON 授權經銷，跟 YONEX、VICTOR 沒有合作或授權關係。各品牌名稱為其所有的註冊商標。</p>
       </div>
     </div>
   </section>
@@ -185,7 +187,7 @@ footer i{font-style:normal;color:var(--accent)}
   <div id="pCmp"><div class="top"><b>比較看看（最多 4 組）</b><button data-close>關閉</button></div><div class="cmp" id="cmp"></div></div>
   <div id="pInfo"><div class="top"><b>說明</b><button data-close>關閉</button></div>
     <p class="note" style="font-size:14px">線種和顏色都照台灣官方網站（YONEX 台灣官網與官方商城、VICTOR 勝利體育、GOSEN 台灣總代理、KIZUNA 台灣代理南運體育）和台灣美津濃型錄整理，TOALSON 依店內現貨整理，線種依線徑由細到粗排列。螢幕上的顏色是示意，實際色澤和現貨以店內為準，想要的顏色可以先私訊問有沒有貨喔！</p>
-    <p class="note" style="font-size:14px;margin-top:8px">YONEX、VICTOR、美津濃、GOSEN、KIZUNA、TOALSON 為各品牌所有的註冊商標。本頁只是說明本店穿線可以選用的球線，跟品牌沒有合作或授權關係。</p>
+    <p class="note" style="font-size:14px;margin-top:8px">YONEX、VICTOR、美津濃、GOSEN、KIZUNA、TOALSON 為各品牌所有的註冊商標。本頁說明本店穿線可以選用的球線。嘉友體育是美津濃、GOSEN、KIZUNA、TOALSON 授權經銷，跟 YONEX、VICTOR 沒有合作或授權關係。</p>
   </div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -388,7 +390,7 @@ document.addEventListener('click',e=>{
   }
   else if(t.id==='copy'){
     const txt=`嗨～我想穿：${brand().name} ${model().n}（${model().g} mm）\n顏色：${colorName()}\n磅數：　磅`;
-    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('複製好了，貼到 LINE 傳給我們吧！'),()=>toast('複製失敗，可以截圖傳給我們'));
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('複製好了，貼到 LINE 傳給我吧！'),()=>toast('複製失敗，可以截圖傳給我'));
     return;
   }
   else if(t.id==='openCmp'||t.id==='openInfo'){$('pCmp').hidden=t.id!=='openCmp';$('pInfo').hidden=t.id!=='openInfo';$('sheet').classList.add('on');return}
