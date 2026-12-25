@@ -352,6 +352,9 @@ h3.bar::before { background: var(--jy-main); }
   .promo { max-width: 240px; }
 }
 .ph { display: inline-block !important; }
+.stack-panels { display: grid; gap: 16px; }
+@media (min-width: 821px) { .stack-panels .logos { grid-template-columns: repeat(4, 1fr); } }
+.soon { font-size: 14px; font-weight: 700; color: var(--jy-muted); }
 </style>
 <script src="theme.js"></script>
 </head>
@@ -488,7 +491,7 @@ h3.bar::before { background: var(--jy-main); }
         </ul>
       </div>
     </div>
-    <div class="two">
+    <div class="stack-panels">
       <div class="panel">
         <h3 class="bar">線種選擇</h3>
         <p class="p-sub"><span class="auth">授權經銷</span> <span class="ph">這些品牌的球線，</span><span class="ph">店裡都有</span></p>
@@ -496,14 +499,10 @@ h3.bar::before { background: var(--jy-main); }
         <p class="also"><span class="ph">也可指定</span> <span class="ph">YONEX、VICTOR 球線</span></p>
         <p class="note"><span class="ph">不知道選哪條？</span><br><span class="ph">告訴我你的打法和習慣，</span><span class="ph">現場幫你介紹。</span><br><span class="ph">價格依線種不同，</span><span class="ph">歡迎現場或私訊問。</span></p>
       </div>
+      <!-- 穿線系統完成後，把三步驟教學放回來（舊內容在 a265511 的 index.html） -->
       <div class="panel">
-        <h3 class="bar">用 LINE 查穿線紀錄</h3>
-        <ol class="mini">
-          <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>加入官方帳號</b><span>LINE ID：@068dbulf</span></div></li>
-          <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span><div><b>輸入手機號碼</b><span>第一次輸入就完成綁定</span></div></li>
-          <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg></span><div><b>按「穿線紀錄」</b><span><span class="ph">以前穿過的線和磅數，</span><span class="ph">一次看完</span></span></div></li>
-        </ol>
-        <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><span class="ph">只看得到自己綁定的號碼，</span><span class="ph">別人查不到你的資料</span></span></p>
+        <h3 class="bar">用 LINE 查穿線紀錄<span class="soon">準備中</span></h3>
+        <p style="margin:8px 0 0"><span class="ph">現在還不能自己查。</span><br><span class="ph">想知道上次穿的線種和磅數，</span><span class="ph">直接問我就好。</span></p>
       </div>
     </div>
   </section>
@@ -571,7 +570,7 @@ h3.bar::before { background: var(--jy-main); }
     <div class="line-box">
       <div class="line-text">
         <h2>加 LINE 好友</h2>
-        <p class="sub"><span class="ph">穿線完成通知、</span><span class="ph">查穿線紀錄、</span><span class="ph">臨打團、</span><span class="ph">課程資訊，</span><span class="ph">都在這裡。</span></p>
+        <p class="sub"><span class="ph">穿線完成通知、</span><span class="ph">臨打團、</span><span class="ph">課程資訊，</span><span class="ph">都在這裡。</span></p>
         <div class="cta-row" style="align-items:center">
           <a class="btn btn-accent social" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="currentColor"/></svg>加入好友</a>
           <span class="lineid">LINE ID：@068dbulf</span>
