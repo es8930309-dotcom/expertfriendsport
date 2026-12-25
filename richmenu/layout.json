@@ -1,0 +1,227 @@
+{
+ "size": {
+  "width": 2500,
+  "height": 1686
+ },
+ "tabs": [
+  {
+   "key": "pickup",
+   "label": "臨打團",
+   "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 833,
+    "height": 250
+   }
+  },
+  {
+   "key": "shop",
+   "label": "球拍穿線",
+   "bounds": {
+    "x": 833,
+    "y": 0,
+    "width": 833,
+    "height": 250
+   }
+  },
+  {
+   "key": "class",
+   "label": "羽技非凡",
+   "bounds": {
+    "x": 1666,
+    "y": 0,
+    "width": 834,
+    "height": 250
+   }
+  }
+ ],
+ "menus": {
+  "pickup": [
+   {
+    "label": "我要報名",
+    "link": "PICKUP_SIGNUP_URL",
+    "url": "https://liff.line.me/2012739737-pAAqKAQy",
+    "bounds": {
+     "x": 1270,
+     "y": 300,
+     "width": 1180,
+     "height": 379
+    }
+   },
+   {
+    "label": "點數查詢",
+    "link": "PICKUP_POINTS_URL",
+    "url": "https://liff.line.me/2012739737-pAAqKAQy/#me",
+    "oldUrls": [
+     "https://young-firefly-a83f.es8930309.workers.dev/?liff.referrer=https%3A%2F%2Fwww.google.com%2F#me"
+    ],
+    "bounds": {
+     "x": 1270,
+     "y": 719,
+     "width": 1180,
+     "height": 379
+    }
+   },
+   {
+    "label": "使用說明",
+    "link": "GUIDE_URL",
+    "url": "https://es8930309-dotcom.github.io/expertfriendsport/guide/",
+    "bounds": {
+     "x": 1270,
+     "y": 1138,
+     "width": 570,
+     "height": 378
+    }
+   },
+   {
+    "label": "加入社群",
+    "link": "GROUP_URL",
+    "url": "https://line.me/ti/g2/DyYnVEUDjqScigd3GAyp1igq85YEFya1IDSoTA",
+    "bounds": {
+     "x": 1880,
+     "y": 1138,
+     "width": 570,
+     "height": 378
+    }
+   }
+  ],
+  "shop": [
+   {
+    "label": "送拍須知",
+    "link": "DROP_GUIDE_URL",
+    "url": "https://es8930309-dotcom.github.io/expertfriendsport/stringing.html",
+    "bounds": {
+     "x": 1270,
+     "y": 300,
+     "width": 1180,
+     "height": 379
+    }
+   },
+   {
+    "label": "磅數建議",
+    "link": "TENSION_URL",
+    "url": "https://es8930309-dotcom.github.io/expertfriendsport/stringing.html#tension",
+    "bounds": {
+     "x": 1270,
+     "y": 719,
+     "width": 570,
+     "height": 379
+    }
+   },
+   {
+    "label": "線種選擇",
+    "link": "STRINGS_URL",
+    "url": "https://es8930309-dotcom.github.io/expertfriendsport/stringing.html#strings",
+    "bounds": {
+     "x": 1880,
+     "y": 719,
+     "width": 570,
+     "height": 379
+    }
+   },
+   {
+    "label": "穿線紀錄",
+    "link": "STRING_RECORD_URL",
+    "url": "",
+    "bounds": {
+     "x": 1270,
+     "y": 1138,
+     "width": 1180,
+     "height": 378
+    }
+   },
+   {
+    "label": "地圖導航",
+    "link": "SHOP_MAP_URL",
+    "url": "https://share.google/rhfQOkPwWE4VSvul5",
+    "bounds": {
+     "x": 50,
+     "y": 1138,
+     "width": 1180,
+     "height": 378
+    }
+   }
+  ],
+  "class": [
+   {
+    "label": "上課須知",
+    "link": "FAQ_URL",
+    "url": "https://es8930309-dotcom.github.io/expertfriendsport/lessons/",
+    "bounds": {
+     "x": 1270,
+     "y": 300,
+     "width": 1180,
+     "height": 379
+    }
+   },
+   {
+    "label": "成人班",
+    "link": "ADULT_GROUP_URL",
+    "url": "",
+    "bounds": {
+     "x": 1270,
+     "y": 719,
+     "width": 570,
+     "height": 379
+    }
+   },
+   {
+    "label": "兒童班",
+    "link": "KIDS_GROUP_URL",
+    "url": "",
+    "bounds": {
+     "x": 1880,
+     "y": 719,
+     "width": 570,
+     "height": 379
+    }
+   },
+   {
+    "label": "堂數查詢",
+    "link": "CLASS_QUERY_URL",
+    "url": "https://reurl.cc/QNyK8q",
+    "bounds": {
+     "x": 1270,
+     "y": 1138,
+     "width": 1180,
+     "height": 378
+    }
+   }
+  ]
+ },
+ "footer": [
+  {
+   "label": "FB 粉專",
+   "link": "FB_URL",
+   "url": "https://www.facebook.com/expertfriend.studio/",
+   "bounds": {
+    "x": 0,
+    "y": 1556,
+    "width": 833,
+    "height": 130
+   }
+  },
+  {
+   "label": "Instagram",
+   "link": "IG_URL",
+   "url": "https://www.instagram.com/expertfriendsport/",
+   "bounds": {
+    "x": 833,
+    "y": 1556,
+    "width": 833,
+    "height": 130
+   }
+  },
+  {
+   "label": "官方網站",
+   "link": "SITE_URL",
+   "url": "https://es8930309-dotcom.github.io/expertfriendsport/",
+   "bounds": {
+    "x": 1666,
+    "y": 1556,
+    "width": 834,
+    "height": 130
+   }
+  }
+ ]
+}
