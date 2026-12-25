@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F4E9E">
+<title>臨打報名使用說明｜嘉友體育臨打團</title>
+<meta name="description" content="嘉友體育臨打團報名系統怎麼用：登入、報名、候補、帶朋友、付款、取消、季打、點數兌換，一步一步看圖操作。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="嘉友體育">
+<meta property="og:title" content="臨打報名使用說明｜嘉友體育臨打團">
+<meta property="og:description" content="登入、報名、候補、取消、點數兌換，一步一步看圖操作。">
+<meta property="og:url" content="https://es8930309-dotcom.github.io/expertfriendsport/guide/">
+<meta property="og:image" content="https://es8930309-dotcom.github.io/expertfriendsport/img/share-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="湖美羽球館臨打現場">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 更新方式：文字直接改這個檔。截圖在 guide/img/，報名系統改版後用 tools/guide-shots.mjs 重拍，檔名不變。改完更新頁尾日期。 -->
+<style>
+
+/* Font: system stack per DESIGN.md (SF Pro / PingFang TC on Apple, Noto Sans TC elsewhere).
+   Layout: same look as index.html. Blue court hero, key facts, then drop-off, tension, strings, pickup and payment. */
+:root {
+  --jy-main: #1F4E9E;
+  --jy-accent: #F5B700;
+  --jy-accent-soft: #FFE08A;
+  --jy-ink: #0F2147;
+  --jy-bg: #E8EEF8;
+  --jy-blue: #CFD9EA;
+  --jy-line: #3C65AA;
+  --jy-cream: #F6F8FC;
+  --jy-white: #FFFFFF;
+  --jy-muted: #4A5878;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--jy-cream); color: var(--jy-ink); font: 400 16px/1.7 var(--font); }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+.nav { position: sticky; top: 0; z-index: 10; background: var(--jy-main); color: #fff; padding-top: env(safe-area-inset-top, 0px); transition: box-shadow .3s ease; }
+.nav.scrolled { box-shadow: 0 4px 18px rgba(15,33,71,.35); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
+.brand img { display: block; width: 30px; height: 30px; }
+.brand { font-weight: 700; font-size: 20px; text-decoration: none; letter-spacing: .04em; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; }
+.nav-links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { position: relative; text-decoration: none; font-weight: 700; font-size: 15px; padding: 10px 10px; border-radius: 8px; white-space: nowrap; }
+.nav-links a::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 3px; border-radius: 3px; background: var(--jy-accent); transform: scaleX(0); transition: transform .3s ease; }
+.nav-links a.active::after { transform: scaleX(1); }
+.nav-links a.active { color: var(--jy-accent-soft); }
+.nav-links a:hover, .nav-links a:focus-visible { background: rgba(255,255,255,.14); }
+
+.hero { background: var(--jy-main); color: #fff; overflow: hidden; position: relative; }
+.court { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; }
+.hero .anim { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+.hero .anim:nth-child(2) { animation-delay: .12s; } .hero .anim:nth-child(3) { animation-delay: .24s; } .hero .anim:nth-child(4) { animation-delay: .36s; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; padding-block: 40px 56px; }
+.tag { display: inline-block; background: var(--jy-accent); color: var(--jy-ink); font-weight: 700; font-size: 14px; padding: 4px 14px; border-radius: 8px; }
+.hero h1 { font-weight: 700; font-size: clamp(34px, 7vw, 56px); line-height: 1.2; margin: 16px 0 12px; letter-spacing: .02em; text-wrap: balance; }
+.hero p { color: var(--jy-accent-soft); font-weight: 700; font-size: clamp(17px, 3.6vw, 21px); margin: 0 0 28px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { transition: transform .2s ease, filter .2s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; border: 2px solid transparent; }
+.btn-accent { background: var(--jy-accent); color: var(--jy-ink); }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.btn:active { transform: translateY(0); }
+.btn-ghost { border-color: rgba(255,255,255,.7); color: #fff; }
+.btn-main { background: var(--jy-main); color: #fff; }
+.btn-line { border-color: var(--jy-main); color: var(--jy-main); background: #fff; }
+.btn:focus-visible, .nav-links a:focus-visible, .card:focus-visible { outline: 3px solid var(--jy-accent); outline-offset: 2px; }
+
+
+section.block { padding-block: 56px 8px; }
+h2 { font-weight: 700; font-size: clamp(26px, 5vw, 34px); line-height: 1.3; margin: 4px 0 8px; color: var(--jy-main); text-wrap: balance; }
+.lead { margin: 0 0 24px; max-width: 40em; }
+h3 { font-weight: 700; font-size: 19px; margin: 0 0 8px; }
+.panel { background: var(--jy-bg); border-radius: 20px; padding: 24px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.steps { list-style: none; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: s; }
+.steps li { background: var(--jy-bg); border-radius: 16px; padding: 16px; counter-increment: s; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--jy-main); color: #fff; font-weight: 700; margin-bottom: 8px; }
+.steps b { display: block; font-weight: 700; }
+.steps span { font-size: 14px; color: var(--jy-muted); }
+
+.note { font-size: 14px; color: var(--jy-muted); margin: 12px 0 0; }
+
+.level { display: inline-block; background: var(--jy-blue); color: var(--jy-main); font-weight: 700; font-size: 13px; padding: 2px 10px; border-radius: 999px; justify-self: start; }
+
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.totop { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 9;
+  width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--jy-accent); color: var(--jy-ink); font: 700 20px/1 var(--font);
+  box-shadow: 0 6px 18px rgba(15,33,71,.3); cursor: pointer; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+.totop.show { opacity: 1; transform: none; pointer-events: auto; }
+
+.brands { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.brands li { background: #fff; border-radius: 12px; padding: 12px 6px; text-align: center; font-weight: 700; letter-spacing: .06em; color: var(--jy-main); }
+
+.social svg { width: 20px; height: 20px; flex: none; }
+.soc { display: flex; gap: 6px; }
+.soc a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); color: #fff; transition: background .2s ease; }
+.soc a:hover { background: var(--jy-accent); color: var(--jy-ink); }
+.soc svg { width: 20px; height: 20px; }
+.foot .wrap { align-items: center; }
+
+.sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.sec-head h2 { margin: 0; }
+.sec-head .sub { margin: 2px 0 0; font-weight: 700; color: var(--jy-muted); font-size: 16px; }
+.sec-ico { flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--jy-main); color: var(--jy-accent); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(31,78,158,.25); }
+.sec-ico svg { width: 28px; height: 28px; }
+h3.bar { display: flex; align-items: center; gap: 10px; font-size: 20px; margin: 0 0 4px; }
+h3.bar::before { content: ""; width: 6px; height: 22px; border-radius: 3px; background: var(--jy-accent); flex: none; }
+section.block > h3.bar { margin: 28px 0 12px; }
+.p-sub { margin: 0 0 12px; color: var(--jy-muted); }
+.two > *, .panel { min-width: 0; }
+.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.also { margin: 12px 0 0; font-weight: 700; }
+.auth { display: inline-block; background: var(--jy-accent); color: var(--jy-ink); font-weight: 700; font-size: 14px; line-height: 1.6; padding: 2px 12px; border-radius: 999px; }
+.logos li { background: #fff; border-radius: 12px; height: 64px; display: grid; place-items: center; padding: 10px; font-weight: 700; letter-spacing: .06em; color: var(--jy-main); }
+.logos img { max-height: 40px; max-width: 100%; object-fit: contain; }
+.bi { width: 52px; height: 52px; border-radius: 50%; background: var(--jy-accent); display: grid; place-items: center; position: relative; }
+.bi svg { width: 26px; height: 26px; }
+.bi::after { content: counter(b); position: absolute; top: -4px; right: -4px; width: 22px; height: 22px; border-radius: 50%; background: var(--jy-main); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff; }
+.line-box { background: var(--jy-main); color: #fff; border-radius: 24px; padding: 28px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+.line-box h2 { color: #fff; margin: 0 0 4px; }
+.line-box .sub { margin: 0 0 18px; color: var(--jy-accent-soft); font-weight: 700; }
+.line-text { display: grid; gap: 12px; }
+.line-text .sub { margin: 0; }
+.lineid { font-weight: 700; font-size: 18px; }
+.qr { margin: 0; background: #fff; border-radius: 18px; padding: 14px; text-align: center; color: var(--jy-ink); }
+.qr img { display: block; width: 180px; height: 180px; image-rendering: pixelated; }
+.qr figcaption { font-weight: 700; font-size: 14px; margin-top: 6px; }
+
+
+ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; background: none; }
+.logos img, .glogo img { display: block; width: 100%; height: auto; max-height: none; aspect-ratio: 2 / 1; object-fit: cover; }
+@media (max-width: 480px) { .resume { grid-template-columns: 76px 1fr; gap: 12px; align-items: start; } .resume img { width: 76px; height: 50px; } .resume li { grid-template-columns: 40px 1fr; } }
+
+
+.shop { background: var(--jy-ink); color: #fff; margin-top: 56px; }
+.shop .wrap { padding-block: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.shop h2 { color: #fff; }
+.shop .sec-ico { background: var(--jy-accent); color: var(--jy-ink); box-shadow: none; }
+.shop .sec-head .sub { color: var(--jy-accent-soft); }
+.shop dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; }
+.shop dt { color: var(--jy-accent-soft); font-weight: 700; }
+.shop dd { margin: 0; }
+.shop .cta-row { margin-top: 20px; }
+.foot { background: #0A1733; border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.75); font-size: 14px; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.foot .wrap { display: flex; justify-content: space-between; gap: 12px; padding-block: 18px; }
+.foot i { font-style: normal; color: var(--jy-accent); }
+
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 32px 56px; }
+  .slogan-wm { position: absolute; right: 8px; top: 24px; height: 230px; opacity: .22; pointer-events: none; }
+  .hero { position: relative; }
+  .quick .grid, .sessions { grid-template-columns: 1fr 1fr; }
+  .sessions.trio { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps.three { grid-template-columns: 1fr; }
+  .two, .shop .wrap, .perks, .signup { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr; }
+  .venues, .bsteps, .cert, .lesson-grid { grid-template-columns: 1fr; }
+  .promo { max-width: 340px; margin: 0 auto; width: 100%; }
+  .logos li { font-size: 14px; letter-spacing: .02em; padding: 8px 4px; }
+  .panel { padding: 20px 16px; }
+  .line-box { grid-template-columns: 1fr; }
+  .qr { display: none; }
+  .sec-ico { width: 46px; height: 46px; } .sec-ico svg { width: 24px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .anim, .slogan-wm { animation: none; }
+  .reveal, .card, .btn, .nav-links a::after { transition: none; }
+}
+@media (max-width: 430px) {
+  .brand { font-size: 18px; gap: 6px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 10px 7px; font-size: 14px; }
+  .nav-links a::after { left: 7px; right: 7px; }
+}
+.ph { display: inline-block !important; }
+
+
+/* this page */
+section.block { padding-top: 48px; }
+section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
+.notice { background: var(--jy-accent-soft); border-radius: 16px; padding: 14px 18px; margin-top: 20px; }
+.notice b { display: block; }
+.toc { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.toc a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 8px 14px; border-radius: 12px; background: #fff; border: 2px solid var(--jy-blue); font-weight: 700; text-decoration: none; color: var(--jy-main); }
+.toc a::after { content: "›"; color: var(--jy-accent); font-size: 20px; line-height: 1; }
+.toc a:hover, .toc a:focus-visible { border-color: var(--jy-main); }
+.flow { list-style: none; margin: 12px 0 0; padding: 4px 0 8px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; position: relative; }
+.flow::-webkit-scrollbar { display: none; }
+.flow:focus-visible { outline: 3px solid var(--jy-accent); outline-offset: 4px; border-radius: 12px; }
+.flow li { flex: 0 0 272px; scroll-snap-align: start; background: var(--jy-bg); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; }
+.flow h4 { margin: 0 0 6px; font-size: 18px; line-height: 1.4; font-weight: 700; display: flex; gap: 10px; align-items: flex-start; }
+.flow .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--jy-main); color: #fff; font-size: 16px; display: grid; place-items: center; }
+.flow p { margin: 0 0 14px; font-size: 15px; line-height: 1.65; }
+.flow p a { color: var(--jy-main); font-weight: 700; }
+.flow img { margin-top: auto; }
+.flow img, .qa img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--jy-blue); background: #fff; }
+.fbar { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 4px; font-weight: 700; color: var(--jy-muted); font-variant-numeric: tabular-nums; }
+.fbar[hidden] { display: none; }
+.fbar button { width: 48px; height: 44px; border-radius: 12px; border: 2px solid var(--jy-main); background: #fff; color: var(--jy-main); font: 700 18px/1 var(--font); cursor: pointer; }
+.fbar button:disabled { opacity: .3; cursor: default; }
+.fbar button:focus-visible, .toc a:focus-visible, .qa summary:focus-visible { outline: 3px solid var(--jy-accent); outline-offset: 2px; }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.checks li { padding-left: 30px; position: relative; }
+.checks li::before { content: ""; position: absolute; left: 0; top: .3em; width: 20px; height: 20px; border-radius: 50%; background: var(--jy-main); }
+.checks li::after { content: ""; position: absolute; left: 7px; top: calc(.3em + 4px); width: 6px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.panel.tip { background: var(--jy-accent-soft); margin-top: 16px; }
+.alert { border: 3px solid #D64545; background: #FFF4F4; border-radius: 16px; padding: 16px 18px; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; margin-top: 16px; }
+.alert .x { width: 36px; height: 36px; border-radius: 50%; background: #D64545; color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 20px; }
+.alert b { color: #B03030; font-size: 18px; }
+.alert p { margin: 0; }
+.qa { display: grid; gap: 10px; }
+.qa details { background: var(--jy-bg); border-radius: 16px; padding: 0 18px; }
+.qa summary { cursor: pointer; font-weight: 700; min-height: 52px; padding: 12px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "＋"; color: var(--jy-main); flex: none; }
+.qa details[open] summary::after { content: "－"; }
+.qa p { margin: 0 0 16px; }
+.qa img { max-width: 272px; margin-bottom: 18px; }
+.end { padding-bottom: 56px; }
+@media (max-width: 820px) {
+  .toc { grid-template-columns: 1fr 1fr; }
+  .flow { margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
+  .flow li { flex-basis: min(78vw, 320px); }
+  .flow li:only-child { flex-basis: 100%; }
+}
+@media (max-width: 480px) { .toc a { padding: 8px 12px; font-size: 15px; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="嘉友體育 回到首頁">
+      <img src="../img/logo-white.png" width="30" height="30" alt="">
+      嘉友體育
+    </a>
+    <nav class="nav-links" aria-label="本頁目錄">
+      <a href="#start">登入</a>
+      <a href="#join">報名</a>
+      <a href="#season">季打</a>
+      <a href="#me">點數</a>
+      <a href="#faq">問答</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <svg class="court" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#3C65AA" stroke-width="4">
+        <path d="M250 120h500l170 480H80z"/><path d="M300 120l-120 480M700 120l120 480"/>
+        <path d="M215 220h570M170 350h660M500 120v100M500 350v250M120 470h760"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <div>
+        <span class="tag anim">嘉友體育臨打團</span>
+        <h1 class="anim">臨打報名<br>使用說明</h1>
+        <p class="anim"><span class="ph">照著圖一步一步來，</span><span class="ph">紅框就是重點</span></p>
+        <div class="cta-row anim">
+          <a class="btn btn-accent" href="https://liff.line.me/2012739737-pAAqKAQy" target="_blank" rel="noopener">打開報名系統</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="notice" data-until="2027-01-03T21:00:00+08:00"><b>報名系統 12/27（日）00:00 開放</b><span class="ph">從 1/3（日）林森場開始用系統報名，</span><span class="ph">12 月的場次照舊在社群接龍。</span></div>
+    <ul class="toc">
+      <li><a href="#start">第一次使用</a></li>
+      <li><a href="#list">看場次</a></li>
+      <li><a href="#join">報名臨打</a></li>
+      <li><a href="#wait">額滿排候補</a></li>
+      <li><a href="#friend">帶朋友</a></li>
+      <li><a href="#pay">付款</a></li>
+      <li><a href="#cancel">取消報名</a></li>
+      <li><a href="#season">季打出席、請假</a></li>
+      <li><a href="#plan">申請季打</a></li>
+      <li><a href="#me">次數和點數</a></li>
+      <li><a href="#points">點數兌換</a></li>
+      <li><a href="#shirt">紀念衫</a></li>
+      <li><a href="#more">工商服務</a></li>
+      <li><a href="#share">分享給朋友</a></li>
+      <li><a href="#notice">提醒和活動</a></li>
+      <li><a href="#faq">常見問題</a></li>
+    </ul>
+    <p class="note"><span class="ph">圖片裡的名字、</span><span class="ph">日期、</span><span class="ph">名額和帳號，</span><span class="ph">都是示範用的。</span></p>
+  </div>
+
+  <section class="block wrap" id="start">
+    <header class="sec-head">
+      <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H3"/></svg></span>
+      <div><h2>第一次使用</h2><p class="sub"><span class="ph">用 LINE 登入，</span><span class="ph">選一次名字就好</span></p></div>
+    </header>
+    <ol class="flow" aria-label="第一次使用，共 4 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>按「用 LINE 登入」</span></h4>
+        <p><span class="ph">從 LINE 打開報名連結，</span><span class="ph">會自動幫你登入。</span><br><span class="ph">用一般瀏覽器打開，</span><span class="ph">就按綠色按鈕。</span></p>
+        <img src="img/login-1.webp" alt="第 1 步的手機畫面：按「用 LINE 登入」" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>找到你的名字</span></h4>
+        <p><span class="ph">輸入名字的其中一個字，</span><span class="ph">點你在臨打團用的名字。</span></p>
+        <img src="img/login-2.webp" alt="第 2 步的手機畫面：找到你的名字" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">3</span><span>確認是你本人</span></h4>
+        <p><span class="ph">按「對，</span><span class="ph">就是我」。</span><br><span class="ph">次數和點數會記在這個名字上，</span><span class="ph">選了就不能自己改。</span></p>
+        <img src="img/login-3.webp" alt="第 3 步的手機畫面：確認是你本人" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">4</span><span>第一次來打球</span></h4>
+        <p><span class="ph">名單上沒有你，</span><span class="ph">就輸入想用的名字，</span><span class="ph">按「我是新朋友」。</span><br><span class="ph">以前來過的，</span><span class="ph">請用原本的名字。</span></p>
+        <img src="img/login-4.webp" alt="第 4 步的手機畫面：第一次來打球" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <div class="panel tip">
+      <h3>第一次來打球</h3>
+      <ul class="checks">
+        <li><span class="ph">開打前 10 分鐘到。</span></li>
+        <li><span class="ph">帶球拍、</span><span class="ph">水、</span><span class="ph">室內羽球鞋。</span></li>
+        <li><span class="ph">到場找團主，</span><span class="ph">說你是第一次來。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block wrap" id="list">
+    <header class="sec-head">
+      <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+      <div><h2>看場次</h2><p class="sub"><span class="ph">首頁會列出這幾天的場次</span></p></div>
+    </header>
+    <ol class="flow" aria-label="看場次，共 3 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>看懂場次卡片</span></h4>
+        <p><span class="ph">①切換功能。</span><br><span class="ph">②日期和時間，</span><span class="ph">點下去看這場的詳細資料。</span><br><span class="ph">③剩幾個位子。</span><br><span class="ph">④直接報名。</span></p>
+        <img src="img/list-1.webp" alt="第 1 步的手機畫面：看懂場次卡片" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>看這場的資料</span></h4>
+        <p><span class="ph">地址點一下，</span><span class="ph">就會打開地圖。</span><br><span class="ph">下面有這一場的特色，</span><span class="ph">看哪幾面場適合你。</span></p>
+        <img src="img/list-2.webp" alt="第 2 步的手機畫面：看這場的資料" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">3</span><span>看誰會來</span></h4>
+        <p><span class="ph">往下滑是名單。</span><br><span class="ph">「到」是出席，</span><span class="ph">「假」是請假，</span><span class="ph">「?」是季打還沒回覆。</span></p>
+        <img src="img/list-3.webp" alt="第 3 步的手機畫面：看誰會來" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <p class="note"><span class="ph">每場在 7 天前的 00:00 開放報名。</span></p>
+  </section>
+
+  <section class="block wrap" id="join">
+    <header class="sec-head">
+      <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+      <div><h2>報名臨打</h2><p class="sub"><span class="ph">按一下就完成，</span><span class="ph">不用在社群留言</span></p></div>
+    </header>
+    <ol class="flow" aria-label="報名臨打，共 3 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>按「報名臨打」</span></h4>
+        <p><span class="ph">在首頁找到想打的那一場，</span><span class="ph">按橘色按鈕。</span></p>
+        <img src="img/join-1.webp" alt="第 1 步的手機畫面：按「報名臨打」" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>也可以先看再報</span></h4>
+        <p><span class="ph">點進場次看完資料，</span><span class="ph">再按最下面的「我要報名」。</span></p>
+        <img src="img/join-2.webp" alt="第 2 步的手機畫面：也可以先看再報" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">3</span><span>看到綠色就成功了</span></h4>
+        <p><span class="ph">會顯示你是臨打第幾位，</span><span class="ph">和這場要付多少錢。</span></p>
+        <img src="img/join-3.webp" alt="第 3 步的手機畫面：看到綠色就成功了" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <h3 class="bar" id="wait">額滿了，排候補</h3>
+    <p class="p-sub"><span class="ph">有人取消，</span><span class="ph">系統會照順序自動遞補</span></p>
+    <ol class="flow" aria-label="排候補，共 4 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>按「排候補」</span></h4>
+        <p><span class="ph">額滿的場次，</span><span class="ph">按鈕會變成「排候補」。</span></p>
+        <img src="img/wait-1.webp" alt="第 1 步的手機畫面：按「排候補」" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>看你排第幾位</span></h4>
+        <p><span class="ph">想收到遞補通知，</span><span class="ph">就按「留 Email」。</span></p>
+        <img src="img/wait-2.webp" alt="第 2 步的手機畫面：看你排第幾位" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">3</span><span>填 Email，按儲存</span></h4>
+        <p><span class="ph">排到位子時會寄信給你。</span><br><span class="ph">不想再收到，</span><span class="ph">把 Email 清空再儲存。</span></p>
+        <img src="img/wait-3.webp" alt="第 3 步的手機畫面：填 Email，按儲存" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">4</span><span>遞補成功</span></h4>
+        <p><span class="ph">再打開報名頁，</span><span class="ph">也會看到提醒。</span><br><span class="ph">不能來的話，</span><span class="ph">記得取消。</span></p>
+        <img src="img/wait-4.webp" alt="第 4 步的手機畫面：遞補成功" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <h3 class="bar" id="friend">帶朋友一起來</h3>
+    <p class="p-sub"><span class="ph">朋友不用登入，</span><span class="ph">你幫他報名就好</span></p>
+    <ol class="flow" aria-label="帶朋友，共 3 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>按「帶朋友」</span></h4>
+        <p><span class="ph">點進場次，</span><span class="ph">按最下面的「帶朋友」。</span><br><span class="ph">自己沒報名，</span><span class="ph">也可以只幫朋友報。</span></p>
+        <img src="img/friend-1.webp" alt="第 1 步的手機畫面：按「帶朋友」" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>填朋友的名字</span></h4>
+        <p><span class="ph">名字可以不填。</span><br><span class="ph">一次報一位，</span><span class="ph">要帶兩位就再按一次。</span></p>
+        <img src="img/friend-2.webp" alt="第 2 步的手機畫面：填朋友的名字" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">3</span><span>費用會自動加總</span></h4>
+        <p><span class="ph">朋友的費用算在你這裡，</span><span class="ph">參與次數也算你的。</span></p>
+        <img src="img/friend-3.webp" alt="第 3 步的手機畫面：費用會自動加總" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <h3 class="bar" id="pay">付款</h3>
+    <p class="p-sub"><span class="ph">現場付現、</span><span class="ph">轉帳都可以</span></p>
+    <ol class="flow" aria-label="付款，共 3 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>選付款方式</span></h4>
+        <p><span class="ph">報名後，</span><span class="ph">在場次頁選「現場付現」或「轉帳」。</span><br><span class="ph">付現的話，</span><span class="ph">到場交給團主就好。</span></p>
+        <img src="img/pay-1.webp" alt="第 1 步的手機畫面：選付款方式" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>轉帳後填末 5 碼</span></h4>
+        <p><span class="ph">畫面會顯示轉帳帳號。</span><br><span class="ph">轉好後，</span><span class="ph">填你的帳號末 5 碼，</span><span class="ph">按「我轉好了」。</span></p>
+        <img src="img/pay-2.webp" alt="第 2 步的手機畫面：轉帳後填末 5 碼" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">3</span><span>等團主核對</span></h4>
+        <p><span class="ph">看到「已回報轉帳」就完成了。</span></p>
+        <img src="img/pay-3.webp" alt="第 3 步的手機畫面：等團主核對" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <h3 class="bar" id="cancel">取消報名</h3>
+    <p class="p-sub"><span class="ph">不能來，</span><span class="ph">請在開打 1 小時前取消</span></p>
+    <ol class="flow" aria-label="取消報名，共 2 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>按「取消報名」</span></h4>
+        <p><span class="ph">點進你報名的那一場，</span><span class="ph">按最下面的紅字按鈕。</span></p>
+        <img src="img/cancel-1.webp" alt="第 1 步的手機畫面：按「取消報名」" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>選要取消的人</span></h4>
+        <p><span class="ph">有帶朋友，</span><span class="ph">就勾選要取消的人，</span><span class="ph">再按「取消勾選的」。</span><br><span class="ph">只報自己一位，</span><span class="ph">按「確定取消」就好。</span></p>
+        <img src="img/cancel-2.webp" alt="第 2 步的手機畫面：選要取消的人" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <div class="alert">
+      <span class="x" aria-hidden="true">!</span>
+      <div><b>沒取消，也沒來</b><p><span class="ph">第一次會提醒你，</span><span class="ph">第二次會暫停報名。</span><br><span class="ph">補繳場地費 100 元後恢復。</span></p></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="season">
+    <header class="sec-head">
+      <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 7-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9"/></svg></span>
+      <div><h2>季打球友</h2><p class="sub"><span class="ph">位子先幫你留著，</span><span class="ph">記得回覆</span></p></div>
+    </header>
+    <ol class="flow" aria-label="季打出席、請假，共 3 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>選「出席」或「請假」</span></h4>
+        <p><span class="ph">點進場次，</span><span class="ph">按①出席或②請假。</span><br><span class="ph">請在開打 1 小時前回覆。</span></p>
+        <img src="img/member-1.webp" alt="第 1 步的手機畫面：選「出席」或「請假」" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>回覆出席</span></h4>
+        <p><span class="ph">看到綠色就完成了，</span><span class="ph">季費已經包含這一場，</span><span class="ph">不用再付。</span></p>
+        <img src="img/member-2.webp" alt="第 2 步的手機畫面：回覆出席" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">3</span><span>回覆請假</span></h4>
+        <p><span class="ph">名額會讓給臨打。</span><br><span class="ph">臨時又能來，</span><span class="ph">再按一次「出席」。</span></p>
+        <img src="img/member-3.webp" alt="第 3 步的手機畫面：回覆請假" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <div class="panel tip">
+      <h3>超過時間才回覆</h3>
+      <ul class="checks">
+        <li><span class="ph">開打前 1 小時還沒回覆，</span><span class="ph">保留的位子會先讓給臨打。</span><br><span class="ph">這時再按出席，</span><span class="ph">有空位就排得進去，</span><span class="ph">額滿就排候補。</span></li>
+      </ul>
+    </div>
+    <h3 class="bar" id="plan">申請季打</h3>
+    <p class="p-sub"><span class="ph">每週固定來，</span><span class="ph">可以選季繳或年繳</span></p>
+    <ol class="flow" aria-label="申請季打，共 3 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>選場次和方案</span></h4>
+        <p><span class="ph">按上面的「季打方案」，</span><span class="ph">選「報名季繳」或「報名年繳」。</span></p>
+        <img src="img/season-1.webp" alt="第 1 步的手機畫面：選場次和方案" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>確認內容</span></h4>
+        <p><span class="ph">看清楚場次、</span><span class="ph">次數和費用，</span><span class="ph">再按「確定申請」。</span></p>
+        <img src="img/season-2.webp" alt="第 2 步的手機畫面：確認內容" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">3</span><span>選付款方式</span></h4>
+        <p><span class="ph">付現就在下次打球時交給團主，</span><span class="ph">轉帳就填帳號末 5 碼。</span><br><span class="ph">團主收到款，</span><span class="ph">會把你加進季打名單。</span></p>
+        <img src="img/season-3.webp" alt="第 3 步的手機畫面：選付款方式" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+  </section>
+
+  <section class="block wrap" id="me">
+    <header class="sec-head">
+      <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
+      <div><h2>次數和點數</h2><p class="sub"><span class="ph">來打球就會累積，</span><span class="ph">帶朋友來也算你的</span></p></div>
+    </header>
+    <ol class="flow" aria-label="次數和點數，共 2 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>按「我的紀錄和點數」</span></h4>
+        <p><span class="ph">會看到本季次數、</span><span class="ph">累積次數和可用點數。</span></p>
+        <img src="img/me-1.webp" alt="第 1 步的手機畫面：按「我的紀錄和點數」" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>往下滑看出席月曆</span></h4>
+        <p><span class="ph">有顏色的日子就是有來。</span><br><span class="ph">+1 表示那天有帶朋友。</span></p>
+        <img src="img/me-2.webp" alt="第 2 步的手機畫面：往下滑看出席月曆" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <p class="note"><span class="ph">次數和點數，</span><span class="ph">團主點名後才會更新。</span></p>
+    <h3 class="bar" id="points">點數兌換</h3>
+    <p class="p-sub"><span class="ph">寫著「選場次，</span><span class="ph">馬上生效」的，</span><span class="ph">換了就能用</span></p>
+    <ol class="flow" aria-label="點數兌換，共 5 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>點想換的品項</span></h4>
+        <p><span class="ph">在「我的紀錄和點數」往下滑。</span><br><span class="ph">灰色是點數還不夠。</span></p>
+        <img src="img/point-1.webp" alt="第 1 步的手機畫面：點想換的品項" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>優先劃位：選場次</span></h4>
+        <p><span class="ph">可以選還沒開放報名的場次。</span><br><span class="ph">①選好場次，</span><span class="ph">②按「確定兌換」。</span></p>
+        <img src="img/point-2.webp" alt="第 2 步的手機畫面：優先劃位：選場次" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">3</span><span>位子留好了</span></h4>
+        <p><span class="ph">系統會直接幫你報名。</span><br><span class="ph">這張卡是先卡位，</span><span class="ph">臨打費照原本的付。</span></p>
+        <img src="img/point-3.webp" alt="第 3 步的手機畫面：位子留好了" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">4</span><span>臨打費折抵：選場次</span></h4>
+        <p><span class="ph">先報名、</span><span class="ph">排到正取，</span><span class="ph">再回來兌換。</span><br><span class="ph">已經回報轉帳的場次，</span><span class="ph">不能折抵。</span></p>
+        <img src="img/point-4.webp" alt="第 4 步的手機畫面：臨打費折抵：選場次" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">5</span><span>想取消兌換</span></h4>
+        <p><span class="ph">在「我的兌換紀錄」按「取消」。</span><br><span class="ph">開打 1 小時前取消，</span><span class="ph">點數會退回。</span></p>
+        <img src="img/point-5.webp" alt="第 5 步的手機畫面：想取消兌換" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <div class="panel tip">
+      <h3>其他品項</h3>
+      <ul class="checks">
+        <li><span class="ph">穿線折價、</span><span class="ph">獎品這類，</span><span class="ph">送出後由團主發放給你。</span></li>
+        <li><span class="ph">品項和需要的點數，</span><span class="ph">以報名系統顯示的為準。</span></li>
+      </ul>
+    </div>
+    <h3 class="bar" id="shirt">領紀念衫</h3>
+    <p class="p-sub"><span class="ph">累積到指定次數，</span><span class="ph">就能免費領一件</span></p>
+    <ol class="flow" aria-label="領紀念衫，共 1 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>選尺寸，按「登記尺寸」</span></h4>
+        <p><span class="ph">達到次數後，</span><span class="ph">「我的紀錄和點數」最上面會出現這張卡片。</span><br><span class="ph">看尺寸表選好尺寸，</span><span class="ph">登記後到嘉友體育羽球店領取。</span></p>
+        <img src="img/shirt-1.webp" alt="第 1 步的手機畫面：選尺寸，按「登記尺寸」" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+  </section>
+
+  <section class="block wrap" id="more">
+    <header class="sec-head">
+      <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/></svg></span>
+      <div><h2>工商服務</h2><p class="sub"><span class="ph">球友的店和專業服務，</span><span class="ph">都在這裡</span></p></div>
+    </header>
+    <ol class="flow" aria-label="工商服務，共 4 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>找球友的服務</span></h4>
+        <p><span class="ph">按上面的「工商服務」。</span><br><span class="ph">點電話、</span><span class="ph">LINE 或網站圖示，</span><span class="ph">就能直接聯絡。</span></p>
+        <img src="img/shop-1.webp" alt="第 1 步的手機畫面：找球友的服務" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>刊登自己的</span></h4>
+        <p><span class="ph">往下滑，</span><span class="ph">按「刊登我的店或服務」。</span><br><span class="ph">每位球友最多 3 項。</span></p>
+        <img src="img/shop-2.webp" alt="第 2 步的手機畫面：刊登自己的" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">3</span><span>填寫資料</span></h4>
+        <p><span class="ph">店名一定要填，</span><span class="ph">其他有的再填就好。</span></p>
+        <img src="img/shop-3.webp" alt="第 3 步的手機畫面：填寫資料" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">4</span><span>按「送出」</span></h4>
+        <p><span class="ph">送出後會直接出現在「工商服務」。</span><br><span class="ph">之後想改，</span><span class="ph">在同一頁按「修改」。</span></p>
+        <img src="img/shop-4.webp" alt="第 4 步的手機畫面：按「送出」" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <h3 class="bar" id="share">分享給朋友</h3>
+    <p class="p-sub"><span class="ph">想揪朋友，</span><span class="ph">直接把場次傳給他</span></p>
+    <ol class="flow" aria-label="分享給朋友，共 2 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>分享報名系統</span></h4>
+        <p><span class="ph">在首頁滑到最下面，</span><span class="ph">按「分享報名系統給朋友」。</span></p>
+        <img src="img/share-1.webp" alt="第 1 步的手機畫面：分享報名系統" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>分享其中一場</span></h4>
+        <p><span class="ph">點進場次，</span><span class="ph">滑到最下面按「分享這場給朋友」，</span><span class="ph">再選「用 LINE 分享」。</span><br><span class="ph">時間、</span><span class="ph">地點、</span><span class="ph">費用都會幫你寫好。</span></p>
+        <img src="img/share-2.webp" alt="第 2 步的手機畫面：分享其中一場" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <h3 class="bar" id="notice">提醒和活動</h3>
+    <p class="p-sub"><span class="ph">這些會自己跳出來，</span><span class="ph">不用設定</span></p>
+    <ol class="flow" aria-label="提醒和活動，共 3 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>行前提醒</span></h4>
+        <p><span class="ph">你有報名的場次，</span><span class="ph">開打前幾小時，</span><span class="ph">首頁最上面會出現提醒。</span></p>
+        <img src="img/brief-1.webp" alt="第 1 步的手機畫面：行前提醒" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>店內活動</span></h4>
+        <p><span class="ph">有活動時會跳出圖卡，</span><span class="ph">①按 ✕ 關掉。</span><br><span class="ph">②勾選後，</span><span class="ph">今天就不會再出現。</span></p>
+        <img src="img/event-1.webp" alt="第 2 步的手機畫面：店內活動" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">3</span><span>歲末感謝季</span></h4>
+        <p><span class="ph">在<a href="https://young-firefly-a83f.es8930309.workers.dev/?page=thanks" target="_blank" rel="noopener">活動頁</a>輸入名字，</span><span class="ph">就能查有沒有資格，</span><span class="ph">不用登入。</span></p>
+        <img src="img/thanks-1.webp" alt="第 3 步的手機畫面：歲末感謝季" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+  </section>
+
+  <section class="block wrap" id="faq">
+    <header class="sec-head">
+      <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.5v.2"/></svg></span>
+      <div><h2>常見問題</h2><p class="sub"><span class="ph">點問題，</span><span class="ph">看答案</span></p></div>
+    </header>
+    <div class="qa">
+      <details>
+        <summary>名字選錯了，可以改嗎？</summary>
+        <p><span class="ph">自己不能改。</span><br><span class="ph">請私訊團主幫你改。</span></p>
+      </details>
+      <details>
+        <summary>名單上找不到我，怎麼辦？</summary>
+        <p><span class="ph">先試試以前用過的名字，</span><span class="ph">或只輸入其中一個字。</span><br><span class="ph">真的沒有，</span><span class="ph">再用「我是新朋友」報名。</span></p>
+      </details>
+      <details>
+        <summary>換手機了，要重新設定嗎？</summary>
+        <p><span class="ph">不用。</span><br><span class="ph">用同一個 LINE 帳號登入，</span><span class="ph">資料都還在。</span></p>
+      </details>
+      <details>
+        <summary>怎麼登出？</summary>
+        <p><span class="ph">按右上角你的名字，</span><span class="ph">再按「登出這支手機」。</span></p>
+        <img src="img/account-1.webp" alt="怎麼登出？的手機畫面" width="720" height="1292" loading="lazy">
+      </details>
+      <details>
+        <summary>快開打了才發現不能來？</summary>
+        <p><span class="ph">開打前都還能在系統取消，</span><span class="ph">但開打前 1 小時內取消，</span><span class="ph">會記一次臨時取消。</span><br><span class="ph">已經開打，</span><span class="ph">就直接私訊團主。</span></p>
+      </details>
+      <details>
+        <summary>轉帳後才取消，錢怎麼辦？</summary>
+        <p><span class="ph">請私訊團主處理。</span></p>
+      </details>
+      <details>
+        <summary>幫朋友報名，但朋友也有自己的帳號？</summary>
+        <p><span class="ph">朋友可以自己登入報名，</span><span class="ph">次數和點數就會算在他自己身上。</span></p>
+      </details>
+      <details>
+        <summary>畫面顯示「暫停報名」？</summary>
+        <p><span class="ph">照畫面上的帳號轉帳，</span><span class="ph">填帳號末 5 碼，</span><span class="ph">按「送出」。</span><br><span class="ph">團主確認收到款，</span><span class="ph">就會幫你恢復。</span></p>
+        <img src="img/unban-1.webp" alt="畫面顯示「暫停報名」？的手機畫面" width="720" height="1292" loading="lazy">
+      </details>
+      <details>
+        <summary>畫面卡住，或跟說明不一樣？</summary>
+        <p><span class="ph">先關掉頁面，</span><span class="ph">重新打開。</span><br><span class="ph">還是不行，</span><span class="ph">把畫面截圖傳給團主。</span></p>
+      </details>
+    </div>
+  </section>
+
+  <!-- LINE -->
+  <section class="block wrap end" id="line">
+    <div class="line-box">
+      <div class="line-text">
+        <h2>還有問題，私訊我</h2>
+        <p class="sub"><span class="ph">加入官方 LINE，</span><span class="ph">直接傳訊息給團主。</span></p>
+        <div class="cta-row" style="align-items:center">
+          <a class="btn btn-accent social" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="currentColor"/></svg>加入好友</a>
+          <span class="lineid">LINE ID：@068dbulf</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-ghost social" href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor"/></svg>Facebook 粉專</a>
+          <a class="btn btn-ghost social" href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a>
+        </div>
+      </div>
+      <figure class="qr"><img src="../line-qr.png" alt="加入嘉友體育 LINE 官方帳號的 QR Code" width="180" height="180"><figcaption>手機掃描加好友</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<button class="totop" type="button" aria-label="回到最上面">↑</button>
+<footer class="foot">
+  <div class="wrap"><span>嘉友體育<br>說明更新 2026/12/25</span><span class="soc"><a href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener" aria-label="LINE 官方帳號"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="currentColor"/></svg></a><a href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener" aria-label="Facebook 粉專"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a></span></div>
+</footer>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // sections rise in as they scroll into view
+  const sel = ".sec-head, .panel, .alert, .line-box";
+  const els = [...document.querySelectorAll(sel)];
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((el) => {
+      const sibs = [...el.parentElement.children].filter((c) => c.matches(sel));
+      el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 80 + "ms";
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+  }
+  // nav: highlight the section on screen, shadow once scrolled, back-to-top button
+  const nav = document.querySelector(".nav"), top = document.querySelector(".totop");
+  const links = [...document.querySelectorAll(".nav-links a")];
+  const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const y = scrollY;
+    nav.classList.toggle("scrolled", y > 8);
+    const nearEnd = y + innerHeight > document.documentElement.scrollHeight - document.querySelector(".foot").offsetHeight - 24;
+    top.classList.toggle("show", y > innerHeight * 0.8 && !nearEnd);
+    let cur = -1;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.35) cur = i; });
+    links.forEach((a, i) => a.classList.toggle("active", i === cur));
+    if (cur < 0) links[0].parentElement.scrollLeft = 0;
+    else { // keep the active link visible in the scrollable nav on phones
+      const a = links[cur], bar = a.parentElement;
+      if (a.offsetLeft < bar.scrollLeft || a.offsetLeft + a.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = a.offsetLeft - 8;
+    }
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  // 步驟：手機上左右滑，下面顯示第幾步和上一步、下一步
+  document.querySelectorAll(".flow").forEach((f) => {
+    const n = f.children.length; if (n < 2) return;
+    const bar = document.createElement("div"); bar.className = "fbar";
+    bar.innerHTML = '<button type="button" aria-label="上一步">←</button><span aria-live="polite"></span><button type="button" aria-label="下一步">→</button>';
+    f.after(bar);
+    const [prev, next] = bar.querySelectorAll("button"), txt = bar.querySelector("span");
+    const pos = (i) => f.children[i].offsetLeft - f.children[0].offsetLeft;
+    const cur = () => { if (f.scrollLeft + f.clientWidth >= f.scrollWidth - 4) return n - 1; let k = 0; for (let i = 0; i < n; i++) if (f.scrollLeft >= pos(i) - 40) k = i; return k; };
+    const upd = () => { bar.hidden = f.scrollWidth <= f.clientWidth + 4; const i = cur(); txt.textContent = (i + 1) + "／" + n; prev.disabled = i === 0; next.disabled = i === n - 1; };
+    const move = (d) => f.scrollTo({ left: pos(Math.max(0, Math.min(n - 1, cur() + d))), behavior: reduce ? "auto" : "smooth" });
+    prev.onclick = () => move(-1); next.onclick = () => move(1);
+    f.addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true });
+    addEventListener("resize", upd); upd();
+  });
+  // 有期限的公告：過了日期自動收起來
+  document.querySelectorAll("[data-until]").forEach((e) => { if (Date.now() > Date.parse(e.dataset.until)) e.remove(); });
+  top.onclick = () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+})();
+</script>
+</body>
+</html>
