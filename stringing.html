@@ -209,6 +209,9 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
 .shop .wrap { grid-template-columns: 1fr; }
 @media (max-width: 820px) { .strings .logos { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .facts, .lbs { gap: 8px; } .lbs small { font-size: 13px; } }
+.tip p { margin: 0; }
+#send .tip { margin: 0 0 16px; }
+h3.bar::before { background: var(--jy-main); }
 </style>
 </head>
 <body>
@@ -258,7 +261,7 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
   <section class="block wrap" id="send">
     <header class="sec-head">
       <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8.5" rx="6" ry="6.5"/><path d="M12 15v7M8 5h8M7 8.5h10M8 12h8M10 3v11M14 3v11"/></svg></span>
-      <div><h2>送拍流程</h2><p class="sub">球拍直接交給我就可以</p></div>
+      <div><h2>送拍流程</h2><p class="sub"><span class="ph">四個步驟，</span><span class="ph">穿好 LINE 通知你</span></p></div>
     </header>
     <ol class="steps">
       <li><b>交給我</b><span><span class="ph">球拍直接交給我</span><span class="ph">就可以</span></span></li>
@@ -266,6 +269,10 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
       <li><b>等通知</b><span><span class="ph">第一次來，</span><span class="ph">先加官方 LINE、</span><span class="ph">輸入手機號碼，</span><span class="ph">穿好才通知得到你</span></span></li>
       <li><b>來取件</b><span><span class="ph">現金、</span><span class="ph">轉帳都可以</span></span></li>
     </ol>
+    <div class="panel tip">
+      <h3>球線斷了，先剪線</h3>
+      <p><span class="ph">只要斷線，</span><span class="ph">記得把其他線也剪掉，</span><span class="ph">避免受力不均而斷框。</span><br><span class="ph">剪線後，</span><span class="ph">殘線可以留在拍上。</span></p>
+    </div>
     <div class="alert">
       <span class="x" aria-hidden="true">!</span>
       <div><b>這些情況無法穿線</b><p><span class="ph">拍框有裂痕、</span><span class="ph">塌框</span></p></div>
@@ -307,23 +314,11 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
       <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
       <div><h2>取件和付款</h2><p class="sub"><span class="ph">穿好後，</span><span class="ph">會用 LINE 通知你</span></p></div>
     </header>
-    <div class="two">
-      <div class="panel">
-        <h3 class="bar">取件</h3>
-        <ul class="checks">
-          <li><b>當天～2 天</b>可以取件</li>
-          <li><span class="ph">急件另外酌收費用，</span><span class="ph">送拍時先跟我說</span></li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3 class="bar">付款</h3>
-        <ul class="checks"><li>現金、轉帳都可以</li></ul>
-      </div>
-    </div>
-    <div class="panel tip">
-      <h3>小提醒</h3>
+    <div class="panel">
       <ul class="checks">
-        <li><span class="ph">只要斷線，</span><span class="ph">記得把其他線也剪掉，</span><span class="ph">避免受力不均而斷框。</span><br><span class="ph">剪線後，</span><span class="ph">殘線可以留在拍上。</span></li>
+        <li><b>當天～2 天</b>可以取件</li>
+        <li><span class="ph">急件另外酌收費用，</span><span class="ph">送拍時先跟我說</span></li>
+        <li>現金、轉帳都可以</li>
         <li><span class="ph">每次的磅數、線種我都會記錄下來。</span><br><span class="ph">下次想穿一樣的，</span><span class="ph">直接說「跟上次一樣」就好。</span></li>
       </ul>
     </div>
