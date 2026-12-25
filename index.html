@@ -329,6 +329,28 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
   .nav-links a { padding: 10px 7px; font-size: 14px; }
   .nav-links a::after { left: 7px; right: 7px; }
 }
+.card { align-content: start; }
+.resume li b { font-weight: 400; }
+/* 臨打團特色：不用框，靠一條線和粗體分層 */
+.features { gap: 16px 20px; margin-bottom: 24px; }
+.features li { display: block; background: none; border: 0; border-top: 2px solid var(--jy-main); border-radius: 0; padding: 10px 0 0; }
+.features li > span { font-size: 14px; color: var(--jy-muted); line-height: 1.6; display: block; }
+.signup { margin-top: 16px; }
+/* 黃色只留給按鈕和授權經銷 */
+h3.bar::before { background: var(--jy-main); }
+.session .when { background: none; padding: 0; color: var(--jy-muted); font-size: 14px; }
+.banner { background: none; color: var(--jy-on-main-soft); padding: 0; margin-bottom: 4px; }
+.bi { background: var(--jy-bg); color: var(--jy-main-d); }
+@media (max-width: 820px) {
+  .features { grid-template-columns: 1fr 1fr; }
+  /* 場次卡：程度放到照片上，照片矮一點，三場不用滑那麼久 */
+  .venue { position: relative; }
+  .v-photo { aspect-ratio: 2 / 1; }
+  .v-body { padding: 12px 18px 14px; }
+  .v-body .level { position: absolute; top: 12px; left: 12px; }
+  .lesson-side { order: -1; }
+  .promo { max-width: 240px; }
+}
 .ph { display: inline-block !important; }
 </style>
 <script src="theme.js"></script>
@@ -342,8 +364,8 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
       嘉友體育
     </a>
     <nav class="nav-links" aria-label="主選單">
-      <a href="#stringing">穿線</a>
       <a href="#club">臨打團</a>
+      <a href="#stringing">穿線</a>
       <a href="#biz">工商</a>
       <a href="#lessons">教學</a>
       <a href="#shop">店面</a>
@@ -375,24 +397,73 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
 
   <div class="quick wrap">
     <div class="grid">
-      <a class="card" href="#stringing">
-        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="15" rx="10" ry="13" fill="none" stroke="#1F4E9E" stroke-width="3"/><path d="M14 9v12M20 4v22M26 9v12M11 12h18M11 18h18" stroke="#1F4E9E" stroke-width="1.5"/><path d="M20 28v9" stroke="#F5B700" stroke-width="4" stroke-linecap="round"/></svg>
-        <b>穿線服務</b><span>LINE 通知取拍</span>
-      </a>
       <a class="card" href="#club">
         <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="12" r="5" fill="#1F4E9E"/><circle cx="27" cy="12" r="5" fill="#1F4E9E"/><path d="M4 34c0-7 4-12 9-12s9 5 9 12M18 34c0-7 4-12 9-12s9 5 9 12" fill="#1F4E9E"/><circle cx="34" cy="5" r="3" fill="#F5B700"/></svg>
-        <b>嘉友體育臨打團</b><span>一個人來也 OK</span>
+        <b>嘉友體育臨打團</b><span><span class="ph">週二、週四、</span><span class="ph">週日晚上</span></span>
+      </a>
+      <a class="card" href="#stringing">
+        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="15" rx="10" ry="13" fill="none" stroke="#1F4E9E" stroke-width="3"/><path d="M14 9v12M20 4v22M26 9v12M11 12h18M11 18h18" stroke="#1F4E9E" stroke-width="1.5"/><path d="M20 28v9" stroke="#F5B700" stroke-width="4" stroke-linecap="round"/></svg>
+        <b>穿線服務</b><span><span class="ph">穿好用 LINE</span> <span class="ph">通知你</span></span>
       </a>
       <a class="card" href="#lessons">
         <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#1F4E9E" stroke-width="3"/><circle cx="20" cy="20" r="8" fill="none" stroke="#1F4E9E" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#F5B700"/></svg>
-        <b>羽技非凡教學</b><span>團課・營隊・個別指導</span>
+        <b>羽技非凡教學</b><span><span class="ph">團課、營隊、</span><span class="ph">個別指導</span></span>
       </a>
       <a class="card" href="#school">
         <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="22" rx="4" fill="none" stroke="#1F4E9E" stroke-width="3"/><path d="M17 14l9 5-9 5z" fill="#F5B700"/><path d="M13 35h14" stroke="#1F4E9E" stroke-width="3" stroke-linecap="round"/></svg>
-        <b>羽球小學堂</b><span>羽球小知識</span>
+        <b>羽球小學堂</b><span><span class="ph">短影片，</span><span class="ph">輕鬆看</span></span>
       </a>
     </div>
   </div>
+
+  <!-- 臨打團 -->
+  <section class="block wrap" id="club">
+    <header class="sec-head">
+      <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M14 14.3c3.2-.4 7 1.6 7 5.7"/></svg></span>
+      <div><h2>嘉友體育臨打團</h2><p class="sub"><span class="ph">下班就有球打，</span><span class="ph">不用自己找人</span></p></div>
+    </header>
+    <p class="lead"><span class="ph">固定時間、</span><span class="ph">固定場地，</span><span class="ph">新手友善。</span><br><span class="ph">第一次來，</span><span class="ph">到場找團主說一聲就好。</span></p>
+    <div class="venues">
+      <div class="venue" style="--v:#456FB7;--va:#C8203A">
+        <div class="v-photo"><img src="img/venue-guomin.webp" alt="週二國民場打球的樣子" width="1200" height="675" loading="lazy"><div class="v-top"><span class="day">週二</span><span class="place">國民場</span></div></div>
+        <div class="v-body"><span class="level">初階・中階</span>
+          <dl><dt>時間</dt><dd>20:00–22:00</dd><dt>地點</dt><dd>國民運動中心</dd><dt>費用</dt><dd class="fee">180 元</dd></dl></div>
+      </div>
+      <div class="venue" style="--v:#AE5390;--va:#E8702A">
+        <div class="v-photo"><img src="img/venue-humei.webp" alt="週四湖美場打球的樣子" width="1200" height="675" loading="lazy"><div class="v-top"><span class="day">週四</span><span class="place">湖美場</span></div></div>
+        <div class="v-body"><span class="level">中階</span>
+          <dl><dt>時間</dt><dd>20:00–22:00</dd><dt>地點</dt><dd>湖美羽球館</dd><dt>費用</dt><dd class="fee">180 元</dd></dl></div>
+      </div>
+      <div class="venue" style="--v:#27715A;--va:#B8413A">
+        <div class="v-photo"><img src="img/venue-linsen.webp" alt="週日林森場打球的樣子" width="1200" height="675" loading="lazy"><div class="v-top"><span class="day">週日</span><span class="place">林森場</span></div></div>
+        <div class="v-body"><span class="level">初階</span>
+          <dl><dt>時間</dt><dd>19:00–21:00</dd><dt>地點</dt><dd>嘉大林森樂育堂</dd><dt>費用</dt><dd class="fee">160 元</dd></dl></div>
+      </div>
+    </div>
+    <div class="panel signup">
+      <div>
+        <h3>怎麼報名</h3>
+        <p style="margin:0"><span class="ph">用 LINE 登入臨打團報名系統就能報名，</span><span class="ph">也能查自己的點數。</span><br><span class="ph">沒辦法來的話，</span><span class="ph">開打 1 小時前，</span><span class="ph">自己在報名系統按取消就好～</span></p>
+        <p class="when-note" data-until="2027-01-03T21:00:00+08:00"><b>1/3（日）起的場次用系統報名</b><br><span class="ph">每場 7 天前開放，</span><span class="ph">1/3 這場 12/27（日）00:00 開放。</span><br><span class="ph">12/27、12/29、12/31</span> <span class="ph">照舊在社群接龍。</span></p>
+      </div>
+      <div class="cta-row"><a class="btn btn-main" href="https://liff.line.me/2012739737-pAAqKAQy" target="_blank" rel="noopener">我要報名</a><a class="btn btn-line" href="guide/">報名系統使用說明</a><a class="btn btn-line" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener">LINE 私訊</a></div>
+    </div>
+    <h3 class="bar">臨打團特色</h3>
+    <ul class="features">
+      <li><b>季繳優惠</b><span><span class="ph">費用更便宜，</span><span class="ph">名額優先保留</span></span></li>
+      <li><b>集點換獎品</b><span><span class="ph">累積參加次數，</span><span class="ph">兌換不同獎品，</span><span class="ph">例如紀念衫</span></span></li>
+      <li><b>商品優惠</b><span>優惠訊息在社群優先公布</span></li>
+      <li><b>工商交流</b><span>各行各業的球友互相介紹</span></li>
+      <li><b>行充免費借</b><span>打球不怕手機沒電</span></li>
+      <li><b>現場收拍</b><span><span class="ph">球拍直接在球場</span><span class="ph">交給我穿線</span></span></li>
+    </ul>
+    <div class="panel group">
+      <h3>LINE 社群做什麼</h3>
+      <p><span class="ph">報名用系統，</span><span class="ph">社群用來認識球友。</span></p>
+      <ul class="chips"><li>停團、換場地公告</li><li>球敘照片</li><li>商品優惠先看</li><li>聊天約球</li></ul>
+      <p><span class="ph">報名完，</span><span class="ph">歡迎進社群認識大家。</span><br><span class="ph">還沒加入的，</span><span class="ph">LINE 私訊我拿連結。</span></p>
+    </div>
+  </section>
 
   <!-- 穿線 -->
   <section class="block wrap" id="stringing">
@@ -403,8 +474,8 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
     <p class="lead"><span class="ph">每次穿的線種和磅數，</span><span class="ph">我都幫你記著。</span><br><span class="ph">下次想穿一樣的，</span><span class="ph">說「照上次」就好。</span></p>
     <ol class="steps">
       <li><b>送拍到店</b><span><span class="ph">告訴我線種和磅數，</span><span class="ph">不確定可以現場問</span></span></li>
-      <li><b>貼上標籤</b><span>球拍貼上你的手機末三碼、線種、磅數</span></li>
-      <li><b>LINE 通知</b><span><span class="ph">穿好了，</span><span class="ph">官方帳號會傳訊息給你</span></span></li>
+      <li><b>貼上標籤</b><span><span class="ph">手機末三碼、</span><span class="ph">線種、磅數，</span><span class="ph">貼在球拍上</span></span></li>
+      <li><b>LINE 通知</b><span><span class="ph">穿好了，</span><span class="ph">官方帳號會</span><span class="ph">傳訊息給你</span></span></li>
       <li><b>來店取拍</b><span>營業時間內隨時來拿</span></li>
     </ol>
     <div class="cta-row" style="margin:20px 0"><a class="btn btn-main" href="stringing.html">送拍須知</a> <a class="btn btn-line" href="patterns/">穿線步驟圖解</a></div>
@@ -413,8 +484,8 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
       <div>
         <h3>穿線簡歷</h3>
         <ul>
-          <li><span>2024</span>ERSA 歐洲球拍穿線師協會 Master Professional Stringer（羽球）</li>
-          <li><span>2023</span>ERSA 歐洲球拍穿線師協會 Professional Stringer（羽球）</li>
+          <li><span>2024</span><div>ERSA 歐洲球拍穿線師協會 Master Professional Stringer<b class="ph">（羽球）</b></div></li>
+          <li><span>2023</span><div>ERSA 歐洲球拍穿線師協會 Professional Stringer<b class="ph">（羽球）</b></div></li>
         </ul>
       </div>
     </div>
@@ -433,57 +504,8 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
           <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span><div><b>輸入手機號碼</b><span>第一次輸入就完成綁定</span></div></li>
           <li><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg></span><div><b>按「穿線紀錄」</b><span><span class="ph">以前穿過的線和磅數，</span><span class="ph">一次看完</span></span></div></li>
         </ol>
-        <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="ph">只看得到自己綁定的號碼，</span><span class="ph">別人查不到你的資料</span></p>
+        <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><span class="ph">只看得到自己綁定的號碼，</span><span class="ph">別人查不到你的資料</span></span></p>
       </div>
-    </div>
-  </section>
-
-  <!-- 臨打團 -->
-  <section class="block wrap" id="club">
-    <header class="sec-head">
-      <span class="sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M14 14.3c3.2-.4 7 1.6 7 5.7"/></svg></span>
-      <div><h2>嘉友體育臨打團</h2><p class="sub"><span class="ph">下班就有球打，</span><span class="ph">不用自己找人</span></p></div>
-    </header>
-    <p class="lead"><span class="ph">固定時間、</span><span class="ph">固定場地，</span><span class="ph">下班直接來打就好。</span><br><span class="ph">新手友善，</span><span class="ph">一個人來也 OK！</span></p>
-    <div class="venues">
-      <div class="venue" style="--v:#456FB7;--va:#C8203A">
-        <div class="v-photo"><img src="img/venue-guomin.webp" alt="週二國民場打球的樣子" width="1200" height="675" loading="lazy"><div class="v-top"><span class="day">週二</span><span class="place">國民場</span></div></div>
-        <div class="v-body"><span class="level">初階・中階</span>
-          <dl><dt>時間</dt><dd>20:00–22:00</dd><dt>地點</dt><dd>國民運動中心</dd><dt>費用</dt><dd class="fee">180 元</dd></dl></div>
-      </div>
-      <div class="venue" style="--v:#AE5390;--va:#E8702A">
-        <div class="v-photo"><img src="img/venue-humei.webp" alt="週四湖美場打球的樣子" width="1200" height="675" loading="lazy"><div class="v-top"><span class="day">週四</span><span class="place">湖美場</span></div></div>
-        <div class="v-body"><span class="level">中階</span>
-          <dl><dt>時間</dt><dd>20:00–22:00</dd><dt>地點</dt><dd>湖美羽球館</dd><dt>費用</dt><dd class="fee">180 元</dd></dl></div>
-      </div>
-      <div class="venue" style="--v:#27715A;--va:#B8413A">
-        <div class="v-photo"><img src="img/venue-linsen.webp" alt="週日林森場打球的樣子" width="1200" height="675" loading="lazy"><div class="v-top"><span class="day">週日</span><span class="place">林森場</span></div></div>
-        <div class="v-body"><span class="level">初階</span>
-          <dl><dt>時間</dt><dd>19:00–21:00</dd><dt>地點</dt><dd>嘉大林森樂育堂</dd><dt>費用</dt><dd class="fee">160 元</dd></dl></div>
-      </div>
-    </div>
-    <h3 class="bar">臨打團特色</h3>
-    <ul class="features">
-      <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div><b>季繳優惠</b><span><span class="ph">費用更便宜，</span><span class="ph">名額優先保留</span></span></div></li>
-      <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><div><b>集點換獎品</b><span><span class="ph">累積參加次數，</span><span class="ph">兌換不同獎品，</span><span class="ph">例如紀念衫</span></span></div></li>
-      <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg></span><div><b>商品優惠</b><span>優惠訊息在社群優先公布</span></div></li>
-      <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/></svg></span><div><b>工商交流</b><span>各行各業的球友互相介紹</span></div></li>
-      <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M13 7l-3 5h4l-3 5"/></svg></span><div><b>行充免費借</b><span>打球不怕手機沒電</span></div></li>
-      <li><span class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8" rx="5" ry="6"/><path d="M12 14v8M9 5h6M8 8h8M9 11h6"/></svg></span><div><b>現場收拍</b><span>球拍直接在球場交給我穿線</span></div></li>
-    </ul>
-    <div class="panel signup">
-      <div>
-        <h3>怎麼報名</h3>
-        <p style="margin:0"><span class="ph">用 LINE 登入臨打團報名系統就能報名，</span><span class="ph">也能查自己的點數。</span><br><span class="ph">沒辦法來的話，</span><span class="ph">開打 1 小時前，</span><span class="ph">自己在報名系統按取消就好～</span></p>
-        <p class="when-note" data-until="2027-01-03T21:00:00+08:00"><b>1/3（日）起的場次用系統報名</b><br><span class="ph">每場 7 天前開放，</span><span class="ph">1/3 這場 12/27（日）00:00 開放。</span><br><span class="ph">12/27、12/29、12/31</span> <span class="ph">照舊在社群接龍。</span></p>
-      </div>
-      <div class="cta-row"><a class="btn btn-main" href="https://liff.line.me/2012739737-pAAqKAQy" target="_blank" rel="noopener">我要報名</a><a class="btn btn-line" href="guide/">報名系統使用說明</a><a class="btn btn-line" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener">LINE 私訊</a></div>
-    </div>
-    <div class="panel group">
-      <h3>LINE 社群做什麼</h3>
-      <p><span class="ph">報名用系統，</span><span class="ph">社群用來認識球友。</span></p>
-      <ul class="chips"><li>停團、換場地公告</li><li>球敘照片</li><li>商品優惠先看</li><li>聊天約球</li></ul>
-      <p><span class="ph">報名完，</span><span class="ph">歡迎進社群認識大家。</span><br><span class="ph">還沒加入的，</span><span class="ph">LINE 私訊我拿連結。</span></p>
     </div>
   </section>
 
@@ -549,15 +571,11 @@ ul.logos li { padding: 0; overflow: hidden; height: auto; display: block; backgr
   <section class="block wrap" id="line">
     <div class="line-box">
       <div class="line-text">
-        <h2>加入 LINE、追蹤嘉友</h2>
+        <h2>加 LINE 好友</h2>
         <p class="sub"><span class="ph">穿線完成通知、</span><span class="ph">查穿線紀錄、</span><span class="ph">臨打團、</span><span class="ph">課程資訊，</span><span class="ph">都在這裡。</span></p>
         <div class="cta-row" style="align-items:center">
           <a class="btn btn-accent social" href="https://line.me/R/ti/p/@068dbulf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="currentColor"/></svg>加入好友</a>
           <span class="lineid">LINE ID：@068dbulf</span>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-ghost social" href="https://www.facebook.com/expertfriend.studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor"/></svg>Facebook 粉專</a>
-          <a class="btn btn-ghost social" href="https://www.instagram.com/expertfriendsport/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a>
         </div>
       </div>
       <figure class="qr"><img src="line-qr.png" alt="加入嘉友體育 LINE 官方帳號的 QR Code" width="180" height="180"><figcaption>手機掃描加好友</figcaption></figure>
