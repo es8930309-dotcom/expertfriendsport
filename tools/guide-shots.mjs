@@ -168,6 +168,7 @@ await shot('pay-1', ['.opts'], { y: .45 });
 await tap('.opt:has-text("轉帳")'); await page.fill('#last5', '12345'); await shot('pay-2', [['#last5', 1], [btn('下一步'), 2]], { y: .5 });
 await tap(btn('下一步')); await page.waitForTimeout(900); await shot('pay-3', [['.copybank', 1], [btn('我轉好了'), 2]], { y: .5 });
 await shot('pay-6', [btn('換帳號')], { y: .4 });
+await tap(btn('選人')); await page.locator('.sheet label.check').first().locator('input').check(); await shot('pay-7', [[page.locator('.sheet label.check').first(), 1], [sheet('算合計'), 2]]); await tap(sheet('先不要'));
 await open(0); await shot('pay-5', [page.locator('.card', { hasText: '還沒付' }).locator('button').first()], { top: 0 });
 await open(0, '#d20270105'); await tap(btn('我轉好了')); await page.waitForTimeout(900); await shot('pay-4', [page.locator('.status.ok', { hasText: '已回報轉帳' })], { y: .5 });
 // 轉帳後取消：錢留到下一場或退款（拍完不真的取消）
