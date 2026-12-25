@@ -89,7 +89,7 @@ async function open(user, hash = '', ls = {}) {
     }
     if (/line-scdn/.test(u.host)) return r.fulfill({ contentType: 'text/javascript', body: `window.liff={init:async()=>{},isLoggedIn:()=>${user !== null},isInClient:()=>false,getIDToken:()=>'x',login(){},logout(){}};` });
     if (u.host !== 'demo.local') return r.abort();   // 不連任何真的網站
-    if (u.pathname === '/config.js') return r.fulfill({ contentType: 'text/javascript', body: `window.JY_API_URL='https://demo.local/signup';window.JY_BANK_NAME='張Ｏ旗';` });
+    if (u.pathname === '/config.js') return r.fulfill({ contentType: 'text/javascript', body: `window.JY_API_URL='https://demo.local/signup';window.JY_BANK_NAME='張Ｏ旗';window.JY_GROUP_URL='https://line.me/';` });
     if (u.pathname.startsWith('/_font/')) return r.fulfill({ path: path.join(FONT, 'files', path.basename(u.pathname)), headers: { 'access-control-allow-origin': '*' } });
     if (u.pathname === '/_event.jpg') return r.fulfill({ path: path.join(HERE, '../img/share-home.jpg') });
     const f = path.join(SIGNUP, 'public', u.pathname === '/' ? 'index.html' : u.pathname);
