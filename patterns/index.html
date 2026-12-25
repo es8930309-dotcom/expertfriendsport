@@ -166,7 +166,7 @@ footer i{font-style:normal;color:var(--accent)}
       <div class="tabs" id="holeTabs"></div>
     </div>
     <div class="body">
-      <div class="stage"><svg id="svg" viewBox="-760 -990 1520 2120" aria-label="穿線步驟圖"></svg></div>
+      <div class="stage"><svg id="svg" viewBox="-760 -960 1520 1860" aria-label="穿線步驟圖"></svg></div>
       <div class="side">
         <div class="now">
           <div class="cnt">第 <b id="stepNo">0</b> 步 ／ 共 <span id="stepAll">0</span> 步</div>
@@ -340,7 +340,7 @@ function draw(){
   const FP=(V.frame||D.frame).filter(q=>q[1]>0).sort((u,v)=>u[0]-v[0]);
   const yc=x=>{ for(let i=0;i<FP.length-1;i++){ const u=FP[i],v=FP[i+1]; if(u[0]<=x&&x<=v[0]) return u[1]+(v[1]-u[1])*(x-u[0])/((v[0]-u[0])||1); } return FP[0][1]; };
   // 短短的細拍喉：小圓角從外緣收進來，往下一小段就截斷
-  const X0=46, W2=19, yL=yc(-X0)+21, yR=yc(X0)+21, yN=Math.max(yL,yR)+26, yEnd=yN+58;
+  const X0=36, W2=13, yL=yc(-X0)+21, yR=yc(X0)+21, yN=Math.max(yL,yR)+20, yEnd=yN+34;
   const top=FP.filter(q=>Math.abs(q[0])<X0).map(q=>`${q[0]} ${q[1]+14}`).reverse().join('L');
   el('path',{d:`M${-X0} ${yc(-X0)+14}L${-X0} ${yL}Q${-W2} ${yL} ${-W2} ${yN}L${-W2} ${yEnd}L${W2} ${yEnd}L${W2} ${yN}Q${W2} ${yR} ${X0} ${yR}L${X0} ${yc(X0)+14}L${top}Z`,fill:'#fff'},gFrame);
   el('path',{d:`M${-X0} ${yL}Q${-W2} ${yL} ${-W2} ${yN}L${-W2} ${yEnd}L${W2} ${yEnd}L${W2} ${yN}Q${W2} ${yR} ${X0} ${yR}`,fill:'none',stroke:INK,'stroke-width':4,'stroke-linejoin':'round','stroke-linecap':'round'},gFrame);
