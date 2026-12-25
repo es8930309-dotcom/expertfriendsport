@@ -327,22 +327,22 @@ function smoothTail(d){ const p=parsePts(d); return loop(p[0],p[p.length-1]); }
 function draw(){
   svg.innerHTML=''; st.km={};
   const fr='M'+(V.frame||D.frame).map(p=>p.join(' ')).join('L')+'Z';
-  // 拍喉與中管（灰色單色，往下淡出）
+  // 拍框與拍喉：細黑雙線（不放任何品牌標誌），中管往下淡出
+  const INK='#1B2433', bt=(V.bottom||680)-680;
   const defs=el('defs',{});
-  const lg=el('linearGradient',{id:'shaftFade',x1:0,y1:0,x2:0,y2:1},defs);
-  el('stop',{offset:0,'stop-color':FR,'stop-opacity':1},lg); el('stop',{offset:.6,'stop-color':FR,'stop-opacity':1},lg); el('stop',{offset:1,'stop-color':FR,'stop-opacity':0},lg);
-  const gT=el('g',{transform:`translate(0 ${(V.bottom||680)-680})`});
-  el('rect',{x:-16,y:720,width:32,height:420,rx:6,fill:'url(#shaftFade)'},gT);
-  el('path',{d:'M-92 676 Q-44 696 -28 760 L-16 812 L16 812 L28 760 Q44 696 92 676 Z',fill:FR},gT);
-  el('path',{d:'M-70 690 Q-34 706 -22 760 L-12 800 L12 800 L22 760 Q34 706 70 690 Z',fill:'#D4D9E0'},gT);
+  const lg=el('linearGradient',{id:'shaftFade',gradientUnits:'userSpaceOnUse',x1:0,y1:820+bt,x2:0,y2:1130+bt},defs);
+  el('stop',{offset:0,'stop-color':INK,'stop-opacity':1},lg); el('stop',{offset:1,'stop-color':INK,'stop-opacity':0},lg);
+  const gT=el('g',{transform:`translate(0 ${bt})`});
+  el('path',{d:'M-150 650 C-80 682 -30 716 -22 800 L-22 830 M22 830 L22 800 C30 716 80 682 150 650',fill:'none',stroke:INK,'stroke-width':4,'stroke-linecap':'round'},gT);
+  el('path',{d:'M-22 828 L-22 1140 M22 828 L22 1140',fill:'none',stroke:'url(#shaftFade)','stroke-width':4},gT);
   const gFrame=el('g',{}), gStr=el('g',{}), gHop=el('g',{}), gHole=el('g',{}), gNum=el('g',{}), gTop=el('g',{});
-  // 拍框：灰色描邊＋淺灰框身
-  el('path',{d:fr,fill:'none',stroke:FR,'stroke-width':44,'stroke-linejoin':'round'},gFrame);
-  el('path',{d:fr,fill:'none',stroke:'#D4D9E0','stroke-width':34,'stroke-linejoin':'round'},gFrame);
+  // 拍框：外緣、內緣兩條細黑線，中間留白
+  el('path',{d:fr,fill:'none',stroke:INK,'stroke-width':42,'stroke-linejoin':'round'},gFrame);
+  el('path',{d:fr,fill:'none',stroke:'#fff','stroke-width':34,'stroke-linejoin':'round'},gFrame);
   // holes
   V.holes.forEach((h,i)=>{
     if(h[3]) el('circle',{cx:h[0],cy:h[1],r:15,fill:'#fff',stroke:'#F0A020','stroke-width':6},gHole);
-    el('circle',{cx:h[0],cy:h[1],r:5.5,fill:'#5D6673'},gHole);
+    el('circle',{cx:h[0],cy:h[1],r:5,fill:'#9AA3B0'},gHole);
     const r=Math.hypot(h[0],h[1]), k=(r+120)/r;
     const t=el('text',{x:h[0]*k,y:h[1]*k+9,'text-anchor':'middle','font-size':26,'font-weight':700,fill:'#8C95A3'},gNum);
     t.textContent=h[2].slice(2);
