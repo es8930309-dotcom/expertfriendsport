@@ -322,6 +322,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
       <li><a href="#start">第一次使用</a></li>
       <li><a href="#join">報名臨打</a></li>
       <li><a href="#wait">額滿排候補</a></li>
+      <li><a href="#hold">候補先付款</a></li>
       <li><a href="#friend">帶朋友</a></li>
       <li><a href="#pay">付款</a></li>
       <li><a href="#cancel">取消報名</a></li>
@@ -466,6 +467,40 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
         <img src="img/wait-4.webp" alt="第 4 步的手機畫面：遞補成功" width="720" height="1292" loading="lazy">
       </li>
     </ol>
+    <h3 class="bar" id="hold"><span>候補先付款，加開一面</span><button class="send" type="button" data-id="hold" data-t="候補先付款，加開一面" aria-label="把「候補先付款，加開一面」的教學傳給球友">傳給球友</button></h3>
+    <p class="p-sub"><span class="ph">先付款的候補夠多，</span><span class="ph">我就去多租一面場地。</span><span class="ph">目前只有週二國民場有</span></p>
+    <ol class="flow" aria-label="候補先付款，共 4 步" tabindex="0">
+      <li>
+        <h4><span class="n">1</span><span>按「我要先付款」</span></h4>
+        <p><span class="ph">還差幾位、什麼時候截止，</span><span class="ph">都寫在上面。</span><br><span class="ph">不先付也沒關係，</span><span class="ph">有人取消一樣會遞補。</span></p>
+        <img src="img/hold-1.webp" alt="第 1 步的手機畫面：按「我要先付款」" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">2</span><span>轉好後，按「我轉好了」</span></h4>
+        <p><span class="ph">做法和平常</span><span class="ph"><a href="#pay">付款</a></span><span class="ph">一樣。</span><br><span class="ph">你有留著的錢夠付，</span><span class="ph">按一下就能用。</span></p>
+        <img src="img/hold-2.webp" alt="第 2 步的手機畫面：轉好後，按「我轉好了」" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">3</span><span>等位子</span></h4>
+        <p><span class="ph">付過就不用再付，</span><span class="ph">有位子會自動補上。</span></p>
+        <img src="img/hold-3.webp" alt="第 3 步的手機畫面：等位子" width="720" height="1292" loading="lazy">
+      </li>
+      <li>
+        <h4><span class="n">4</span><span>拿到加開的位子</span></h4>
+        <p><span class="ph">臨時不能來，</span><span class="ph">按「換朋友來」，</span><span class="ph">朋友不用再付錢。</span></p>
+        <img src="img/hold-4.webp" alt="第 4 步的手機畫面：拿到加開的位子" width="720" height="1292" loading="lazy">
+      </li>
+    </ol>
+    <div class="panel tip">
+      <h3>先付款之前，先看這幾點</h3>
+      <ul class="checks">
+        <li><span class="ph">原本的位子有人取消，</span><span class="ph">照候補順序補；</span><span class="ph">加開的位子，</span><span class="ph">照付款順序補。</span></li>
+        <li><span class="ph">最後沒排到，</span><span class="ph">或截止前取消，</span><span class="ph">全額退，</span><span class="ph">也可以留到下一場。</span></li>
+        <li><span class="ph"><b>拿到加開的位子，</b></span><span class="ph"><b>截止後才取消，</b></span><span class="ph"><b>有人遞補才退，</b></span><span class="ph"><b>沒人補就不退，</b></span><span class="ph">因為場地已經租了。</span></li>
+        <li><span class="ph">補上的是原本的位子，</span><span class="ph">取消規則和平常一樣。</span></li>
+        <li><span class="ph">有排到、有來打，</span><span class="ph">多送 1 點。</span></li>
+      </ul>
+    </div>
     <h3 class="bar" id="friend"><span>帶朋友一起來</span><button class="send" type="button" data-id="friend" data-t="帶朋友一起來" aria-label="把「帶朋友一起來」的教學傳給球友">傳給球友</button></h3>
     <p class="p-sub"><span class="ph">朋友不用登入，</span><span class="ph">你幫他報名就好</span></p>
     <ol class="flow" aria-label="帶朋友，共 4 步" tabindex="0">
@@ -566,7 +601,7 @@ section.block > h3.bar { margin: 40px 0 4px; scroll-margin-top: 72px; }
         <img src="img/cancel-4.webp" alt="手機畫面：已經轉帳才取消？" width="720" height="1292" loading="lazy">
       </li>
     </ol>
-    <p class="note"><span class="ph">開打前 1 小時內才取消、</span><span class="ph">沒來、</span><span class="ph">或停團，</span><span class="ph">已經轉的錢都會留到下一場。</span><br><span class="ph">留著的錢不會過期，</span><span class="ph">在「我的紀錄和點數」看得到，</span><span class="ph">也可以在那裡申請退款。</span></p>
+    <p class="note"><span class="ph">開打前 1 小時內才取消、</span><span class="ph">沒來、</span><span class="ph">或停團，</span><span class="ph">已經轉的錢都會留到下一場</span><span class="ph">（<a href="#hold">加開的位子</a>另有規定）。</span><br><span class="ph">留著的錢不會過期，</span><span class="ph">在「我的紀錄和點數」看得到，</span><span class="ph">也可以在那裡申請退款。</span></p>
     <p class="note"><span class="ph">只報自己一位的話，</span><span class="ph">不用勾選，</span><span class="ph">按「確定取消」就好。</span><br><span class="ph">「全部取消」會連你自己的報名一起取消，</span><span class="ph">按之前看清楚。</span></p>
     <div class="alert">
       <span class="x" aria-hidden="true">!</span>
