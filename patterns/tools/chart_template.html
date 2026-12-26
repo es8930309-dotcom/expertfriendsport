@@ -48,12 +48,12 @@ const QS=104, W=Math.ceil(Math.max(maxX+60,900));
 const qx=W-40-QS, qy=H-28-QS;
 el('rect',{x:qx-6,y:qy-6,width:QS+12,height:QS+12,fill:'#fff'});
 const q=el('path',{d:__QRPATH__,fill:INK});q.setAttribute('transform',`translate(${qx} ${qy}) scale(${QS/__QRN__})`);
-const tx=qx-20;
+const G=24;
 const LS=[['嘉友體育',18,500,INK],['掃 QR code 看每種穿法的步驟圖解',14,400,'#5E6767'],['__FOOT__',14,400,INK]];
-LS.forEach(([s,z,w,c],i)=>{const t=el('text',{x:tx,y:qy+26+i*30,'text-anchor':'end','font-size':z,'font-weight':w,fill:c});t.textContent=s});
 const tmax=Math.max(...LS.map(([s,z,w])=>tw(s,z,w))), LH=QS, LW=LH*__LOGOAR__;
-el('image',{href:'__LOGO__',x:tx-tmax-24-LW,y:qy,width:LW,height:LH});
-const f2=el('text',{x:40,y:H-30,'font-size':13,fill:'#8A9090'});f2.textContent='虛線框＝還沒有步驟圖解';
+const tx=qx-G-tmax;
+LS.forEach(([s,z,w,c],i)=>{const t=el('text',{x:tx,y:qy+26+i*30,'font-size':z,'font-weight':w,fill:c});t.textContent=s});
+el('image',{href:'__LOGO__',x:tx-G-LW,y:qy,width:LW,height:LH});
 S.setAttribute('width',W);S.setAttribute('height',H);S.setAttribute('viewBox',`0 0 ${W} ${H}`);
 document.title=W+'x'+H;
 </script></body></html>
