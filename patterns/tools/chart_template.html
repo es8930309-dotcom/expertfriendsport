@@ -1,0 +1,56 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:'Noto Sans CJK TC','Noto Sans TC',sans-serif}
+</style></head><body><svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const T=__TREE__;
+const NS='http://www.w3.org/2000/svg',S=document.getElementById('s');
+const FS=15,ROW=40,GAP=34,INK='#2F3B3B';
+function el(t,a,p=S){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function tw(txt,size=FS,w=400){const t=el('text',{x:-999,y:-999,'font-size':size,'font-weight':w});t.textContent=txt;const L=t.getComputedTextLength();t.remove();return L}
+let row=0;
+function lay(n,x,d){
+  n.d=d;n.x=x;
+  if(d===0){n.kind='root';n.w=tw(n.n,20,500)+44;n.h=48}
+  else if(d===1){n.kind='l1';n.w=tw(n.n,16,500)+26;n.h=34}
+  else if(n.n){n.kind='txt';n.w=tw(n.n)}
+  else {n.kind='none';n.w=0}
+  if(n.leaf){n.lw=tw(n.leaf,15,500)+22; n.w2=n.w+(n.w?40:0)+n.lw}
+  else n.w2=n.w;
+  if(n.c&&n.c.length){const cx=x+n.w+GAP*1.4;n.c.forEach(c=>lay(c,cx,d+1));n.y=(n.c[0].y+n.c[n.c.length-1].y)/2}
+  else {n.y=row*ROW;row++}
+}
+let maxX=0;
+function draw(n,oy){
+  const y=n.y+oy;
+  if(n.kind==='root'){el('rect',{x:n.x,y:y-n.h/2,width:n.w,height:n.h,rx:6,fill:'#9A9F84'});const t=el('text',{x:n.x+n.w/2,y:y+7,'text-anchor':'middle','font-size':20,'font-weight':500,fill:'#fff'});t.textContent=n.n}
+  else if(n.kind==='l1'){el('rect',{x:n.x,y:y-n.h/2,width:n.w,height:n.h,rx:5,fill:'#EBC7B1',stroke:'#D7A98E','stroke-width':1});const t=el('text',{x:n.x+n.w/2,y:y+5.5,'text-anchor':'middle','font-size':16,'font-weight':500,fill:'#3A2A22'});t.textContent=n.n}
+  else if(n.kind==='txt'){const t=el('text',{x:n.x,y:y+5,'font-size':FS,fill:INK});t.textContent=n.n}
+  if(n.leaf){
+    let lx=n.x+n.w;
+    if(n.w){el('line',{x1:lx+8,y1:y,x2:lx+32,y2:y,stroke:INK,'stroke-width':2});lx+=40}
+    el('rect',{x:lx,y:y-15,width:n.lw,height:30,rx:4,fill:n.key?'#D2F000':'#fff',stroke:n.key?'#B9D400':'#B9D400','stroke-width':n.key?1:1.5,'stroke-dasharray':n.key?'':'4 3'});
+    const t=el('text',{x:lx+n.lw/2,y:y+5.5,'text-anchor':'middle','font-size':15,'font-weight':500,fill:n.key?'#26300A':'#6B7A20'});t.textContent=n.leaf;
+    maxX=Math.max(maxX,lx+n.lw);
+  }
+  if(n.c&&n.c.length){
+    const sx=n.x+n.w+(n.kind==='txt'?8:0), mx=n.x+n.w+GAP*0.7, ex=n.c[0].x-8;
+    el('line',{x1:sx,y1:y,x2:mx,y2:y,stroke:INK,'stroke-width':2});
+    const y0=n.c[0].y+oy,y1=n.c[n.c.length-1].y+oy;
+    el('line',{x1:mx,y1:y0,x2:mx,y2:y1,stroke:INK,'stroke-width':2,'stroke-linecap':'square'});
+    n.c.forEach(c=>el('line',{x1:mx,y1:c.y+oy,x2:c.x-(c.kind==='txt'?6:0),y2:c.y+oy,stroke:INK,'stroke-width':2}));
+    n.c.forEach(c=>draw(c,oy));
+  }
+}
+lay(T,40,0);
+const TOP=60, BOT=150, H=(row-1)*ROW+TOP+BOT;
+draw(T,TOP);
+const QS=104, W=Math.ceil(Math.max(maxX+60,900));
+const qx=W-40-QS, qy=H-28-QS;
+el('rect',{x:qx-6,y:qy-6,width:QS+12,height:QS+12,fill:'#fff'});
+const q=el('path',{d:__QRPATH__,fill:INK});q.setAttribute('transform',`translate(${qx} ${qy}) scale(${QS/__QRN__})`);
+const tx=qx-18;
+[['嘉友體育',18,500,INK],['掃 QR code 看每種穿法的步驟圖解',14,400,'#5E6767'],['__FOOT__',14,400,INK]].forEach(([s,z,w,c],i)=>{const t=el('text',{x:tx,y:qy+24+i*30,'text-anchor':'end','font-size':z,'font-weight':w,fill:c});t.textContent=s});
+const f2=el('text',{x:40,y:H-30,'font-size':13,fill:'#8A9090'});f2.textContent='虛線框＝還沒有步驟圖解';
+S.setAttribute('width',W);S.setAttribute('height',H);S.setAttribute('viewBox',`0 0 ${W} ${H}`);
+document.title=W+'x'+H;
+</script></body></html>

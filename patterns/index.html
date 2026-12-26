@@ -24,6 +24,8 @@ header p{color:var(--soft);font-size:14px}
 /* tree */
 .tree-card{padding:18px;overflow-x:auto}
 .card h2{font-size:16px;font-weight:800;color:var(--main)}
+.th-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dl{font-size:13px;font-weight:700;color:var(--main);text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
 .hint{font-size:13px;color:var(--muted);margin:4px 0 12px}
 .tree,.tree ul{list-style:none}
 .tree ul{margin-left:7px;padding-left:14px;border-left:2px solid var(--line)}
@@ -158,7 +160,7 @@ footer i{font-style:normal;color:var(--accent)}
 <header><a class="brand" href="../" style="text-decoration:none">嘉友體育</a><h1>羽球拍穿線步驟圖解</h1><p>選一種穿法，一條線一條線跟著穿</p></header>
 <div class="wrap">
   <section class="card tree-card">
-    <h2>穿線檢索</h2>
+    <div class="th-row"><h2>穿線檢索</h2><a class="dl" href="stringing-index.png" download="嘉友體育-穿線檢索.png">下載檢索表圖檔</a></div>
     <div class="hint">這份檢索是我（張宏旗）在 2026.12.27 歸納整理的，轉傳請註明出處「嘉友體育」。<br>實線外框＝有步驟圖解；虛線＝還沒做；黃色標籤＝我平常最常用的穿法</div>
     <ul class="tree" id="tree"></ul>
     <div class="extra" id="extra"><span><b>手法</b>：不算獨立穿法，各種穿法都能搭配</span></div>
