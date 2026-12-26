@@ -47,6 +47,8 @@ header p{color:var(--soft);font-size:14px}
 .p-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .copy{border:1.5px solid var(--line);background:#fff;color:var(--main);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;min-height:32px;cursor:pointer}
 .copy.ok{background:var(--main);color:#fff;border-color:var(--main)}
+.msrc{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+.msrc b{color:var(--ink);font-weight:700}
 .mdesc{font-size:14px;line-height:1.6;color:var(--ink);margin-top:6px;max-width:60em}
 .stringme{display:block;padding:10px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink);text-decoration:none;background:#FFF8DC}
 .stringme b{color:var(--main)}
@@ -132,6 +134,7 @@ footer i{font-style:normal;color:var(--accent)}
   .p-head .crumb{flex-basis:100%;order:3;margin-top:0}
   .p-head .tabs{margin-top:0}
   .p-head .mdesc{flex-basis:100%;order:4;margin-top:0}
+  .p-head .msrc{flex-basis:100%;order:5;margin-top:0}
   .body{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 380px}
   .stage{min-height:0;display:flex;align-items:center;justify-content:center;padding:8px}
   .stage svg{width:100%;height:100%}
@@ -161,6 +164,7 @@ footer i{font-style:normal;color:var(--accent)}
     <div class="p-head">
       <div class="p-title"><h3 id="mTitle">—</h3><span class="pill" id="mType"></span><span class="usual" id="mUsual" hidden>嘉友常用</span><button class="copy" id="copyBtn" type="button">複製這個穿法的連結</button></div>
       <p class="mdesc" id="mDesc" hidden></p>
+      <p class="msrc" id="mSrc"></p>
       <div class="crumb" id="mPath"></div>
       <div class="tabs" id="subTabs"></div>
       <div class="tabs" id="holeTabs"></div>
@@ -244,6 +248,19 @@ const fileName=(key,hole,sub)=>{
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const PAGE_URL='https://es8930309-dotcom.github.io/expertfriendsport/patterns/';
 const HOLE_TAG={'72':'72','76V1':'76a','76V2':'76b','80':'80'};
+// 每種圖解的資料來源（穿線順序從哪裡來）；圖都是嘉友體育重新畫的
+const GG='gguosong.gitlab.io/string 整理的穿線資料';
+const SRC={
+  YY:GG, ZZ:GG, LN:GG, HBP:GG, HBB:GG, SZ:GG,
+  VT:GG+'；最後的迴線（第 9 孔→第 7 孔→回穿第 8 孔→第 6 孔打結）是照我實際的穿法修正',
+  PC:'KuoKuo（Threads @picobeth_）公開的 Pico Stringing Pattern 線譜',
+  FA:'YouTube「羽球人」穿線教學影片', FK:'YouTube「羽球人」穿線教學影片', HY:'YouTube「羽球人」穿線教室 EP14（彰化阿發老師示範）', BK:'YouTube「羽球人」穿線教學影片',
+  AW:{'72':'YouTube「MST PowerNews」的「環遊世界法」影片','76V2':'現場穿線示範影片（影片只拍到拍頭第 8 條橫線附近，後面幾條和收尾的結是照孔位接著排的）'},
+  WL:'Bilibili「穿线猪」的教學影片（影片裡打結的孔被手擋住，結的位置是照就近原則標的）',
+  TT:'Bilibili「遥遥-大魔王」的教學影片（影片稱「戴資穎穿線法」）', TS:'Bilibili「羽动iPaddd」的教學影片',
+  GC:'我自己整理的（嘉友體育）', JS:'我自己整理的（嘉友體育）'
+};
+const srcFor=(k,h)=>{ const s=SRC[k]; return typeof s==='object'?(s[h]||''):(s||''); };
 const DESC={ // 每種穿法的白話說明（依小猴的穿線檢索）
   YY:'兩線四結，豎線、橫線各用一條線。橫線從底部起穿，最外側的豎線一樣用豎線那條直線穿。',
   TT:'跳格是一種手法，不是獨立的穿法，各種穿法都能搭配。這裡用 YY法 示範：底部橫線穿第 8、9 孔，空出第 10 孔，再從第 11 孔往上穿。',
@@ -478,6 +495,7 @@ function list(){
   [...$('list').children].forEach(b=>b.onclick=()=>goTo(+b.dataset.i+1,false));
 }
 function load(){
+  { const s=srcFor(st.key,st.hole); $('mSrc').innerHTML=s?'<b>穿線資料來源：</b>'+s+'。<b>圖解：</b>嘉友體育重新繪製。':''; }
   stop(); V=D.v[fileName(st.key,st.hole,st.sub)];
   $('mType').textContent=st.key==='JS'?'一條線剪開，四個結':V.lt===2?'兩線四結':'一線兩結';
   $('lgA').textContent=$('oMt').textContent=grpName('A'); $('lgB').textContent=$('oCt').textContent=grpName('B');
