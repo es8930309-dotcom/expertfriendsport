@@ -16,7 +16,7 @@ m=q.get_matrix(); n=len(m)
 path=''.join(f'M{x} {y}h1v1h-1z' for y,r in enumerate(m) for x,v in enumerate(r) if v)
 h=open(os.path.join(ROOT,'tools','chart_template.html'),encoding='utf-8').read()
 h=h.replace('__TREE__',tree).replace('__FOOT__',f'{date} 張宏旗 製').replace('__QRPATH__',json.dumps(path)).replace('__QRN__',str(n))
-lg=os.path.join(ROOT,'logo.png'); ar=Image.open(lg).size; ar=ar[0]/ar[1]
+lg=os.path.join(ROOT,'logo-mark.png'); ar=Image.open(lg).size; ar=ar[0]/ar[1]
 h=h.replace('__LOGO__','data:image/png;base64,'+base64.b64encode(open(lg,'rb').read()).decode()).replace('__LOGOAR__',f'{ar:.4f}')
 tmp='/tmp/_chart.html'; open(tmp,'w',encoding='utf-8').write(h)
 out=os.path.join(ROOT,'stringing-index.png')
