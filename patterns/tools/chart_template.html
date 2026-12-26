@@ -42,14 +42,17 @@ function draw(n,oy){
   }
 }
 lay(T,40,0);
-const TOP=60, BOT=150, H=(row-1)*ROW+TOP+BOT;
+const TOP=60, BOT=200, H=(row-1)*ROW+TOP+BOT;
 draw(T,TOP);
 const QS=104, W=Math.ceil(Math.max(maxX+60,900));
 const qx=W-40-QS, qy=H-28-QS;
 el('rect',{x:qx-6,y:qy-6,width:QS+12,height:QS+12,fill:'#fff'});
 const q=el('path',{d:__QRPATH__,fill:INK});q.setAttribute('transform',`translate(${qx} ${qy}) scale(${QS/__QRN__})`);
-const tx=qx-18;
-[['嘉友體育',18,500,INK],['掃 QR code 看每種穿法的步驟圖解',14,400,'#5E6767'],['__FOOT__',14,400,INK]].forEach(([s,z,w,c],i)=>{const t=el('text',{x:tx,y:qy+24+i*30,'text-anchor':'end','font-size':z,'font-weight':w,fill:c});t.textContent=s});
+const tx=qx-20;
+const L1=['掃 QR code 看每種穿法的步驟圖解',14,400,'#5E6767'],L2=['__FOOT__',14,400,INK];
+[L1,L2].forEach(([s,z,w,c],i)=>{const t=el('text',{x:tx,y:qy+44+i*30,'text-anchor':'end','font-size':z,'font-weight':w,fill:c});t.textContent=s});
+const tmax=Math.max(tw(L1[0],14),tw(L2[0],14)), LH=112, LW=LH*__LOGOAR__;
+el('image',{href:'__LOGO__',x:tx-tmax-26-LW,y:qy+QS/2-LH/2,width:LW,height:LH});
 const f2=el('text',{x:40,y:H-30,'font-size':13,fill:'#8A9090'});f2.textContent='虛線框＝還沒有步驟圖解';
 S.setAttribute('width',W);S.setAttribute('height',H);S.setAttribute('viewBox',`0 0 ${W} ${H}`);
 document.title=W+'x'+H;
