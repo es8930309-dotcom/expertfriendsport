@@ -126,7 +126,7 @@ const sheet = t => btn(t, '.sheet');
 // ---------- 一張一張拍 ----------
 go('2027-01-04 12:00');
 const free = ALL.map((n, i) => i).filter(i => i > 4);
-const fill = (d, members, n) => free.filter(i => !members.includes(ALL[i])).slice(0, n).forEach((i, k) => { offset += 60e3; act(i, { action: 'join', date: d }); if (k % 5 === 2) act(i, { action: 'pay', date: d, id: book.S['報名'].g.at(-1)[0], last5: '00000' }); });
+const fill = (d, members, n) => free.filter(i => !members.includes(ALL[i])).slice(0, n).forEach((i, k) => { offset += 60e3; act(i, { action: 'join', date: d }); if (k % 5 === 2) try { act(i, { action: 'pay', date: d, id: book.S['報名'].g.at(-1)[0], last5: String(20000 + i * 137) }); } catch (e) { /* 候補的人還不能回報轉帳 */ } });
 fill(D2, m2, 11); fill(D4, m4, 7); fill(D0, m0, 14);
 m2.slice(1, 15).forEach((n, k) => act(ALL.indexOf(n), { action: k % 6 === 4 ? 'leave' : 'attend', date: D2 }));
 
@@ -165,8 +165,15 @@ await tap(sheet('送出')); await page.waitForTimeout(900);
 await shot('friend-3', [page.locator('.row.between', { hasText: '這場你要付' }).last()], { y: .5 });
 // 付款
 await shot('pay-1', ['.opts'], { y: .45 });
-await tap('.opt:has-text("轉帳")'); await page.fill('#last5', '12345'); await shot('pay-2', [['.copybank', 1], ['#last5', 2], [btn('我轉好了'), 3]], { y: .5 });
-await tap(btn('我轉好了')); await page.waitForTimeout(900); await shot('pay-3', [page.locator('.hint', { hasText: '已回報轉帳' })], { y: .5 });
+await tap('.opt:has-text("轉帳")'); await page.fill('#last5', '12345'); await shot('pay-2', [['#last5', 1], [btn('下一步'), 2]], { y: .5 });
+await tap(btn('下一步')); await page.waitForTimeout(900); await shot('pay-3', [['.copybank', 1], [btn('我轉好了'), 2]], { y: .5 });
+await shot('pay-6', [btn('換帳號')], { y: .4 });
+await tap(btn('選人')); await page.locator('.sheet label.check').first().locator('input').check(); await shot('pay-7', [[page.locator('.sheet label.check').first(), 1], [sheet('算合計'), 2]]); await tap(sheet('先不要'));
+await open(0); await shot('pay-5', [page.locator('.card', { hasText: '轉好了嗎' }).locator('button').first()], { top: 0 });
+await open(0, '#d20270105'); await tap(btn('我轉好了')); await page.waitForTimeout(900); await shot('pay-4', [page.locator('.status.ok', { hasText: '已回報轉帳' })], { y: .5 });
+// 轉帳後取消：錢留到下一場或退款（拍完不真的取消）
+await tap(btn('取消報名', '#actionbar')); await page.locator('.sheet label.check').first().locator('input').check(); await shot('cancel-4', [page.locator('.sheet .opt').first(), page.locator('.sheet .opt').nth(1)]);
+await tap(sheet('再想想'));
 // 候補
 await open(0);
 await shot('wait-1', [page.locator('.scard').nth(2).locator('.quick button')], { y: .6 });
@@ -215,6 +222,21 @@ await open(0); await page.waitForSelector('.ev-box', { timeout: 8000 }); await s
 await open(null, '?page=thanks'); await page.fill('input[type=text]', '小明'); await shot('thanks-1', ['input[type=text]', '#thRes'], { top: 0 });
 book.S['店內活動'].g.pop(); gas.clearCache();
 await open(901); await page.fill('#ub5', '12345'); await shot('unban-1', ['#ub5', btn('送出')], { top: 0 });
+// 候補先付款、加開一面（週二改成 4 面、31 人）
+go('2027-01-16 10:00');
+Object.assign(book.S['報名設定'].g[1], { 4: 31, 10: 4 });
+{
+  const D = '2027/01/19', g = free.filter(i => !m2.includes(ALL[i])), join = i => { offset += 1000; act(i, { action: 'join', date: D }); };
+  const pay = (i, k) => { offset += 1000; act(i, { action: 'pay', date: D, id: gas.run('getBoard', tok(i)).sessions.find(s => s.date === D).wait.find(e => e.name === ALL[i]).id, last5: String(20000 + k) }); };
+  g.slice(0, 8).forEach(join); join(0); g.slice(8, 13).forEach(join); g.slice(8, 11).forEach(pay);
+  await open(0, '#d20270119'); await shot('hold-1', [[page.locator('#holdbox .row.between').first(), 1], [btn('我要先付款'), 2]], { y: .35 });
+  await tap(btn('我要先付款')); await page.waitForTimeout(900); await shot('hold-2', [['.copybank', 1], [btn('我轉好了'), 2]], { y: .5 });
+  await tap(btn('我轉好了')); await page.waitForTimeout(900); await shot('hold-3', [page.locator('#holdbox .status.ok')], { y: .3 });
+  g.slice(11, 13).forEach((i, k) => pay(i, k + 50));
+  gas.run('adminMoneyAct', '9999', { kind: 'yes', ids: gas.run('adminMoney', '9999').confirm.filter(c => c.date === D).flatMap(c => [...c.ids]) });
+  gas.run('adminExtra', '9999', D, 0, 1);
+  await open(0, '#d20270119'); await shot('hold-4', [btn('換朋友來')], { y: .55 });
+}
 await browser.close();
 execFileSync('python3', ['-I', '-c', `
 import sys,glob,os
