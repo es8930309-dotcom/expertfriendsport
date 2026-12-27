@@ -162,6 +162,20 @@ footer i{font-style:normal;color:var(--accent)}
   .notes[open]{max-height:34%;overflow:auto;flex:none}
 }
 @media (prefers-reduced-motion:reduce){.list{scroll-behavior:auto}}
+/* 每換一步：說明卡片滑進來、步數跳一下、清單的亮條滑到下一行 */
+@media (prefers-reduced-motion:no-preference){
+  .now .desc.swap{animation:descIn .38s cubic-bezier(.2,.8,.2,1) both}
+  .now .cnt b.swap{display:inline-block;animation:numPop .38s cubic-bezier(.2,.8,.2,1) both}
+  .list button{transition:background-color .25s ease,color .25s ease}
+  .list button.cur{animation:rowIn .35s cubic-bezier(.2,.8,.2,1) both}
+  #svg .badgeIn{animation:fadeIn .3s ease both}
+}
+@keyframes descIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes numPop{0%{transform:scale(.6);opacity:.3}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes rowIn{from{box-shadow:inset 0 0 0 0 var(--accent)}to{box-shadow:inset 6px 0 0 0 var(--main)}}
+@keyframes fadeIn{from{opacity:0}}
+.list button.cur{box-shadow:inset 6px 0 0 0 var(--main)}
+
 /* 首頁＝整個畫面的穿線檢索；點了穿法才換成圖解頁 */
 .back{display:none;border:none;background:none;color:var(--main);font-weight:800;font-size:14px;min-height:36px;padding:0;margin-bottom:6px;cursor:pointer}
 body.detail .back{display:inline-flex;align-items:center;gap:4px}
@@ -539,6 +553,9 @@ function render(){
   else { [st.inM.g,st.outM.g,st.ringA,st.ringB].forEach(x=>x.setAttribute('visibility','hidden')); }
   // text
   const shown = t<=0?0:Math.min(N,Math.ceil(t-1e-9));
+  const key=t<=0?-1:t>=N?N:cur;
+  if(key!==st.lastKey){ st.lastKey=key; for(const id of ['desc','stepNo']){ const e=$(id); e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); }
+    [st.inM&&st.inM.g,st.outM&&st.outM.g].forEach(g=>{ if(!g) return; g.classList.remove('badgeIn'); void g.getBoundingClientRect(); g.classList.add('badgeIn'); }); }
   $('stepNo').textContent=shown; $('tM').textContent=m; $('tC').textContent=c;
   if(t<=0) $('desc').innerHTML='按「下一步」開始。<span class="io">線會從'+(V.pieces[0].startHole!=null?'側邊':'拍頭正中間')+'起穿，每按一下就穿好一條。</span>';
   else if(t>=N) $('desc').innerHTML='全部穿好了！<span class="io">深藍圓點「結」是打結的孔，「起」是起頭打結的孔。</span>';
