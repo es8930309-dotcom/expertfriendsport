@@ -8,6 +8,8 @@ const C={main:'#1F4E9E',accent:'#F5B700',ink:'#0F2747',bg:'#EAF1FB',sub:'#40557A
 const TABS=[['pickup','臨打團'],['shop','球拍穿線'],['class','羽技非凡']];
 const SITE='https://es8930309-dotcom.github.io/expertfriendsport/',LIFF='https://liff.line.me/2012739737-pAAqKAQy';
 const FOOTER=[['FB 粉專','FB_URL','https://www.facebook.com/expertfriend.studio/'],['Instagram','IG_URL','https://www.instagram.com/expertfriendsport/'],['官方網站','SITE_URL',SITE]];
+// 「我的穿線紀錄」：穿線系統測好後用 READY=1 重新出圖，會換掉「準備中」並接上機器人（送出的字是「穿線紀錄」，機器人認得）
+const READY=process.env.READY==='1',RECORD='https://line.me/R/oaMessage/@068dbulf/?'+encodeURIComponent('穿線紀錄');
 // 按鈕：[列, 位置(full/left/right 在右欄，bl/br 在左欄), 標題, 說明, 代號, 預設連結, 是否主按鈕]
 const BTN={
  pickup:[[0,'full','我要報名','新手友善，一個人來也 OK','PICKUP_SIGNUP_URL',LIFF,1],
@@ -18,19 +20,19 @@ const BTN={
   [1,'left','磅數建議','男生、女生','TENSION_URL',SITE+'stringing.html#tension'],
   [1,'right','線種選擇','有哪些線','STRINGS_URL',SITE+'stringing.html#strings'],
   [2,'full','球線配色模擬','穿線前，先看顏色搭不搭','STRING_COLOR_URL',SITE+'string-color/'],
-  [2,'bl','地圖導航','帶路到店','SHOP_MAP_URL','https://share.google/rhfQOkPwWE4VSvul5'],
-  [2,'br','穿線紀錄','準備中','STRING_RECORD_URL','']],
+  [2,'bl','地圖','導航','SHOP_MAP_URL','https://share.google/rhfQOkPwWE4VSvul5'],
+  [2,'br','我的穿線紀錄',READY?'每次的磅數、線種':'準備中','STRING_RECORD_URL',READY?RECORD:'']],
  class:[[0,'full','上課須知','怎麼預約、常見問題','FAQ_URL',SITE+'lessons/',1],
   [1,'left','成人班','加入群組','ADULT_GROUP_URL',''],[1,'right','兒童班','加入群組','KIDS_GROUP_URL',''],
   [2,'full','堂數查詢','剩幾堂、有幾點','CLASS_QUERY_URL','https://reurl.cc/QNyK8q']]};
 // 表格裡如果還是這些舊網址，更新時自動換成新的
-const OLD={PICKUP_POINTS_URL:['https://young-firefly-a83f.es8930309.workers.dev/?liff.referrer=https%3A%2F%2Fwww.google.com%2F#me']};
+const OLD={STRING_RECORD_URL:READY?['https://drive.google.com/file/d/1qGdU-QTEDkxYr5W7PUHSol3jBjjDqfFP/view?usp=sharing']:[],PICKUP_POINTS_URL:['https://young-firefly-a83f.es8930309.workers.dev/?liff.referrer=https%3A%2F%2Fwww.google.com%2F#me']};
 const ses=(d,c,n,p,t,l,v)=>`<div class="ses"><b class="day" style="background:${c}">${d}</b><div class="sx"><div class="l1"><b style="color:${c}">${n}</b><b>${p}<small> 元</small></b></div><div>${t}　${l}</div><div class="g">${v}</div></div></div>`;
 const BOARD={
  pickup:`<h1>場次一覽</h1>${ses('週二','#456FB7','國民場',180,'20:00–22:00','初階・中階','國民運動中心')}${ses('週四','#AE5390','湖美場',180,'20:00–22:00','中階','湖美羽球館')}${ses('週日','#27715A','林森場',160,'19:00–21:00','初階','嘉大林森樂育堂')}`,
  shop:`<h1>店面資訊</h1><div class="kv"><i>地址</i><div>嘉義市青年街27號</div></div><div class="kv"><i>營業</i><div>週一到週五　12:30–19:30<br>週日　12:30–18:30<br>週六公休</div></div><div class="kv"><i>電話</i><div>05-236-9008</div></div>`,
  class:`<h1>上課時間</h1><div class="tm"><b>週六</b><s></s><u>13:00–15:00</u><b>週日</b><u>10:00–12:00</u><u>13:00–15:00</u></div><p>時段自由選，在嘉大林森樂育堂</p><h1 class="r">課程方案</h1><div class="pl"><div><span>月繳 4 堂</span><b>2,400<small> 元</small></b></div><div><span>臨繳 1 堂</span><b>700<small> 元</small></b></div></div><p>月繳送 1 點，集滿 5 點<br>換 1,200 元嘉友體育購物金</p>`};
-const box=(r,p)=>{const y=RY[r],height=RH[r];return p==='bl'||p==='br'?{x:p==='bl'?X:X+HALF+G,y,width:HALF,height}:p==='full'?{x:RX,y,width:COL,height}:{x:p==='left'?RX:RX+HALF+G,y,width:HALF,height}};
+const box=(r,p)=>{const y=RY[r],height=RH[r];return p==='bl'||p==='br'?{x:p==='bl'?X:X+360+G,y,width:p==='bl'?360:780,height}:p==='full'?{x:RX,y,width:COL,height}:{x:p==='left'?RX:RX+HALF+G,y,width:HALF,height}};
 const third=i=>({x:i*833,width:i===2?834:833});
 const fdir=path.dirname(require.resolve('@fontsource-variable/noto-sans-tc/package.json'));
 const css=fs.readFileSync(fdir+'/index.css','utf8').replace(/url\(\.\//g,`url(file://${fdir}/`);

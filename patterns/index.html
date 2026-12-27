@@ -6,6 +6,12 @@
 <meta name="description" content="嘉友體育整理的羽球拍穿線步驟圖解：YONEX法、張人基本法、SZ法等穿法，一條線一條線跟著穿。">
 <meta name="theme-color" content="#1F4E9E">
 <title>嘉友體育｜穿線步驟圖解</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="嘉友體育｜穿線步驟圖解">
+<meta property="og:description" content="嘉友體育整理的羽球拍穿線步驟圖解：YONEX法、張人基本法、SZ法等穿法，一條線一條線跟著穿。">
+<meta property="og:url" content="https://es8930309-dotcom.github.io/expertfriendsport/patterns/">
+<meta property="og:image" content="https://es8930309-dotcom.github.io/expertfriendsport/patterns/stringing-index.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* VOICE 親切的穿線師傅一步一步帶 / IDEA 穿線檯上的工作卡 / PICTURE 嘉友自繪拍面＋逐步線路
    COLOUR 球場藍主色、黃色重點、灰色拍框 / TYPE LINE Seed TW / LAYOUT 左分類樹、右拍面與步驟卡 */
@@ -156,14 +162,55 @@ footer i{font-style:normal;color:var(--accent)}
   .notes[open]{max-height:34%;overflow:auto;flex:none}
 }
 @media (prefers-reduced-motion:reduce){.list{scroll-behavior:auto}}
+/* 每換一步：說明卡片滑進來、步數跳一下、清單的亮條滑到下一行 */
+@media (prefers-reduced-motion:no-preference){
+  .now .desc.swap{animation:descIn .38s cubic-bezier(.2,.8,.2,1) both}
+  .now .cnt b.swap{display:inline-block;animation:numPop .38s cubic-bezier(.2,.8,.2,1) both}
+  .list button{transition:background-color .25s ease,color .25s ease}
+  .list button.cur{animation:rowIn .35s cubic-bezier(.2,.8,.2,1) both}
+  #svg .badgeIn{animation:fadeIn .3s ease both}
+}
+@keyframes descIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes numPop{0%{transform:scale(.6);opacity:.3}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes rowIn{from{box-shadow:inset 0 0 0 0 var(--accent)}to{box-shadow:inset 6px 0 0 0 var(--main)}}
+@keyframes fadeIn{from{opacity:0}}
+.list button.cur{box-shadow:inset 6px 0 0 0 var(--main)}
+
+/* 首頁＝整個畫面的穿線檢索；點了穿法才換成圖解頁 */
+.back{display:none;border:none;background:none;color:var(--main);font-weight:800;font-size:14px;min-height:36px;padding:0;margin-bottom:6px;cursor:pointer}
+body.detail .back{display:inline-flex;align-items:center;gap:4px}
+#treeWide{display:none;margin-top:6px}
+#treeWide svg{display:block;width:100%;height:auto;max-width:1500px;margin:0 auto}
+#treeWide .wl{cursor:pointer}
+#treeWide .wl:hover rect,#treeWide .wl:focus-visible rect{fill:var(--accent);stroke:var(--accent)}
+#treeWide .wl:focus{outline:none}
+body.home .player{display:none}
+body.home .wrap{grid-template-columns:1fr;max-width:1560px}
+@media (min-width:1101px){
+  body.home #treeWide{display:block}
+  body.home #tree{display:none}
+  body.home .tree-card{padding:22px 28px}
+  body.home .card h2{font-size:20px}
+  body.home .hint{font-size:14px}
+}
+@media (max-width:1100px){ body.detail .tree-card{display:none} }
+.tree-card{view-transition-name:tree}.player{view-transition-name:player}
+::view-transition-group(tree),::view-transition-group(player){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-new(player){animation:vtIn .5s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-old(player){animation:vtOut .3s ease both}
+@keyframes vtIn{from{opacity:0;transform:translateX(60px)}}
+@keyframes vtOut{to{opacity:0;transform:translateX(60px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
 </style>
 </head>
-<body>
+<body class="home">
 <header><a class="brand" href="../" style="text-decoration:none"><img src="logo-mark.png" alt="">嘉友體育</a><h1>羽球拍穿線步驟圖解</h1><p>選一種穿法，一條線一條線跟著穿</p></header>
 <div class="wrap">
   <section class="card tree-card">
     <div class="th-row"><h2>穿線檢索</h2><a class="dl" href="stringing-index.png" download="嘉友體育-穿線檢索.png">下載檢索表圖檔</a></div>
     <div class="hint">這份檢索是我（張宏旗）在 2026.12.27 歸納整理的，轉傳請註明出處「嘉友體育」。<br>實線外框＝有步驟圖解；虛線＝還沒做；黃色標籤＝我平常最常用的穿法</div>
+    <div id="treeWide"></div>
     <ul class="tree" id="tree"></ul>
     <div class="extra" id="extra"><span><b>手法</b>：不算獨立穿法，各種穿法都能搭配</span></div>
     <div class="use">
@@ -177,7 +224,8 @@ footer i{font-style:normal;color:var(--accent)}
 
   <section class="card player">
     <div class="p-head">
-      <div class="p-title"><h3 id="mTitle">—</h3><span class="pill" id="mType"></span><span class="usual" id="mUsual" hidden>嘉友常用</span><button class="copy" id="copyBtn" type="button">複製這個穿法的連結</button></div>
+      <button class="back" id="backBtn" type="button">← 回到穿線檢索</button>
+      <div class="p-title"><h3 id="mTitle">—</h3><span class="pill" id="mType"></span><span class="usual" id="mUsual" hidden>嘉友常用</span><button class="copy" id="copyBtn" type="button">複製這個穿法的連結</button><button class="copy" id="expBtn" type="button">下載這份圖解</button></div>
       <p class="mdesc" id="mDesc" hidden></p>
       <p class="msrc" id="mSrc"></p>
       <div class="crumb" id="mPath"></div>
@@ -252,30 +300,31 @@ const TREE={n:'穿線法',t:'root',c:[
       {n:'短邊12洞出，往下進（低於12洞）',c:[{n:'進10洞',leaf:'SZ法',key:'SZ'}]}]},
      {n:'長邊繞到另一邊補豎線',c:[{n:'豎線20或24條',leaf:'環遊法',key:'AW'}]}]}]}]}]}]};
 const EXTRA=[{leaf:'跳格（YONEX法 示範）',key:'TT'},{leaf:'跳格（SZ法 示範）',key:'TS'}];
-const HOLES=[['72','72 孔'],['76V1','76 孔 A'],['76V2','76 孔 B'],['80','80 孔']];
+const HOLES=[['72','72 孔'],['76','76 孔'],['80','80 孔']];
 const SUBS=[['V1','版本 1'],['V2','版本 2']];
 const fileName=(key,hole,sub)=>{
   const pre=key==='HBP'?'HBP法-V1-':key==='HP'?'HBP法-V2-':`${key}法-`;
   if(key==='ZZ'&&hole==='80') return 'ZZ中圳法-80孔拍';
   if(hole==='72') return pre+'72孔拍'; if(hole==='80') return pre+'80孔拍';
-  return pre+'76孔拍-'+hole.slice(2);
+  const a=pre+'76孔拍-V1'; return (D&&!D.v[a])?pre+'76孔拍-V2':a; // 76 孔以 A 型為主，沒有 A 才用 B
 };
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const PAGE_URL='https://es8930309-dotcom.github.io/expertfriendsport/patterns/';
-const HOLE_TAG={'72':'72','76V1':'76a','76V2':'76b','80':'80'};
+const HOLE_TAG={'72':'72','76':'76','80':'80'};
 // 每種圖解的資料來源（穿線順序從哪裡來）；圖都是嘉友體育重新畫的
+const OWN='嘉友體育繪製'; // 自己畫的孔型，來源只寫這句
 const GG='gguosong.gitlab.io/string 整理的穿線資料';
 const SRC={
   YY:GG+'；另外參考 YouTube「MST PowerNews」的影片〈兩線四結穿法 - YONEX 2 string4 knots Pattern〉',
-  ZZ:GG, LN:GG, HBP:GG, HP:GG, BN:'BONNY 的商品目錄', HBB:GG, SZ:GG,
+  ZZ:GG, LN:GG, HBP:GG, HP:GG, BN:{'72':'BONNY 的商品目錄','76':OWN,'80':OWN}, HBB:GG, SZ:GG,
   VT:GG+'；最後的迴線（第 9 孔→第 7 孔→回穿第 8 孔→第 6 孔打結）是照我實際的穿法修正',
   PC:'KuoKuo（Threads @picobeth_）公開的 Pico Stringing Pattern 線譜',
-  HG:'YouTube「葉俊仁」的影片〈阿仁穿線~張人專業改 76孔 BG65TI 30磅〉；影片看不清楚的孔位由嘉友體育整理補上',
-  FA:'YouTube「羽球人」穿線教學影片', FK:'YouTube「羽球人」穿線教學影片', HY:'YouTube「羽球人」穿線教室 EP14（彰化阿發老師示範）', BK:'YouTube「羽球人」穿線教學影片',
-  AW:{'72':'YouTube「MST PowerNews」的「環遊世界法」影片','76V2':'現場穿線示範影片（影片只拍到拍頭第 8 條橫線附近，後面幾條和收尾的結是照孔位接著排的）'},
-  WL:'Bilibili「穿线猪」的教學影片（影片裡打結的孔被手擋住，結的位置是照就近原則標的）',
+  HG:{'76':'YouTube「葉俊仁」的影片〈阿仁穿線~張人專業改 76孔 BG65TI 30磅〉；影片看不清楚的孔位由嘉友體育整理補上','80':OWN},
+  FA:'YouTube「羽球人」穿線教學影片', FK:{'76':'YouTube「羽球人」穿線教學影片','80':OWN}, HY:{'76':'YouTube「羽球人」穿線教室 EP14（彰化阿發老師示範）','72':OWN,'80':OWN}, BK:{'76':'YouTube「羽球人」穿線教學影片','72':OWN,'80':OWN},
+  AW:{'72':'YouTube「MST PowerNews」的「環遊世界法」影片','76':'現場穿線示範影片（影片只拍到拍頭第 8 條橫線附近，後面幾條和收尾的結是照孔位接著排的）'},
+  WL:{'72':'Bilibili「穿线猪」的教學影片（影片裡打結的孔被手擋住，結的位置是照就近原則標的）','76':OWN,'80':OWN},
   TT:'Bilibili「遥遥-大魔王」的教學影片（影片稱「戴資穎穿線法」）', TS:'Bilibili「羽动iPaddd」的教學影片',
-  HM:'YouTube「中華民國球拍穿線協會」的影片〈TRSSA 羽拍穿線教學：Gosen 基本改良法（現場穿線標準）〉；另外參考 YouTube「MST PowerNews」的影片〈張人法 - GOSEN Haribito Pattern〉；影片看不清楚的孔位和順序由嘉友體育整理補上', GC:'我自己整理的（嘉友體育）', JS:'我自己整理的（嘉友體育）'
+  HM:{'72':'YouTube「中華民國球拍穿線協會」的影片〈TRSSA 羽拍穿線教學：Gosen 基本改良法（現場穿線標準）〉；另外參考 YouTube「MST PowerNews」的影片〈張人法 - GOSEN Haribito Pattern〉；影片看不清楚的孔位和順序由嘉友體育整理補上','76':OWN,'80':OWN}, GC:'我自己整理的（嘉友體育）', JS:'我自己整理的（嘉友體育）'
 };
 const srcFor=(k,h)=>{ const s=SRC[k]; return typeof s==='object'?(s[h]||''):(s||''); };
 const DESC={ // 每種穿法的白話說明（依小猴的穿線檢索）
@@ -304,13 +353,13 @@ const DESC={ // 每種穿法的白話說明（依小猴的穿線檢索）
 };
 function hashName(){ return st.key.toLowerCase()+'-'+HOLE_TAG[st.hole]; }
 function fromHash(){
-  const m=/^#([a-z]+)-(72|76a|76b|80)(?:-(v1|v2))?$/.exec(location.hash); if(!m) return false;
+  const m=/^#([a-z]+)-(72|76a|76b|76|80)(?:-(v1|v2))?$/.exec(location.hash); if(!m) return false;
   let key=m[1].toUpperCase(); if(key==='HBP'&&m[3]==='v2') key='HP'; if(!METHOD[key]) return false;
-  st.hole=Object.keys(HOLE_TAG).find(k=>HOLE_TAG[k]===m[2]); if(m[3]) st.sub=m[3].toUpperCase();
+  st.hole=m[2].startsWith('76')?'76':m[2]; if(m[3]) st.sub=m[3].toUpperCase();
   select(key); return true;
 }
 const METHOD={}; let D=null, V=null;
-const st={key:null,hole:'76V1',sub:'V2',t:0,playing:false,speed:1,last:0};
+const st={key:null,hole:'72',sub:'V2',t:0,playing:false,speed:1,last:0};
 
 /* ---- tree ---- */
 function leafEl(o,crumbs){
@@ -318,7 +367,7 @@ function leafEl(o,crumbs){
   b.className='leaf '+(o.key?'has':'none');
   b.innerHTML=o.leaf+(o.ok?' <span class="usual">嘉友常用</span>':'')+(o.key?'':' <small>還沒做</small>');
   if(o.key){ METHOD[o.key]={name:o.leaf,path:crumbs.join(' › '),ok:!!o.ok}; b.dataset.key=o.key;
-    b.onclick=()=>{ select(o.key); if(innerWidth<860) document.querySelector('.player').scrollIntoView({behavior:'smooth'}); }; }
+    b.onclick=()=>openMethod(o.key); }
   return b;
 }
 function build(o,ul,crumbs){
@@ -332,6 +381,55 @@ function build(o,ul,crumbs){
 }
 build(TREE,$('tree'),[]);
 EXTRA.forEach(o=>$('extra').appendChild(leafEl(o,['手法（各種穿法都能搭配）'])));
+
+/* ---- 首頁（整個畫面的檢索表）／圖解頁 切換 ---- */
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setMode(m,anim=true){
+  const go=()=>{ document.body.classList.toggle('home',m==='home'); document.body.classList.toggle('detail',m==='detail'); window.scrollTo(0,0); };
+  if(anim&&document.startViewTransition&&!reduceMotion) document.startViewTransition(go); else go();
+}
+let fromHome=false;
+function openMethod(key){
+  if(document.body.classList.contains('home')){ history.pushState({home:1},'',location.pathname+location.search); fromHome=true; }
+  const run=()=>{ document.body.classList.remove('home'); document.body.classList.add('detail'); select(key); window.scrollTo(0,0);
+    const on=document.querySelector('#tree .leaf.on'); if(on&&innerWidth>1100) on.scrollIntoView({block:'center'}); };
+  if(document.body.classList.contains('home')&&document.startViewTransition&&!reduceMotion) document.startViewTransition(run); else run();
+}
+$('backBtn').onclick=()=>{ if(fromHome){ fromHome=false; history.back(); } else { history.replaceState(null,'',location.pathname+location.search); stop(); setMode('home'); } };
+addEventListener('popstate',()=>{ if(!location.hash){ stop(); setMode('home'); } else if(fromHash()) setMode('detail',false); });
+/* 寬螢幕首頁：檢索表畫成橫向分支圖，跟紙本檢索表一樣 */
+function wideTree(){
+  const box=$('treeWide'), cv=document.createElement('canvas').getContext('2d'), FONT=getComputedStyle(document.body).fontFamily;
+  const tw=(t,px,w=400)=>{ cv.font=`${w} ${px}px ${FONT}`; return cv.measureText(t).width; };
+  const ROW=42, GAP=30, INK='#0F1F3D', MAINC='#1F4E9E'; let row=0, maxX=0; const parts=[];
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function lay(n,x,d){
+    n.x=x; n.d=d;
+    n.w= d===0? tw(n.n,18,800)+36 : d===1? tw(n.n,16,800)+26 : n.n? tw(n.n,15) : 0;
+    if(n.leaf){ n.lw=tw(n.leaf,15,700)+(n.ok?tw('常用',11,800)+18:0)+28; }
+    if(n.c&&n.c.length){ const cx=x+n.w+GAP*1.4; n.c.forEach(c=>lay(c,cx,d+1)); n.y=(n.c[0].y+n.c[n.c.length-1].y)/2; }
+    else { n.y=row*ROW; row++; }
+  }
+  function draw(n){
+    const y=n.y;
+    if(n.d===0) parts.push(`<rect x="${n.x}" y="${y-20}" width="${n.w}" height="40" rx="8" fill="${INK}"/><text x="${n.x+n.w/2}" y="${y+6}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">${esc(n.n)}</text>`);
+    else if(n.d===1) parts.push(`<rect x="${n.x}" y="${y-17}" width="${n.w}" height="34" rx="8" fill="${MAINC}"/><text x="${n.x+n.w/2}" y="${y+5.5}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${esc(n.n)}</text>`);
+    else if(n.n) parts.push(`<text x="${n.x}" y="${y+5}" font-size="15" fill="${INK}">${esc(n.n)}</text>`);
+    if(n.leaf){ let lx=n.x+n.w; if(n.w){ parts.push(`<line x1="${lx+8}" y1="${y}" x2="${lx+26}" y2="${y}" stroke="#C8D5EA" stroke-width="2"/>`); lx+=32; }
+      const k=n.key; parts.push(`<g class="${k?'wl':''}" ${k?`data-wk="${k}" tabindex="0" role="button" aria-label="${esc(n.leaf)}"`:''}><rect x="${lx}" y="${y-16}" width="${n.lw}" height="32" rx="16" fill="${k?'#EEF3FB':'#fff'}" stroke="${k?MAINC:'#B8C4C6'}" stroke-width="2" ${k?'':'stroke-dasharray="5 4"'}/>`+
+        `<text x="${lx+14}" y="${y+5.5}" font-size="15" font-weight="700" fill="${k?INK:'#8A9B9D'}">${esc(n.leaf)}</text>`+
+        (n.ok?`<rect x="${lx+n.lw-tw('常用',11,800)-24}" y="${y-9}" width="${tw('常用',11,800)+10}" height="18" rx="4" fill="#F5B700"/><text x="${lx+n.lw-tw('常用',11,800)-19}" y="${y+4}" font-size="11" font-weight="800" fill="${INK}">常用</text>`:'')+`</g>`);
+      maxX=Math.max(maxX,lx+n.lw); }
+    if(n.c&&n.c.length){ const sx=n.x+n.w+(n.d>1?8:0), mx=n.x+n.w+GAP*.7, y0=n.c[0].y, y1=n.c[n.c.length-1].y;
+      parts.push(`<path d="M${sx} ${y}H${mx}M${mx} ${y0}V${y1}" stroke="#C8D5EA" stroke-width="2" fill="none"/>`);
+      n.c.forEach(c=>{ parts.push(`<line x1="${mx}" y1="${c.y}" x2="${c.x-(c.d>1&&c.n?6:0)}" y2="${c.y}" stroke="#C8D5EA" stroke-width="2"/>`); draw(c); }); }
+  }
+  const T=JSON.parse(JSON.stringify(TREE)); lay(T,4,0); draw(T);
+  const W=Math.ceil(maxX+8), H=(row-1)*ROW+48;
+  box.innerHTML=`<svg viewBox="0 -24 ${W} ${H}" role="img" aria-label="穿線檢索分支圖" font-family="${esc(FONT).replace(/"/g,"'")}">${parts.join('')}</svg>`;
+  box.querySelectorAll('.wl').forEach(g=>{ g.onclick=()=>openMethod(g.dataset.wk); g.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openMethod(g.dataset.wk); } }; });
+}
+wideTree();
 
 /* ---- drawing ---- */
 const svg=$('svg');
@@ -455,6 +553,9 @@ function render(){
   else { [st.inM.g,st.outM.g,st.ringA,st.ringB].forEach(x=>x.setAttribute('visibility','hidden')); }
   // text
   const shown = t<=0?0:Math.min(N,Math.ceil(t-1e-9));
+  const key=t<=0?-1:t>=N?N:cur;
+  if(key!==st.lastKey){ st.lastKey=key; for(const id of ['desc','stepNo']){ const e=$(id); e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); }
+    [st.inM&&st.inM.g,st.outM&&st.outM.g].forEach(g=>{ if(!g) return; g.classList.remove('badgeIn'); void g.getBoundingClientRect(); g.classList.add('badgeIn'); }); }
   $('stepNo').textContent=shown; $('tM').textContent=m; $('tC').textContent=c;
   if(t<=0) $('desc').innerHTML='按「下一步」開始。<span class="io">線會從'+(V.pieces[0].startHole!=null?'側邊':'拍頭正中間')+'起穿，每按一下就穿好一條。</span>';
   else if(t>=N) $('desc').innerHTML='全部穿好了！<span class="io">深藍圓點「結」是打結的孔，「起」是起頭打結的孔。</span>';
@@ -516,14 +617,14 @@ function list(){
   [...$('list').children].forEach(b=>b.onclick=()=>goTo(+b.dataset.i+1,false));
 }
 function load(){
-  { const s=srcFor(st.key,st.hole); $('mSrc').innerHTML=s?'<b>穿線資料來源：</b>'+s+'。<b>圖解：</b>嘉友體育重新繪製。':''; }
+  { const s=srcFor(st.key,st.hole); $('mSrc').innerHTML=s===OWN?'<b>穿線資料與圖解：</b>嘉友體育繪製。':s?'<b>穿線資料來源：</b>'+s+'。<b>圖解：</b>嘉友體育重新繪製。':''; }
   stop(); V=D.v[fileName(st.key,st.hole,st.sub)];
   $('mType').textContent=st.key==='JS'?'一條線剪開，四個結':V.lt===2?'兩線四結':'一線兩結';
   $('lgA').textContent=$('oMt').textContent=grpName('A'); $('lgB').textContent=$('oCt').textContent=grpName('B');
   $('stepAll').textContent=V.steps.length; $('nM').textContent=V.nC; $('nR').textContent=V.nR;
   $('notes').innerHTML=V.notes.map(n=>`<li>${n}</li>`).join('');
   draw(); list(); st.t=0; opts(); if(!$('oHop').checked) setHop(); render();
-  try{ history.replaceState(null,'','#'+hashName()); }catch(e){}
+  if(document.body.classList.contains('detail')) try{ history.replaceState(null,'','#'+hashName()); }catch(e){}
 }
 function tabs(){
   $('holeTabs').innerHTML=''; $('subTabs').innerHTML='';
@@ -538,11 +639,93 @@ function select(key){
   tabs(); load();
 }
 if(innerWidth<1101) $('notesBox').open=true;
+/* ---- 一鍵下載圖解圖檔：拍面（穿好的樣子）＋穿線步驟＋重點＋嘉友體育署名與 QR code ---- */
+function loadScript(src){ return new Promise((ok,no)=>{ if(window.qrcode) return ok(); const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
+function loadImg(src){ return new Promise((ok,no)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=no; im.src=src; }); }
+function wrap(ctx,text,w){ const out=[]; let line=''; for(const ch of text){ if(ctx.measureText(line+ch).width>w&&line){ out.push(line); line=ch; } else line+=ch; } if(line) out.push(line); return out; }
+async function exportImg(){
+  const btn=$('expBtn'); btn.textContent='產生中…'; btn.disabled=true;
+  try{
+    // 1. 拍面：暫時畫成「全部穿好」再拍下來
+    const keepT=st.t, keepNum=st.gNum.style.display; stop(); st.t=V.steps.length; render();
+    st.gNum.style.display=''; els.forEach(e=>e.p.style.display='');
+    const sv=svg.cloneNode(true); sv.setAttribute('xmlns',NS); sv.setAttribute('width',1520); sv.setAttribute('height',1860);
+    sv.setAttribute('font-family',"'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif");
+    const xml=new XMLSerializer().serializeToString(sv);
+    st.t=keepT; st.gNum.style.display=keepNum; opts(); render();
+    const [racket,logo]=await Promise.all([loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml)),loadImg('logo-mark.png').catch(()=>null)]);
+    await loadScript('qrcode.js');
+    const url=PAGE_URL+'#'+hashName(), q=qrcode(0,'M'); q.addData(url); q.make();
+    // 2. 版面
+    const W=1800, P=80, FONT=getComputedStyle(document.body).fontFamily, MAIN='#1F4E9E', INK='#0F1F3D', MUTED='#5B6B85', LINE='#C8D5EA';
+    const cv=document.createElement('canvas'), ctx=cv.getContext('2d');
+    const f=(px,w=400)=>{ ctx.font=`${w} ${px}px ${FONT}`; };
+    const holeName={'72':'72 孔','76':'76 孔','80':'80 孔'}[st.hole], type=$('mType').textContent;
+    const src=srcFor(st.key,st.hole), srcTxt=src===OWN?'穿線資料與圖解：嘉友體育繪製':'穿線資料來源：'+src+'；圖解：嘉友體育重新繪製';
+    const RW=1000, RH=Math.round(RW*1860/1520), CX=P+RW+56, CW=W-P-CX;
+    const N=V.steps.length, LH=N>46?24:28; let FS=N>46?18:21;
+    const stepTxt=s=>`${s.k==='M'?'豎':'橫'} ${s.nm}　${V.holes[s.a][2]}→${V.holes[s.b][2]}`;
+    const plan=draw=>{
+      let y=0;
+      if(draw){ ctx.fillStyle=MAIN; ctx.fillRect(0,0,W,120);
+        ctx.fillStyle='#F5B700'; ctx.beginPath(); ctx.roundRect(P,30,200,60,12); ctx.fill();
+        if(logo) ctx.drawImage(logo,P+14,38,44*logo.width/logo.height,44);
+        f(28,800); ctx.fillStyle=INK; ctx.fillText('嘉友體育',P+70,71);
+        f(34,800); ctx.fillStyle='#fff'; ctx.fillText('羽球拍穿線步驟圖解',P+232,72); }
+      y=120+86;
+      f(64,800); if(draw){ ctx.fillStyle=INK; ctx.fillText(METHOD[st.key].name,P,y); }
+      const tw=ctx.measureText(METHOD[st.key].name).width; f(26,700);
+      let px=P+tw+28; for(const [t,bg,fg] of [[type,MAIN,'#fff'],[holeName,'#EEF3FB',MAIN]]){ const w=ctx.measureText(t).width+32;
+        if(draw){ ctx.fillStyle=bg; ctx.beginPath(); ctx.roundRect(px,y-40,w,48,24); ctx.fill(); ctx.fillStyle=fg; ctx.fillText(t,px+16,y-7); } px+=w+12; }
+      y+=24;
+      f(28); const desc=DESC[st.key]||''; for(const l of wrap(ctx,desc,W-2*P)){ y+=42; if(draw){ ctx.fillStyle=INK; ctx.fillText(l,P,y); } }
+      f(22); for(const l of wrap(ctx,srcTxt+'。',W-2*P)){ y+=34; if(draw){ ctx.fillStyle=MUTED; ctx.fillText(l,P,y); } }
+      y+=36; const top=y;
+      if(draw){ ctx.drawImage(racket,P,top,RW,RH); }
+      // 步驟
+      f(26,800); if(draw){ ctx.fillStyle=INK; ctx.fillText('穿線步驟',CX,top+30); }
+      const cols=Math.ceil(N/Math.floor((RH-60)/LH)), rows=Math.ceil(N/cols), colW=CW/cols; // 分欄時兩欄一樣長
+      f(FS); const mx=Math.max(...V.steps.map(s=>ctx.measureText(stepTxt(s)).width)); if(mx>colW-86) FS=Math.floor(FS*(colW-86)/mx);
+      V.steps.forEach((s,i)=>{ const c=Math.floor(i/rows), r=i%rows, x=CX+c*colW, yy=top+76+r*LH;
+        if(!draw) return; f(FS,700); ctx.fillStyle=MUTED; ctx.textAlign='right'; ctx.fillText(i+1,x+34,yy); ctx.textAlign='left';
+        ctx.fillStyle=COL[grp(s)]; ctx.beginPath(); ctx.arc(x+50,yy-FS*.35,FS*.3,0,7); ctx.fill();
+        f(FS); ctx.fillStyle=INK; ctx.fillText(stepTxt(s),x+66,yy); });
+      y=top+RH+20;
+      // 圖例
+      f(24,700); let lx=P;
+      for(const g of ['A','B']){ if(draw){ ctx.fillStyle=COL[g]; ctx.fillRect(lx,y-8,44,10); ctx.fillStyle=INK; ctx.fillText(grpName(g),lx+56,y); } lx+=56+ctx.measureText(grpName(g)).width+40; }
+      if(draw){ ctx.fillStyle='#0F1F3D'; ctx.beginPath(); ctx.arc(lx+18,y-6,18,0,7); ctx.fill(); ctx.fillStyle='#F5B700'; f(20,800); ctx.fillText('結',lx+8,y+1); f(24,700); ctx.fillStyle=INK; ctx.fillText('打結的孔',lx+46,y); }
+      y+=40;
+      // 重點
+      if(V.notes&&V.notes.length){ y+=24; f(26,800); if(draw){ ctx.fillStyle=INK; ctx.fillText('重點',P,y); } y+=8;
+        f(24); for(const n of V.notes){ const ls=wrap(ctx,n.replace(/<[^>]+>/g,''),W-2*P-28); ls.forEach((l,i)=>{ y+=38; if(draw){ ctx.fillStyle=INK; if(i===0) ctx.fillText('・',P,y); ctx.fillText(l,P+28,y); } }); } }
+      // 署名
+      y+=48; if(draw){ ctx.fillStyle=LINE; ctx.fillRect(P,y,W-2*P,2); }
+      const QS=180, qy=y+36, n=q.getModuleCount();
+      if(draw){ ctx.fillStyle=INK; const m=QS/n; for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)) ctx.fillRect(W-P-QS+c*m,qy+r*m,m+.5,m+.5);
+        if(logo) ctx.drawImage(logo,P,qy+6,QS*.82*logo.width/logo.height,QS*.82);
+        const tx=P+QS*.82*logo.width/logo.height+36;
+        f(34,800); ctx.fillStyle=INK; ctx.fillText('嘉友體育',tx,qy+52);
+        f(24); ctx.fillStyle=MUTED; ctx.fillText('掃 QR code 看動畫，一步一步跟著穿',tx,qy+96);
+        ctx.fillText('圖解由嘉友體育繪製，轉傳請註明出處「嘉友體育」',tx,qy+136); }
+      return qy+QS+60;
+    };
+    cv.width=W; cv.height=plan(false); ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,cv.height); ctx.textBaseline='alphabetic'; plan(true);
+    // 3. 下載
+    const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`嘉友體育-${METHOD[st.key].name}-${holeName.replace(' ','')}.png`;
+    document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000);
+    btn.textContent='已下載！';
+  }catch(e){ console.error(e); btn.textContent='下載失敗，請再試一次'; }
+  setTimeout(()=>{ btn.textContent='下載這份圖解'; btn.disabled=false; },2000);
+}
+$('expBtn').onclick=exportImg;
 $('copyBtn').onclick=async()=>{ const url=PAGE_URL+'#'+hashName();
   try{ await navigator.clipboard.writeText(url); $('copyBtn').textContent='已複製！'; }catch(e){ $('copyBtn').textContent=url; }
   $('copyBtn').classList.add('ok'); setTimeout(()=>{ $('copyBtn').textContent='複製這個穿法的連結'; $('copyBtn').classList.remove('ok'); },2000); };
 addEventListener('hashchange',()=>{ if('#'+hashName()!==location.hash) fromHash(); });
-fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d; if(!fromHash()) select('YY');}).catch(()=>{$('desc').textContent='資料載入失敗，請重新整理';});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d; if(location.hash){ document.body.classList.replace('home','detail'); if(fromHash()) return; document.body.classList.replace('detail','home'); }
+  select('YY'); /* 首頁先在背景載好一份，點了就換 */ }).catch(()=>{$('desc').textContent='資料載入失敗，請重新整理';});
 }
 </script>
 </body>
