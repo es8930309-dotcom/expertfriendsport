@@ -131,24 +131,25 @@
     }
    },
    {
-    "label": "地圖導航",
+    "label": "地圖",
     "link": "SHOP_MAP_URL",
     "url": "https://share.google/rhfQOkPwWE4VSvul5",
     "bounds": {
      "x": 50,
      "y": 1138,
-     "width": 570,
+     "width": 360,
      "height": 378
     }
    },
    {
-    "label": "穿線紀錄",
+    "label": "我的穿線紀錄",
     "link": "STRING_RECORD_URL",
     "url": "",
+    "oldUrls": [],
     "bounds": {
-     "x": 660,
+     "x": 450,
      "y": 1138,
-     "width": 570,
+     "width": 780,
      "height": 378
     }
    }
