@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="嘉友體育整理的羽球拍穿線步驟圖解：YY法、張人基本法、SZ法等穿法，一條線一條線跟著穿。">
+<meta name="description" content="嘉友體育整理的羽球拍穿線步驟圖解：YONEX法、張人基本法、SZ法等穿法，一條線一條線跟著穿。">
 <meta name="theme-color" content="#1F4E9E">
 <title>嘉友體育｜穿線步驟圖解</title>
 <style>
@@ -213,7 +213,7 @@ footer i{font-style:normal;color:var(--accent)}
         <div class="list" id="list" aria-label="全部步驟"></div>
         <details class="notes" id="notesBox">
           <summary>這個穿法的重點</summary><ul id="notes"></ul>
-          <p>孔號算法：從拍頭正上方（上）或拍喉正下方（下）的中間往左右兩邊數，例如「上左5」＝拍頭上方往左數第 5 孔。<br>穿線順序參考 gguosong.gitlab.io/string 整理的穿線資料，Pico 法參考 picobeth 公開的線譜，FA 法、FA 4K法、花園 4K法、羽球人兩線四結參考 YouTube「羽球人」的教學影片，環遊法參考 YouTube「MST PowerNews」的教學影片（72 孔）和現場穿線示範（76 孔 B），五六法參考 Bilibili「穿线猪」的教學影片，BN法參考 BONNY 的商品目錄，跳格手法（影片稱「戴資穎穿線法」）參考 Bilibili「遥遥-大魔王」（YY法）和「羽动iPaddd」（SZ法）的教學影片，工廠法、假四結法由嘉友體育整理，圖解由嘉友體育重新繪製。</p>
+          <p>孔號算法：從拍頭正上方（上）或拍喉正下方（下）的中間往左右兩邊數，例如「上左5」＝拍頭上方往左數第 5 孔。<br>穿線順序參考 gguosong.gitlab.io/string 整理的穿線資料，YONEX法另外參考 YouTube「MST PowerNews」的影片〈兩線四結穿法 - YONEX 2 string4 knots Pattern〉，Pico 法參考 picobeth 公開的線譜，FA 法、FA 4K法、花園 4K法、羽球人兩線四結參考 YouTube「羽球人」的教學影片，環遊法參考 YouTube「MST PowerNews」的教學影片（72 孔）和現場穿線示範（76 孔 B），五六法參考 Bilibili「穿线猪」的教學影片，BN法參考 BONNY 的商品目錄，跳格手法（影片稱「戴資穎穿線法」）參考 Bilibili「遥遥-大魔王」（YONEX法）和「羽动iPaddd」（SZ法）的教學影片，工廠法、假四結法由嘉友體育整理，圖解由嘉友體育重新繪製。</p>
         </details>
         <a class="stringme" href="https://lin.ee/w2LCbu8" target="_blank" rel="noopener">拍子想交給我穿？<b>加嘉友體育官方 LINE</b>，私訊我就好 →</a>
       </div>
@@ -230,7 +230,7 @@ const TREE={n:'穿線法',t:'root',c:[
   {n:'兩線四結',c:[
    {n:'豎線不穿底部橫線',c:[
     {n:'起始橫線從底部',c:[
-     {n:'外側豎線為直線編織',leaf:'YY法',key:'YY',ok:1},
+     {n:'外側豎線為直線編織',leaf:'YONEX法',key:'YY',ok:1},
      {n:'外側豎線為橫線編織',c:[
       {n:'橫線先圍出保護框',c:[{n:'甜區橫線由上至下',leaf:'FA 4K法',key:'FK'},{n:'甜區橫線由下至上',leaf:'花園 4K法',key:'HY'}]},
       {n:'橫線不圍出保護框',leaf:'中圳法',key:'ZZ'}]}]},
@@ -251,7 +251,7 @@ const TREE={n:'穿線法',t:'root',c:[
       {n:'短邊12洞出，往上進（高於12洞）',c:[{n:'進14洞',leaf:'張人基本法',key:'HBB',ok:1},{n:'進13洞',leaf:'張人基本改良法',key:'HM'}]},
       {n:'短邊12洞出，往下進（低於12洞）',c:[{n:'進10洞',leaf:'SZ法',key:'SZ'}]}]},
      {n:'長邊繞到另一邊補豎線',c:[{n:'豎線20或24條',leaf:'環遊法',key:'AW'}]}]}]}]}]}]};
-const EXTRA=[{leaf:'跳格（YY法 示範）',key:'TT'},{leaf:'跳格（SZ法 示範）',key:'TS'}];
+const EXTRA=[{leaf:'跳格（YONEX法 示範）',key:'TT'},{leaf:'跳格（SZ法 示範）',key:'TS'}];
 const HOLES=[['72','72 孔'],['76V1','76 孔 A'],['76V2','76 孔 B'],['80','80 孔']];
 const SUBS=[['V1','版本 1'],['V2','版本 2']];
 const fileName=(key,hole,sub)=>{
@@ -266,7 +266,8 @@ const HOLE_TAG={'72':'72','76V1':'76a','76V2':'76b','80':'80'};
 // 每種圖解的資料來源（穿線順序從哪裡來）；圖都是嘉友體育重新畫的
 const GG='gguosong.gitlab.io/string 整理的穿線資料';
 const SRC={
-  YY:GG, ZZ:GG, LN:GG, HBP:GG, HP:GG, BN:'BONNY 的商品目錄', HBB:GG, SZ:GG,
+  YY:GG+'；另外參考 YouTube「MST PowerNews」的影片〈兩線四結穿法 - YONEX 2 string4 knots Pattern〉',
+  ZZ:GG, LN:GG, HBP:GG, HP:GG, BN:'BONNY 的商品目錄', HBB:GG, SZ:GG,
   VT:GG+'；最後的迴線（第 9 孔→第 7 孔→回穿第 8 孔→第 6 孔打結）是照我實際的穿法修正',
   PC:'KuoKuo（Threads @picobeth_）公開的 Pico Stringing Pattern 線譜',
   HG:'YouTube「葉俊仁」的影片〈阿仁穿線~張人專業改 76孔 BG65TI 30磅〉；影片看不清楚的孔位由嘉友體育整理補上',
@@ -279,7 +280,7 @@ const SRC={
 const srcFor=(k,h)=>{ const s=SRC[k]; return typeof s==='object'?(s[h]||''):(s||''); };
 const DESC={ // 每種穿法的白話說明（依小猴的穿線檢索）
   YY:'兩線四結，豎線、橫線各用一條線。橫線從底部起穿，最外側的豎線一樣用豎線那條直線穿。',
-  TT:'跳格是一種手法，不是獨立的穿法，各種穿法都能搭配。這裡用 YY法 示範：底部橫線穿第 8、9 孔，空出第 10 孔，再從第 11 孔往上穿。',
+  TT:'跳格是一種手法，不是獨立的穿法，各種穿法都能搭配。這裡用 YONEX法 示範：底部橫線穿第 8、9 孔，空出第 10 孔，再從第 11 孔往上穿。',
   TS:'跳格是一種手法，不是獨立的穿法，各種穿法都能搭配。這裡用 SZ法 示範：短邊從第 12 洞出，往下跳到第 9 洞進，空出第 10 洞，底部再多穿一條第 8 洞的橫線。',
   ZZ:'兩線四結，橫線從底部起穿。最外側的豎線改由橫線那條一起穿，橫線不先圍出保護框。',
   WL:'兩線四結的省線穿法，5 包單包線穿 6 支。豎線照 SZ 法走，豎線那條再多穿底部 4 條橫線，剩下 18 條由橫線那條從下往上穿。',
@@ -290,7 +291,7 @@ const DESC={ // 每種穿法的白話說明（依小猴的穿線檢索）
   LN:'一線兩結，跟勝利法一樣第九洞後有跳孔，差在橫線最後不做迴線。',
   PC:'一線兩結，第九洞後有跳孔。短邊會先穿底部三條橫線，再打結。',
   HBP:'一線兩結，第九洞後無跳孔，甜區橫線從上往下穿。兩條第 11 條豎線都由長邊穿，豎線 22 條。',
-  BN:'兩線四結。豎線的穿法跟 YY 法一樣，差在打結在第 7 孔；橫線從拍喉往上數第 13 孔起穿，先往上穿到拍頭打結，再用另一頭往下穿完底部。',
+  BN:'兩線四結。豎線的穿法跟 YONEX法一樣，差在打結在第 7 孔；橫線從拍喉往上數第 13 孔起穿，先往上穿到拍頭打結，再用另一頭往下穿完底部。',
   HP:'一線兩結，甜區橫線由上往下穿。短邊穿完第 9 條豎線直接接第 10、11 條，最後只穿最底下 2 條橫線；第 11 條豎線長短邊各穿一條。跟張人專業改良法很像，差在短邊只穿 2 條底部橫線。',
   HBB:'一線兩結，甜區橫線從下往上穿。短邊從第 12 洞出，往上從第 14 洞進。',
   HM:'一線兩結，跟張人基本法同一類，甜區橫線從下往上穿。差在短邊從第 12 洞出，往上從第 13 洞進，往下穿 5 條橫線；長邊從第 14 洞進，往上穿到拍頭。',
