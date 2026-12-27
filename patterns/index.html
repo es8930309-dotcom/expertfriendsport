@@ -183,7 +183,7 @@ footer i{font-style:normal;color:var(--accent)}
 
   <section class="card player">
     <div class="p-head">
-      <div class="p-title"><h3 id="mTitle">—</h3><span class="pill" id="mType"></span><span class="usual" id="mUsual" hidden>嘉友常用</span><button class="copy" id="copyBtn" type="button">複製這個穿法的連結</button></div>
+      <div class="p-title"><h3 id="mTitle">—</h3><span class="pill" id="mType"></span><span class="usual" id="mUsual" hidden>嘉友常用</span><button class="copy" id="copyBtn" type="button">複製這個穿法的連結</button><button class="copy" id="expBtn" type="button">下載這份圖解</button></div>
       <p class="mdesc" id="mDesc" hidden></p>
       <p class="msrc" id="mSrc"></p>
       <div class="crumb" id="mPath"></div>
@@ -545,6 +545,87 @@ function select(key){
   tabs(); load();
 }
 if(innerWidth<1101) $('notesBox').open=true;
+/* ---- 一鍵下載圖解圖檔：拍面（穿好的樣子）＋穿線步驟＋重點＋嘉友體育署名與 QR code ---- */
+function loadScript(src){ return new Promise((ok,no)=>{ if(window.qrcode) return ok(); const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
+function loadImg(src){ return new Promise((ok,no)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=no; im.src=src; }); }
+function wrap(ctx,text,w){ const out=[]; let line=''; for(const ch of text){ if(ctx.measureText(line+ch).width>w&&line){ out.push(line); line=ch; } else line+=ch; } if(line) out.push(line); return out; }
+async function exportImg(){
+  const btn=$('expBtn'); btn.textContent='產生中…'; btn.disabled=true;
+  try{
+    // 1. 拍面：暫時畫成「全部穿好」再拍下來
+    const keepT=st.t, keepNum=st.gNum.style.display; stop(); st.t=V.steps.length; render();
+    st.gNum.style.display=''; els.forEach(e=>e.p.style.display='');
+    const sv=svg.cloneNode(true); sv.setAttribute('xmlns',NS); sv.setAttribute('width',1520); sv.setAttribute('height',1860);
+    sv.setAttribute('font-family',"'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif");
+    const xml=new XMLSerializer().serializeToString(sv);
+    st.t=keepT; st.gNum.style.display=keepNum; opts(); render();
+    const [racket,logo]=await Promise.all([loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml)),loadImg('logo-mark.png').catch(()=>null)]);
+    await loadScript('qrcode.js');
+    const url=PAGE_URL+'#'+hashName(), q=qrcode(0,'M'); q.addData(url); q.make();
+    // 2. 版面
+    const W=1800, P=80, FONT=getComputedStyle(document.body).fontFamily, MAIN='#1F4E9E', INK='#0F1F3D', MUTED='#5B6B85', LINE='#C8D5EA';
+    const cv=document.createElement('canvas'), ctx=cv.getContext('2d');
+    const f=(px,w=400)=>{ ctx.font=`${w} ${px}px ${FONT}`; };
+    const holeName={'72':'72 孔','76':'76 孔','80':'80 孔'}[st.hole], type=$('mType').textContent;
+    const src=srcFor(st.key,st.hole), srcTxt=src===OWN?'穿線資料與圖解：嘉友體育繪製':'穿線資料來源：'+src+'；圖解：嘉友體育重新繪製';
+    const RW=1000, RH=Math.round(RW*1860/1520), CX=P+RW+56, CW=W-P-CX;
+    const N=V.steps.length, LH=N>46?24:28; let FS=N>46?18:21;
+    const stepTxt=s=>`${s.k==='M'?'豎':'橫'} ${s.nm}　${V.holes[s.a][2]}→${V.holes[s.b][2]}`;
+    const plan=draw=>{
+      let y=0;
+      if(draw){ ctx.fillStyle=MAIN; ctx.fillRect(0,0,W,120);
+        ctx.fillStyle='#F5B700'; ctx.beginPath(); ctx.roundRect(P,30,200,60,12); ctx.fill();
+        if(logo) ctx.drawImage(logo,P+14,38,44*logo.width/logo.height,44);
+        f(28,800); ctx.fillStyle=INK; ctx.fillText('嘉友體育',P+70,71);
+        f(34,800); ctx.fillStyle='#fff'; ctx.fillText('羽球拍穿線步驟圖解',P+232,72); }
+      y=120+86;
+      f(64,800); if(draw){ ctx.fillStyle=INK; ctx.fillText(METHOD[st.key].name,P,y); }
+      const tw=ctx.measureText(METHOD[st.key].name).width; f(26,700);
+      let px=P+tw+28; for(const [t,bg,fg] of [[type,MAIN,'#fff'],[holeName,'#EEF3FB',MAIN]]){ const w=ctx.measureText(t).width+32;
+        if(draw){ ctx.fillStyle=bg; ctx.beginPath(); ctx.roundRect(px,y-40,w,48,24); ctx.fill(); ctx.fillStyle=fg; ctx.fillText(t,px+16,y-7); } px+=w+12; }
+      y+=24;
+      f(28); const desc=DESC[st.key]||''; for(const l of wrap(ctx,desc,W-2*P)){ y+=42; if(draw){ ctx.fillStyle=INK; ctx.fillText(l,P,y); } }
+      f(22); for(const l of wrap(ctx,srcTxt+'。',W-2*P)){ y+=34; if(draw){ ctx.fillStyle=MUTED; ctx.fillText(l,P,y); } }
+      y+=36; const top=y;
+      if(draw){ ctx.drawImage(racket,P,top,RW,RH); }
+      // 步驟
+      f(26,800); if(draw){ ctx.fillStyle=INK; ctx.fillText('穿線步驟',CX,top+30); }
+      const cols=Math.ceil(N/Math.floor((RH-60)/LH)), rows=Math.ceil(N/cols), colW=CW/cols; // 分欄時兩欄一樣長
+      f(FS); const mx=Math.max(...V.steps.map(s=>ctx.measureText(stepTxt(s)).width)); if(mx>colW-86) FS=Math.floor(FS*(colW-86)/mx);
+      V.steps.forEach((s,i)=>{ const c=Math.floor(i/rows), r=i%rows, x=CX+c*colW, yy=top+76+r*LH;
+        if(!draw) return; f(FS,700); ctx.fillStyle=MUTED; ctx.textAlign='right'; ctx.fillText(i+1,x+34,yy); ctx.textAlign='left';
+        ctx.fillStyle=COL[grp(s)]; ctx.beginPath(); ctx.arc(x+50,yy-FS*.35,FS*.3,0,7); ctx.fill();
+        f(FS); ctx.fillStyle=INK; ctx.fillText(stepTxt(s),x+66,yy); });
+      y=top+RH+20;
+      // 圖例
+      f(24,700); let lx=P;
+      for(const g of ['A','B']){ if(draw){ ctx.fillStyle=COL[g]; ctx.fillRect(lx,y-8,44,10); ctx.fillStyle=INK; ctx.fillText(grpName(g),lx+56,y); } lx+=56+ctx.measureText(grpName(g)).width+40; }
+      if(draw){ ctx.fillStyle='#0F1F3D'; ctx.beginPath(); ctx.arc(lx+18,y-6,18,0,7); ctx.fill(); ctx.fillStyle='#F5B700'; f(20,800); ctx.fillText('結',lx+8,y+1); f(24,700); ctx.fillStyle=INK; ctx.fillText('打結的孔',lx+46,y); }
+      y+=40;
+      // 重點
+      if(V.notes&&V.notes.length){ y+=24; f(26,800); if(draw){ ctx.fillStyle=INK; ctx.fillText('重點',P,y); } y+=8;
+        f(24); for(const n of V.notes){ const ls=wrap(ctx,n.replace(/<[^>]+>/g,''),W-2*P-28); ls.forEach((l,i)=>{ y+=38; if(draw){ ctx.fillStyle=INK; if(i===0) ctx.fillText('・',P,y); ctx.fillText(l,P+28,y); } }); } }
+      // 署名
+      y+=48; if(draw){ ctx.fillStyle=LINE; ctx.fillRect(P,y,W-2*P,2); }
+      const QS=180, qy=y+36, n=q.getModuleCount();
+      if(draw){ ctx.fillStyle=INK; const m=QS/n; for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)) ctx.fillRect(W-P-QS+c*m,qy+r*m,m+.5,m+.5);
+        if(logo) ctx.drawImage(logo,P,qy+6,QS*.82*logo.width/logo.height,QS*.82);
+        const tx=P+QS*.82*logo.width/logo.height+36;
+        f(34,800); ctx.fillStyle=INK; ctx.fillText('嘉友體育',tx,qy+52);
+        f(24); ctx.fillStyle=MUTED; ctx.fillText('掃 QR code 看動畫，一步一步跟著穿',tx,qy+96);
+        ctx.fillText('圖解由嘉友體育繪製，轉傳請註明出處「嘉友體育」',tx,qy+136); }
+      return qy+QS+60;
+    };
+    cv.width=W; cv.height=plan(false); ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,cv.height); ctx.textBaseline='alphabetic'; plan(true);
+    // 3. 下載
+    const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`嘉友體育-${METHOD[st.key].name}-${holeName.replace(' ','')}.png`;
+    document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000);
+    btn.textContent='已下載！';
+  }catch(e){ console.error(e); btn.textContent='下載失敗，請再試一次'; }
+  setTimeout(()=>{ btn.textContent='下載這份圖解'; btn.disabled=false; },2000);
+}
+$('expBtn').onclick=exportImg;
 $('copyBtn').onclick=async()=>{ const url=PAGE_URL+'#'+hashName();
   try{ await navigator.clipboard.writeText(url); $('copyBtn').textContent='已複製！'; }catch(e){ $('copyBtn').textContent=url; }
   $('copyBtn').classList.add('ok'); setTimeout(()=>{ $('copyBtn').textContent='複製這個穿法的連結'; $('copyBtn').classList.remove('ok'); },2000); };
