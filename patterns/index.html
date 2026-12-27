@@ -270,6 +270,7 @@ const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const PAGE_URL='https://es8930309-dotcom.github.io/expertfriendsport/patterns/';
 const HOLE_TAG={'72':'72','76':'76','80':'80'};
 // 每種圖解的資料來源（穿線順序從哪裡來）；圖都是嘉友體育重新畫的
+const OWN='嘉友體育繪製'; // 自己畫的孔型，來源只寫這句
 const GG='gguosong.gitlab.io/string 整理的穿線資料';
 const SRC={
   YY:GG+'；另外參考 YouTube「MST PowerNews」的影片〈兩線四結穿法 - YONEX 2 string4 knots Pattern〉',
@@ -281,7 +282,7 @@ const SRC={
   AW:{'72':'YouTube「MST PowerNews」的「環遊世界法」影片','76':'現場穿線示範影片（影片只拍到拍頭第 8 條橫線附近，後面幾條和收尾的結是照孔位接著排的）'},
   WL:'Bilibili「穿线猪」的教學影片（影片裡打結的孔被手擋住，結的位置是照就近原則標的）',
   TT:'Bilibili「遥遥-大魔王」的教學影片（影片稱「戴資穎穿線法」）', TS:'Bilibili「羽动iPaddd」的教學影片',
-  HM:'YouTube「中華民國球拍穿線協會」的影片〈TRSSA 羽拍穿線教學：Gosen 基本改良法（現場穿線標準）〉；另外參考 YouTube「MST PowerNews」的影片〈張人法 - GOSEN Haribito Pattern〉；影片看不清楚的孔位和順序由嘉友體育整理補上', GC:'我自己整理的（嘉友體育）', JS:'我自己整理的（嘉友體育）'
+  HM:{'72':'YouTube「中華民國球拍穿線協會」的影片〈TRSSA 羽拍穿線教學：Gosen 基本改良法（現場穿線標準）〉；另外參考 YouTube「MST PowerNews」的影片〈張人法 - GOSEN Haribito Pattern〉；影片看不清楚的孔位和順序由嘉友體育整理補上','76':OWN,'80':OWN}, GC:'我自己整理的（嘉友體育）', JS:'我自己整理的（嘉友體育）'
 };
 const srcFor=(k,h)=>{ const s=SRC[k]; return typeof s==='object'?(s[h]||''):(s||''); };
 const DESC={ // 每種穿法的白話說明（依小猴的穿線檢索）
@@ -522,7 +523,7 @@ function list(){
   [...$('list').children].forEach(b=>b.onclick=()=>goTo(+b.dataset.i+1,false));
 }
 function load(){
-  { const s=srcFor(st.key,st.hole); $('mSrc').innerHTML=s?'<b>穿線資料來源：</b>'+s+'。<b>圖解：</b>嘉友體育重新繪製。':''; }
+  { const s=srcFor(st.key,st.hole); $('mSrc').innerHTML=s===OWN?'<b>穿線資料與圖解：</b>嘉友體育繪製。':s?'<b>穿線資料來源：</b>'+s+'。<b>圖解：</b>嘉友體育重新繪製。':''; }
   stop(); V=D.v[fileName(st.key,st.hole,st.sub)];
   $('mType').textContent=st.key==='JS'?'一條線剪開，四個結':V.lt===2?'兩線四結':'一線兩結';
   $('lgA').textContent=$('oMt').textContent=grpName('A'); $('lgB').textContent=$('oCt').textContent=grpName('B');
