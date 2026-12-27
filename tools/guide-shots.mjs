@@ -215,11 +215,10 @@ await shot('shop-4', [btn('送出', '.sheet')], {});
 await open(0); await shot('share-1', [btn('分享報名系統給朋友')], { y: .4 });
 await open(0, '#d20270107'); await tap(btn('分享這場給朋友')); await shot('share-2', [btn('用 LINE 分享', '.sheet')]);
 await open(0); await tap('#who button'); await shot('account-1', [sheet('登出這支手機')]);
-// 行前提醒、活動圖卡、感謝季、暫停報名
+// 行前提醒、活動圖卡、暫停報名
 go('2027-01-05 18:30'); await open(0); await shot('brief-1', ['#brief'], { top: 0 });
 book.S['店內活動'].g.push(['e1', 'https://demo.local/_event.jpg', '', '2027/01/01', '2027/01/31', 1, '顯示', '', '']); gas.clearCache();
 await open(0); await page.waitForSelector('.ev-box', { timeout: 8000 }); await shot('event-1', [['#evClose', 1], ['.ev-no', 2]]);
-await open(null, '?page=thanks'); await page.fill('input[type=text]', '小明'); await shot('thanks-1', ['input[type=text]', '#thRes'], { top: 0 });
 book.S['店內活動'].g.pop(); gas.clearCache();
 await open(901); await page.fill('#ub5', '12345'); await shot('unban-1', ['#ub5', btn('送出')], { top: 0 });
 // 候補先付款、加開一面（週二改成 4 面、31 人）

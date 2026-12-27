@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="嘉友體育整理的羽球拍穿線步驟圖解：YY法、張人基本法、SZ法等穿法，一條線一條線跟著穿。">
+<meta name="description" content="嘉友體育整理的羽球拍穿線步驟圖解：YONEX法、張人基本法、SZ法等穿法，一條線一條線跟著穿。">
 <meta name="theme-color" content="#1F4E9E">
 <title>嘉友體育｜穿線步驟圖解</title>
 <style>
@@ -18,12 +18,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 header{background:var(--main);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{font-size:20px;font-weight:800}
 .brand{background:var(--accent);color:var(--ink);font-weight:800;font-size:13px;padding:4px 10px;border-radius:6px}
+.brand{display:inline-flex;align-items:center;gap:6px}
+.brand img{height:20px;width:auto;display:block}
 header p{color:var(--soft);font-size:14px}
 .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:20px;padding:20px 24px 32px;max-width:1360px;margin:0 auto;align-items:start}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px}
 /* tree */
 .tree-card{padding:18px;overflow-x:auto}
 .card h2{font-size:16px;font-weight:800;color:var(--main)}
+.th-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dl{font-size:13px;font-weight:700;color:var(--main);text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
 .hint{font-size:13px;color:var(--muted);margin:4px 0 12px}
 .tree,.tree ul{list-style:none}
 .tree ul{margin-left:7px;padding-left:14px;border-left:2px solid var(--line)}
@@ -40,6 +44,10 @@ header p{color:var(--soft);font-size:14px}
 .leaf small{font-size:11px;font-weight:500}
 .usual{font-size:11px;font-weight:800;background:var(--accent);color:var(--ink);border-radius:4px;padding:1px 6px;white-space:nowrap}
 .leaf.on .usual{background:#fff}
+.use{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.7;color:var(--muted)}
+.use h3{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.use p{margin:0}
+.use a{color:var(--main);font-weight:700}
 .extra{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 /* player */
 .player{position:sticky;top:12px}
@@ -47,6 +55,8 @@ header p{color:var(--soft);font-size:14px}
 .p-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .copy{border:1.5px solid var(--line);background:#fff;color:var(--main);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;min-height:32px;cursor:pointer}
 .copy.ok{background:var(--main);color:#fff;border-color:var(--main)}
+.msrc{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+.msrc b{color:var(--ink);font-weight:700}
 .mdesc{font-size:14px;line-height:1.6;color:var(--ink);margin-top:6px;max-width:60em}
 .stringme{display:block;padding:10px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink);text-decoration:none;background:#FFF8DC}
 .stringme b{color:var(--main)}
@@ -132,6 +142,7 @@ footer i{font-style:normal;color:var(--accent)}
   .p-head .crumb{flex-basis:100%;order:3;margin-top:0}
   .p-head .tabs{margin-top:0}
   .p-head .mdesc{flex-basis:100%;order:4;margin-top:0}
+  .p-head .msrc{flex-basis:100%;order:5;margin-top:0}
   .body{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 380px}
   .stage{min-height:0;display:flex;align-items:center;justify-content:center;padding:8px}
   .stage svg{width:100%;height:100%}
@@ -148,19 +159,27 @@ footer i{font-style:normal;color:var(--accent)}
 </style>
 </head>
 <body>
-<header><a class="brand" href="../" style="text-decoration:none">嘉友體育</a><h1>羽球拍穿線步驟圖解</h1><p>選一種穿法，一條線一條線跟著穿</p></header>
+<header><a class="brand" href="../" style="text-decoration:none"><img src="logo-mark.png" alt="">嘉友體育</a><h1>羽球拍穿線步驟圖解</h1><p>選一種穿法，一條線一條線跟著穿</p></header>
 <div class="wrap">
   <section class="card tree-card">
-    <h2>穿線檢索</h2>
-    <div class="hint">這份檢索是我（張宏旗）在 2024.09.23 歸納整理的，轉傳請註明出處「嘉友體育」。<br>實線外框＝有步驟圖解；虛線＝還沒做；黃色標籤＝我平常最常用的穿法</div>
+    <div class="th-row"><h2>穿線檢索</h2><a class="dl" href="stringing-index.png" download="嘉友體育-穿線檢索.png">下載檢索表圖檔</a></div>
+    <div class="hint">這份檢索是我（張宏旗）在 2026.12.27 歸納整理的，轉傳請註明出處「嘉友體育」。<br>實線外框＝有步驟圖解；虛線＝還沒做；黃色標籤＝我平常最常用的穿法</div>
     <ul class="tree" id="tree"></ul>
     <div class="extra" id="extra"><span><b>手法</b>：不算獨立穿法，各種穿法都能搭配</span></div>
+    <div class="use">
+      <h3>使用說明（2026.12.27）</h3>
+      <p>穿線檢索是我（張宏旗）在 2026.12.27 歸納整理的；圖解是我重新畫的；穿線順序的來源寫在每份圖解上方。</p>
+      <p>歡迎分享連結，引用請註明「嘉友體育」和網址。</p>
+      <p>想整頁轉載，或用在商品頁、課程講義，請先<a href="https://lin.ee/w2LCbu8" target="_blank" rel="noopener">私訊我</a>。</p>
+      <p>穿法僅供參考，磅數請照球拍和線材廠商的建議。</p>
+    </div>
   </section>
 
   <section class="card player">
     <div class="p-head">
       <div class="p-title"><h3 id="mTitle">—</h3><span class="pill" id="mType"></span><span class="usual" id="mUsual" hidden>嘉友常用</span><button class="copy" id="copyBtn" type="button">複製這個穿法的連結</button></div>
       <p class="mdesc" id="mDesc" hidden></p>
+      <p class="msrc" id="mSrc"></p>
       <div class="crumb" id="mPath"></div>
       <div class="tabs" id="subTabs"></div>
       <div class="tabs" id="holeTabs"></div>
@@ -194,7 +213,7 @@ footer i{font-style:normal;color:var(--accent)}
         <div class="list" id="list" aria-label="全部步驟"></div>
         <details class="notes" id="notesBox">
           <summary>這個穿法的重點</summary><ul id="notes"></ul>
-          <p>孔號算法：從拍頭正上方（上）或拍喉正下方（下）的中間往左右兩邊數，例如「上左5」＝拍頭上方往左數第 5 孔。<br>穿線順序參考 gguosong.gitlab.io/string 整理的穿線資料，Pico 法參考 picobeth 公開的線譜，FA 法、FA 4K法、花園 4K法、羽球人兩線四結參考 YouTube「羽球人」的教學影片，環遊法參考 YouTube「MST PowerNews」的教學影片（72 孔）和現場穿線示範（76 孔 B），五六法參考 Bilibili「穿线猪」的教學影片，跳格手法（影片稱「戴資穎穿線法」）參考 Bilibili「遥遥-大魔王」（YY法）和「羽动iPaddd」（SZ法）的教學影片，工廠法、假四結法由嘉友體育整理，圖解由嘉友體育重新繪製。</p>
+          <p>孔號算法：從拍頭正上方（上）或拍喉正下方（下）的中間往左右兩邊數，例如「上左5」＝拍頭上方往左數第 5 孔。<br>穿線順序參考 gguosong.gitlab.io/string 整理的穿線資料，YONEX法另外參考 YouTube「MST PowerNews」的影片〈兩線四結穿法 - YONEX 2 string4 knots Pattern〉，Pico 法參考 picobeth 公開的線譜，張人基本改良法參考 YouTube「中華民國球拍穿線協會」和「MST PowerNews」的教學影片，FA 法、FA 4K法、花園 4K法、羽球人兩線四結參考 YouTube「羽球人」的教學影片，環遊法參考 YouTube「MST PowerNews」的教學影片（72 孔）和現場穿線示範（76 孔 B），五六法參考 Bilibili「穿线猪」的教學影片，BN法參考 BONNY 的商品目錄，跳格手法（影片稱「戴資穎穿線法」）參考 Bilibili「遥遥-大魔王」（YONEX法）和「羽动iPaddd」（SZ法）的教學影片，工廠法、假四結法由嘉友體育整理，圖解由嘉友體育重新繪製。</p>
         </details>
         <a class="stringme" href="https://lin.ee/w2LCbu8" target="_blank" rel="noopener">拍子想交給我穿？<b>加嘉友體育官方 LINE</b>，私訊我就好 →</a>
       </div>
@@ -211,11 +230,11 @@ const TREE={n:'穿線法',t:'root',c:[
   {n:'兩線四結',c:[
    {n:'豎線不穿底部橫線',c:[
     {n:'起始橫線從底部',c:[
-     {n:'外側豎線為直線編織',leaf:'YY法',key:'YY',ok:1},
+     {n:'外側豎線為直線編織',leaf:'YONEX法',key:'YY',ok:1},
      {n:'外側豎線為橫線編織',c:[
       {n:'橫線先圍出保護框',c:[{n:'甜區橫線由上至下',leaf:'FA 4K法',key:'FK'},{n:'甜區橫線由下至上',leaf:'花園 4K法',key:'HY'}]},
       {n:'橫線不圍出保護框',leaf:'中圳法',key:'ZZ'}]}]},
-    {n:'起始橫線從中間',leaf:'BN法'}]},
+    {n:'起始橫線從中間',leaf:'BN法',key:'BN'}]},
    {n:'豎線先穿底部橫線',c:[
     {n:'甜區橫線由上至下',leaf:'羽球人兩線四結',key:'BK'},
     {n:'甜區橫線由下至上',leaf:'五六法',key:'WL'}]}]},
@@ -225,18 +244,18 @@ const TREE={n:'穿線法',t:'root',c:[
     {n:'短邊會穿底部橫線',leaf:'Pico 法',key:'PC'}]},
    {n:'第九洞後無跳孔',c:[
     {n:'甜區橫線由上至下',c:[
-     {n:'第11條豎線為長短邊編織',c:[{n:'豎線第8洞後接直線',leaf:'張人專業改良法'},{n:'豎線第8洞後轉橫線',leaf:'FA法',key:'FA'}]},
-     {n:'第11條豎線皆為長邊編織',c:[{n:'豎線22條',leaf:'張人專業法',key:'HBP'}]}]},
+     {n:'第11條豎線為長短邊編織',c:[{n:'豎線第9洞後接直線',c:[{n:'短邊穿底部 5 條橫線',leaf:'張人專業改良法',key:'HG'},{n:'短邊穿底部 2 條橫線',leaf:'張人專業法（版本 2）',key:'HP'}]},{n:'豎線第9洞後轉橫線',leaf:'FA法',key:'FA'}]},
+     {n:'第11條豎線皆為長邊編織',c:[{n:'豎線22條',leaf:'張人專業法（版本 1）',key:'HBP'}]}]},
     {n:'甜區橫線由下至上',c:[
      {n:'長短邊各穿自己那邊的豎線',c:[
-      {n:'短邊12洞出，往上進（高於12洞）',c:[{n:'進14洞',leaf:'張人基本法',key:'HBB',ok:1},{n:'進13洞',leaf:'張人基本改良法'}]},
+      {n:'短邊12洞出，往上進（高於12洞）',c:[{n:'進14洞',leaf:'張人基本法',key:'HBB',ok:1},{n:'進13洞',leaf:'張人基本改良法',key:'HM'}]},
       {n:'短邊12洞出，往下進（低於12洞）',c:[{n:'進10洞',leaf:'SZ法',key:'SZ'}]}]},
      {n:'長邊繞到另一邊補豎線',c:[{n:'豎線20或24條',leaf:'環遊法',key:'AW'}]}]}]}]}]}]};
-const EXTRA=[{leaf:'跳格（YY法 示範）',key:'TT'},{leaf:'跳格（SZ法 示範）',key:'TS'}];
+const EXTRA=[{leaf:'跳格（YONEX法 示範）',key:'TT'},{leaf:'跳格（SZ法 示範）',key:'TS'}];
 const HOLES=[['72','72 孔'],['76V1','76 孔 A'],['76V2','76 孔 B'],['80','80 孔']];
 const SUBS=[['V1','版本 1'],['V2','版本 2']];
 const fileName=(key,hole,sub)=>{
-  const pre=key==='HBP'?`HBP法-${sub}-`:`${key}法-`;
+  const pre=key==='HBP'?'HBP法-V1-':key==='HP'?'HBP法-V2-':`${key}法-`;
   if(key==='ZZ'&&hole==='80') return 'ZZ中圳法-80孔拍';
   if(hole==='72') return pre+'72孔拍'; if(hole==='80') return pre+'80孔拍';
   return pre+'76孔拍-'+hole.slice(2);
@@ -244,9 +263,24 @@ const fileName=(key,hole,sub)=>{
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const PAGE_URL='https://es8930309-dotcom.github.io/expertfriendsport/patterns/';
 const HOLE_TAG={'72':'72','76V1':'76a','76V2':'76b','80':'80'};
+// 每種圖解的資料來源（穿線順序從哪裡來）；圖都是嘉友體育重新畫的
+const GG='gguosong.gitlab.io/string 整理的穿線資料';
+const SRC={
+  YY:GG+'；另外參考 YouTube「MST PowerNews」的影片〈兩線四結穿法 - YONEX 2 string4 knots Pattern〉',
+  ZZ:GG, LN:GG, HBP:GG, HP:GG, BN:'BONNY 的商品目錄', HBB:GG, SZ:GG,
+  VT:GG+'；最後的迴線（第 9 孔→第 7 孔→回穿第 8 孔→第 6 孔打結）是照我實際的穿法修正',
+  PC:'KuoKuo（Threads @picobeth_）公開的 Pico Stringing Pattern 線譜',
+  HG:'YouTube「葉俊仁」的影片〈阿仁穿線~張人專業改 76孔 BG65TI 30磅〉；影片看不清楚的孔位由嘉友體育整理補上',
+  FA:'YouTube「羽球人」穿線教學影片', FK:'YouTube「羽球人」穿線教學影片', HY:'YouTube「羽球人」穿線教室 EP14（彰化阿發老師示範）', BK:'YouTube「羽球人」穿線教學影片',
+  AW:{'72':'YouTube「MST PowerNews」的「環遊世界法」影片','76V2':'現場穿線示範影片（影片只拍到拍頭第 8 條橫線附近，後面幾條和收尾的結是照孔位接著排的）'},
+  WL:'Bilibili「穿线猪」的教學影片（影片裡打結的孔被手擋住，結的位置是照就近原則標的）',
+  TT:'Bilibili「遥遥-大魔王」的教學影片（影片稱「戴資穎穿線法」）', TS:'Bilibili「羽动iPaddd」的教學影片',
+  HM:'YouTube「中華民國球拍穿線協會」的影片〈TRSSA 羽拍穿線教學：Gosen 基本改良法（現場穿線標準）〉；另外參考 YouTube「MST PowerNews」的影片〈張人法 - GOSEN Haribito Pattern〉；影片看不清楚的孔位和順序由嘉友體育整理補上', GC:'我自己整理的（嘉友體育）', JS:'我自己整理的（嘉友體育）'
+};
+const srcFor=(k,h)=>{ const s=SRC[k]; return typeof s==='object'?(s[h]||''):(s||''); };
 const DESC={ // 每種穿法的白話說明（依小猴的穿線檢索）
   YY:'兩線四結，豎線、橫線各用一條線。橫線從底部起穿，最外側的豎線一樣用豎線那條直線穿。',
-  TT:'跳格是一種手法，不是獨立的穿法，各種穿法都能搭配。這裡用 YY法 示範：底部橫線穿第 8、9 孔，空出第 10 孔，再從第 11 孔往上穿。',
+  TT:'跳格是一種手法，不是獨立的穿法，各種穿法都能搭配。這裡用 YONEX法 示範：底部橫線穿第 8、9 孔，空出第 10 孔，再從第 11 孔往上穿。',
   TS:'跳格是一種手法，不是獨立的穿法，各種穿法都能搭配。這裡用 SZ法 示範：短邊從第 12 洞出，往下跳到第 9 洞進，空出第 10 洞，底部再多穿一條第 8 洞的橫線。',
   ZZ:'兩線四結，橫線從底部起穿。最外側的豎線改由橫線那條一起穿，橫線不先圍出保護框。',
   WL:'兩線四結的省線穿法，5 包單包線穿 6 支。豎線照 SZ 法走，豎線那條再多穿底部 4 條橫線，剩下 18 條由橫線那條從下往上穿。',
@@ -256,18 +290,22 @@ const DESC={ // 每種穿法的白話說明（依小猴的穿線檢索）
   VT:'一線兩結，第九洞後有跳孔，橫線最後做迴線。',
   LN:'一線兩結，跟勝利法一樣第九洞後有跳孔，差在橫線最後不做迴線。',
   PC:'一線兩結，第九洞後有跳孔。短邊會先穿底部三條橫線，再打結。',
-  HBP:'一線兩結，第九洞後無跳孔，甜區橫線從上往下穿。第 11 條豎線都由長邊穿，豎線 22 條。',
+  HBP:'一線兩結，第九洞後無跳孔，甜區橫線從上往下穿。兩條第 11 條豎線都由長邊穿，豎線 22 條。',
+  BN:'兩線四結。豎線的穿法跟 YONEX法一樣，差在打結在第 7 孔；橫線從拍喉往上數第 13 孔起穿，先往上穿到拍頭打結，再用另一頭往下穿完底部。',
+  HP:'一線兩結，甜區橫線由上往下穿。短邊穿完第 9 條豎線直接接第 10、11 條，最後只穿最底下 2 條橫線；第 11 條豎線長短邊各穿一條。跟張人專業改良法很像，差在短邊只穿 2 條底部橫線。',
   HBB:'一線兩結，甜區橫線從下往上穿。短邊從第 12 洞出，往上從第 14 洞進。',
+  HM:'一線兩結，跟張人基本法同一類，甜區橫線從下往上穿。差在短邊從第 12 洞出，往上從第 13 洞進，往下穿 5 條橫線；長邊從第 14 洞進，往上穿到拍頭。',
   GC:'預先編線常用的穿法。從側邊起穿，整支拍一條線穿到底。先打結當錨點，豎線從最外側一路穿到另一側，再轉橫線由下往上穿。',
   JS:'預先編線常用的穿法。豎線跟工廠法一樣從側邊起穿，差在穿到另一側就先打結，把同一條線剪開，再另外打結起頭穿橫線，由下往上，一共四個結。',
   AW:'一線兩結，甜區橫線由下往上穿，適合 20 或 24 條豎線的拍子。短邊負責收底部橫線，長邊在拍頭穿一條橫線繞到另一邊，補完最後一條豎線再穿其他橫線。',
+  HG:'一線兩結，甜區橫線由上往下穿。兩邊豎線都先穿到第 10 條，長邊才開始穿橫線；第 11 條豎線由長邊、短邊各穿一條；短邊最後穿底部 5 條橫線。',
   FA:'一線兩結，類似環遊法。短邊先穿底部第 10、12 孔的橫線，長邊再從上往下穿中間，最後兩頭各自把下面和上面穿完。',
   SZ:'跟張人基本法同一類，甜區橫線從下往上穿，差在短邊從第 12 洞出，往下從第 10 洞進。'
 };
-function hashName(){ return st.key.toLowerCase()+'-'+HOLE_TAG[st.hole]+(st.key==='HBP'?'-'+st.sub.toLowerCase():''); }
+function hashName(){ return st.key.toLowerCase()+'-'+HOLE_TAG[st.hole]; }
 function fromHash(){
   const m=/^#([a-z]+)-(72|76a|76b|80)(?:-(v1|v2))?$/.exec(location.hash); if(!m) return false;
-  const key=m[1].toUpperCase(); if(!METHOD[key]) return false;
+  let key=m[1].toUpperCase(); if(key==='HBP'&&m[3]==='v2') key='HP'; if(!METHOD[key]) return false;
   st.hole=Object.keys(HOLE_TAG).find(k=>HOLE_TAG[k]===m[2]); if(m[3]) st.sub=m[3].toUpperCase();
   select(key); return true;
 }
@@ -478,6 +516,7 @@ function list(){
   [...$('list').children].forEach(b=>b.onclick=()=>goTo(+b.dataset.i+1,false));
 }
 function load(){
+  { const s=srcFor(st.key,st.hole); $('mSrc').innerHTML=s?'<b>穿線資料來源：</b>'+s+'。<b>圖解：</b>嘉友體育重新繪製。':''; }
   stop(); V=D.v[fileName(st.key,st.hole,st.sub)];
   $('mType').textContent=st.key==='JS'?'一條線剪開，四個結':V.lt===2?'兩線四結':'一線兩結';
   $('lgA').textContent=$('oMt').textContent=grpName('A'); $('lgB').textContent=$('oCt').textContent=grpName('B');
@@ -490,8 +529,6 @@ function tabs(){
   $('holeTabs').innerHTML=''; $('subTabs').innerHTML='';
   HOLES.forEach(([h,l])=>{ const b=document.createElement('button'); b.className='tab'+(h===st.hole?' on':''); b.textContent=l;
     b.disabled=!D.v[fileName(st.key,h,st.sub)]; b.onclick=()=>{st.hole=h;tabs();load();}; $('holeTabs').appendChild(b); });
-  if(st.key==='HBP') SUBS.forEach(([v,l])=>{ const b=document.createElement('button'); b.className='tab'+(v===st.sub?' on':''); b.textContent=l;
-    b.onclick=()=>{st.sub=v;tabs();load();}; $('subTabs').appendChild(b); });
 }
 function select(key){
   st.key=key; if(!D.v[fileName(key,st.hole,st.sub)]) st.hole=(HOLES.find(([h])=>h!=='72'&&D.v[fileName(key,h,st.sub)])||HOLES[0])[0];
