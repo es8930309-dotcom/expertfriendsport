@@ -162,14 +162,41 @@ footer i{font-style:normal;color:var(--accent)}
   .notes[open]{max-height:34%;overflow:auto;flex:none}
 }
 @media (prefers-reduced-motion:reduce){.list{scroll-behavior:auto}}
+/* 首頁＝整個畫面的穿線檢索；點了穿法才換成圖解頁 */
+.back{display:none;border:none;background:none;color:var(--main);font-weight:800;font-size:14px;min-height:36px;padding:0;margin-bottom:6px;cursor:pointer}
+body.detail .back{display:inline-flex;align-items:center;gap:4px}
+#treeWide{display:none;margin-top:6px}
+#treeWide svg{display:block;width:100%;height:auto;max-width:1500px;margin:0 auto}
+#treeWide .wl{cursor:pointer}
+#treeWide .wl:hover rect,#treeWide .wl:focus-visible rect{fill:var(--accent);stroke:var(--accent)}
+#treeWide .wl:focus{outline:none}
+body.home .player{display:none}
+body.home .wrap{grid-template-columns:1fr;max-width:1560px}
+@media (min-width:1101px){
+  body.home #treeWide{display:block}
+  body.home #tree{display:none}
+  body.home .tree-card{padding:22px 28px}
+  body.home .card h2{font-size:20px}
+  body.home .hint{font-size:14px}
+}
+@media (max-width:1100px){ body.detail .tree-card{display:none} }
+.tree-card{view-transition-name:tree}.player{view-transition-name:player}
+::view-transition-group(tree),::view-transition-group(player){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-new(player){animation:vtIn .5s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-old(player){animation:vtOut .3s ease both}
+@keyframes vtIn{from{opacity:0;transform:translateX(60px)}}
+@keyframes vtOut{to{opacity:0;transform:translateX(60px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
 </style>
 </head>
-<body>
+<body class="home">
 <header><a class="brand" href="../" style="text-decoration:none"><img src="logo-mark.png" alt="">嘉友體育</a><h1>羽球拍穿線步驟圖解</h1><p>選一種穿法，一條線一條線跟著穿</p></header>
 <div class="wrap">
   <section class="card tree-card">
     <div class="th-row"><h2>穿線檢索</h2><a class="dl" href="stringing-index.png" download="嘉友體育-穿線檢索.png">下載檢索表圖檔</a></div>
     <div class="hint">這份檢索是我（張宏旗）在 2026.12.27 歸納整理的，轉傳請註明出處「嘉友體育」。<br>實線外框＝有步驟圖解；虛線＝還沒做；黃色標籤＝我平常最常用的穿法</div>
+    <div id="treeWide"></div>
     <ul class="tree" id="tree"></ul>
     <div class="extra" id="extra"><span><b>手法</b>：不算獨立穿法，各種穿法都能搭配</span></div>
     <div class="use">
@@ -183,6 +210,7 @@ footer i{font-style:normal;color:var(--accent)}
 
   <section class="card player">
     <div class="p-head">
+      <button class="back" id="backBtn" type="button">← 回到穿線檢索</button>
       <div class="p-title"><h3 id="mTitle">—</h3><span class="pill" id="mType"></span><span class="usual" id="mUsual" hidden>嘉友常用</span><button class="copy" id="copyBtn" type="button">複製這個穿法的連結</button><button class="copy" id="expBtn" type="button">下載這份圖解</button></div>
       <p class="mdesc" id="mDesc" hidden></p>
       <p class="msrc" id="mSrc"></p>
@@ -317,7 +345,7 @@ function fromHash(){
   select(key); return true;
 }
 const METHOD={}; let D=null, V=null;
-const st={key:null,hole:'76',sub:'V2',t:0,playing:false,speed:1,last:0};
+const st={key:null,hole:'72',sub:'V2',t:0,playing:false,speed:1,last:0};
 
 /* ---- tree ---- */
 function leafEl(o,crumbs){
@@ -325,7 +353,7 @@ function leafEl(o,crumbs){
   b.className='leaf '+(o.key?'has':'none');
   b.innerHTML=o.leaf+(o.ok?' <span class="usual">嘉友常用</span>':'')+(o.key?'':' <small>還沒做</small>');
   if(o.key){ METHOD[o.key]={name:o.leaf,path:crumbs.join(' › '),ok:!!o.ok}; b.dataset.key=o.key;
-    b.onclick=()=>{ select(o.key); if(innerWidth<860) document.querySelector('.player').scrollIntoView({behavior:'smooth'}); }; }
+    b.onclick=()=>openMethod(o.key); }
   return b;
 }
 function build(o,ul,crumbs){
@@ -339,6 +367,55 @@ function build(o,ul,crumbs){
 }
 build(TREE,$('tree'),[]);
 EXTRA.forEach(o=>$('extra').appendChild(leafEl(o,['手法（各種穿法都能搭配）'])));
+
+/* ---- 首頁（整個畫面的檢索表）／圖解頁 切換 ---- */
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setMode(m,anim=true){
+  const go=()=>{ document.body.classList.toggle('home',m==='home'); document.body.classList.toggle('detail',m==='detail'); window.scrollTo(0,0); };
+  if(anim&&document.startViewTransition&&!reduceMotion) document.startViewTransition(go); else go();
+}
+let fromHome=false;
+function openMethod(key){
+  if(document.body.classList.contains('home')){ history.pushState({home:1},'',location.pathname+location.search); fromHome=true; }
+  const run=()=>{ document.body.classList.remove('home'); document.body.classList.add('detail'); select(key); window.scrollTo(0,0);
+    const on=document.querySelector('#tree .leaf.on'); if(on&&innerWidth>1100) on.scrollIntoView({block:'center'}); };
+  if(document.body.classList.contains('home')&&document.startViewTransition&&!reduceMotion) document.startViewTransition(run); else run();
+}
+$('backBtn').onclick=()=>{ if(fromHome){ fromHome=false; history.back(); } else { history.replaceState(null,'',location.pathname+location.search); stop(); setMode('home'); } };
+addEventListener('popstate',()=>{ if(!location.hash){ stop(); setMode('home'); } else if(fromHash()) setMode('detail',false); });
+/* 寬螢幕首頁：檢索表畫成橫向分支圖，跟紙本檢索表一樣 */
+function wideTree(){
+  const box=$('treeWide'), cv=document.createElement('canvas').getContext('2d'), FONT=getComputedStyle(document.body).fontFamily;
+  const tw=(t,px,w=400)=>{ cv.font=`${w} ${px}px ${FONT}`; return cv.measureText(t).width; };
+  const ROW=42, GAP=30, INK='#0F1F3D', MAINC='#1F4E9E'; let row=0, maxX=0; const parts=[];
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function lay(n,x,d){
+    n.x=x; n.d=d;
+    n.w= d===0? tw(n.n,18,800)+36 : d===1? tw(n.n,16,800)+26 : n.n? tw(n.n,15) : 0;
+    if(n.leaf){ n.lw=tw(n.leaf,15,700)+(n.ok?tw('常用',11,800)+18:0)+28; }
+    if(n.c&&n.c.length){ const cx=x+n.w+GAP*1.4; n.c.forEach(c=>lay(c,cx,d+1)); n.y=(n.c[0].y+n.c[n.c.length-1].y)/2; }
+    else { n.y=row*ROW; row++; }
+  }
+  function draw(n){
+    const y=n.y;
+    if(n.d===0) parts.push(`<rect x="${n.x}" y="${y-20}" width="${n.w}" height="40" rx="8" fill="${INK}"/><text x="${n.x+n.w/2}" y="${y+6}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">${esc(n.n)}</text>`);
+    else if(n.d===1) parts.push(`<rect x="${n.x}" y="${y-17}" width="${n.w}" height="34" rx="8" fill="${MAINC}"/><text x="${n.x+n.w/2}" y="${y+5.5}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${esc(n.n)}</text>`);
+    else if(n.n) parts.push(`<text x="${n.x}" y="${y+5}" font-size="15" fill="${INK}">${esc(n.n)}</text>`);
+    if(n.leaf){ let lx=n.x+n.w; if(n.w){ parts.push(`<line x1="${lx+8}" y1="${y}" x2="${lx+26}" y2="${y}" stroke="#C8D5EA" stroke-width="2"/>`); lx+=32; }
+      const k=n.key; parts.push(`<g class="${k?'wl':''}" ${k?`data-wk="${k}" tabindex="0" role="button" aria-label="${esc(n.leaf)}"`:''}><rect x="${lx}" y="${y-16}" width="${n.lw}" height="32" rx="16" fill="${k?'#EEF3FB':'#fff'}" stroke="${k?MAINC:'#B8C4C6'}" stroke-width="2" ${k?'':'stroke-dasharray="5 4"'}/>`+
+        `<text x="${lx+14}" y="${y+5.5}" font-size="15" font-weight="700" fill="${k?INK:'#8A9B9D'}">${esc(n.leaf)}</text>`+
+        (n.ok?`<rect x="${lx+n.lw-tw('常用',11,800)-24}" y="${y-9}" width="${tw('常用',11,800)+10}" height="18" rx="4" fill="#F5B700"/><text x="${lx+n.lw-tw('常用',11,800)-19}" y="${y+4}" font-size="11" font-weight="800" fill="${INK}">常用</text>`:'')+`</g>`);
+      maxX=Math.max(maxX,lx+n.lw); }
+    if(n.c&&n.c.length){ const sx=n.x+n.w+(n.d>1?8:0), mx=n.x+n.w+GAP*.7, y0=n.c[0].y, y1=n.c[n.c.length-1].y;
+      parts.push(`<path d="M${sx} ${y}H${mx}M${mx} ${y0}V${y1}" stroke="#C8D5EA" stroke-width="2" fill="none"/>`);
+      n.c.forEach(c=>{ parts.push(`<line x1="${mx}" y1="${c.y}" x2="${c.x-(c.d>1&&c.n?6:0)}" y2="${c.y}" stroke="#C8D5EA" stroke-width="2"/>`); draw(c); }); }
+  }
+  const T=JSON.parse(JSON.stringify(TREE)); lay(T,4,0); draw(T);
+  const W=Math.ceil(maxX+8), H=(row-1)*ROW+48;
+  box.innerHTML=`<svg viewBox="0 -24 ${W} ${H}" role="img" aria-label="穿線檢索分支圖" font-family="${esc(FONT).replace(/"/g,"'")}">${parts.join('')}</svg>`;
+  box.querySelectorAll('.wl').forEach(g=>{ g.onclick=()=>openMethod(g.dataset.wk); g.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openMethod(g.dataset.wk); } }; });
+}
+wideTree();
 
 /* ---- drawing ---- */
 const svg=$('svg');
@@ -530,7 +607,7 @@ function load(){
   $('stepAll').textContent=V.steps.length; $('nM').textContent=V.nC; $('nR').textContent=V.nR;
   $('notes').innerHTML=V.notes.map(n=>`<li>${n}</li>`).join('');
   draw(); list(); st.t=0; opts(); if(!$('oHop').checked) setHop(); render();
-  try{ history.replaceState(null,'','#'+hashName()); }catch(e){}
+  if(document.body.classList.contains('detail')) try{ history.replaceState(null,'','#'+hashName()); }catch(e){}
 }
 function tabs(){
   $('holeTabs').innerHTML=''; $('subTabs').innerHTML='';
@@ -630,7 +707,8 @@ $('copyBtn').onclick=async()=>{ const url=PAGE_URL+'#'+hashName();
   try{ await navigator.clipboard.writeText(url); $('copyBtn').textContent='已複製！'; }catch(e){ $('copyBtn').textContent=url; }
   $('copyBtn').classList.add('ok'); setTimeout(()=>{ $('copyBtn').textContent='複製這個穿法的連結'; $('copyBtn').classList.remove('ok'); },2000); };
 addEventListener('hashchange',()=>{ if('#'+hashName()!==location.hash) fromHash(); });
-fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d; if(!fromHash()) select('YY');}).catch(()=>{$('desc').textContent='資料載入失敗，請重新整理';});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d; if(location.hash){ document.body.classList.replace('home','detail'); if(fromHash()) return; document.body.classList.replace('detail','home'); }
+  select('YY'); /* 首頁先在背景載好一份，點了就換 */ }).catch(()=>{$('desc').textContent='資料載入失敗，請重新整理';});
 }
 </script>
 </body>
