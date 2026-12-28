@@ -390,7 +390,7 @@ document.addEventListener('click',e=>{
   }
   else if(t.id==='copy'){
     const txt=`嗨～我想穿：${brand().name} ${model().n}（${model().g} mm）\n顏色：${colorName()}\n磅數：　磅`;
-    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('複製好了，貼到 LINE 傳給我吧！'),()=>toast('複製失敗，可以截圖傳給我'));
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('複製好了，送拍時拿給我看吧！'),()=>toast('複製失敗，可以截圖傳給我'));
     return;
   }
   else if(t.id==='openCmp'||t.id==='openInfo'){$('pCmp').hidden=t.id!=='openCmp';$('pInfo').hidden=t.id!=='openInfo';$('sheet').classList.add('on');return}
