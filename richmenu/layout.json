@@ -65,7 +65,10 @@
    {
     "label": "使用說明",
     "link": "GUIDE_URL",
-    "url": "https://es8930309-dotcom.github.io/expertfriendsport/guide/",
+    "url": "https://young-firefly-a83f.es8930309.workers.dev/guide/",
+    "oldUrls": [
+     "https://es8930309-dotcom.github.io/expertfriendsport/guide/"
+    ],
     "bounds": {
      "x": 1270,
      "y": 1138,
@@ -87,9 +90,12 @@
   ],
   "shop": [
    {
-    "label": "送拍須知",
+    "label": "送拍問我",
     "link": "DROP_GUIDE_URL",
-    "url": "https://es8930309-dotcom.github.io/expertfriendsport/stringing.html",
+    "url": "https://line.me/R/oaMessage/%40068dbulf/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E9%80%81%E6%8B%8D%EF%BC%8C%E8%AB%8B%E5%95%8F%E6%80%8E%E9%BA%BC%E9%80%81%EF%BC%9F",
+    "oldUrls": [
+     "https://es8930309-dotcom.github.io/expertfriendsport/stringing.html"
+    ],
     "bounds": {
      "x": 1270,
      "y": 300,
@@ -98,9 +104,12 @@
     }
    },
    {
-    "label": "磅數建議",
+    "label": "磅數問我",
     "link": "TENSION_URL",
-    "url": "https://es8930309-dotcom.github.io/expertfriendsport/stringing.html#tension",
+    "url": "https://line.me/R/oaMessage/%40068dbulf/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%95%8F%E7%A3%85%E6%95%B8%EF%BC%8C%E4%B8%8D%E7%9F%A5%E9%81%93%E6%8B%89%E5%B9%BE%E7%A3%85%E9%81%A9%E5%90%88%E6%88%91%E3%80%82",
+    "oldUrls": [
+     "https://es8930309-dotcom.github.io/expertfriendsport/stringing.html#tension"
+    ],
     "bounds": {
      "x": 1270,
      "y": 719,
@@ -109,9 +118,9 @@
     }
    },
    {
-    "label": "線種選擇",
-    "link": "STRINGS_URL",
-    "url": "https://es8930309-dotcom.github.io/expertfriendsport/stringing.html#strings",
+    "label": "穿線圖解",
+    "link": "PATTERNS_URL",
+    "url": "https://es8930309-dotcom.github.io/expertfriendsport/patterns/",
     "bounds": {
      "x": 1880,
      "y": 719,
@@ -156,9 +165,12 @@
   ],
   "class": [
    {
-    "label": "上課須知",
+    "label": "上課問我",
     "link": "FAQ_URL",
-    "url": "https://es8930309-dotcom.github.io/expertfriendsport/lessons/",
+    "url": "https://line.me/R/oaMessage/%40068dbulf/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%B8%8A%E8%AA%B2%EF%BC%8C%E8%AB%8B%E5%95%8F%E6%80%8E%E9%BA%BC%E5%A0%B1%E5%90%8D%EF%BC%9F",
+    "oldUrls": [
+     "https://es8930309-dotcom.github.io/expertfriendsport/lessons/"
+    ],
     "bounds": {
      "x": 1270,
      "y": 300,
@@ -209,7 +221,7 @@
    "bounds": {
     "x": 0,
     "y": 1556,
-    "width": 833,
+    "width": 1250,
     "height": 130
    }
   },
@@ -218,20 +230,9 @@
    "link": "IG_URL",
    "url": "https://www.instagram.com/expertfriendsport/",
    "bounds": {
-    "x": 833,
+    "x": 1250,
     "y": 1556,
-    "width": 833,
-    "height": 130
-   }
-  },
-  {
-   "label": "官方網站",
-   "link": "SITE_URL",
-   "url": "https://es8930309-dotcom.github.io/expertfriendsport/",
-   "bounds": {
-    "x": 1666,
-    "y": 1556,
-    "width": 834,
+    "width": 1250,
     "height": 130
    }
   }
